@@ -1,340 +1,234 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mouse Control — mr. TEA</title>
-    <link rel="icon" type="image/png" href="/assets/images/mr-tea.png">
-    <meta name="description"
-        content="PyGame mouse: position tracking, button clicks, cursor interaction, drag events. NIS Grade 12.">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="mr. TEA — CS Knowledge Base">
-    <meta property="og:title" content="Mouse Control — mr. TEA">
-    <meta property="og:description" content="PyGame mouse: position tracking, button clicks, cursor interaction, drag events. NIS Grade 12.">
-    <meta property="og:url" content="https://mr-tea.net/pages/12-programming/term2/mouse-control.html">
-    <meta property="og:image" content="https://mr-tea.net/assets/images/OG_mr-tea.net.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/lesson.css">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4C0Y8SW2K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-P4C0Y8SW2K');
-</script>
-</head>
-
-<body>
-
-<div class="layout-wrapper">
-    <main class="main-content">
-
-    <div class="mobile-header">
-      <div class="header-left">
-        <button id="mobile-menu-btn" class="mobile-toggle">
-          <i class="fas fa-bars"></i>
-        </button>
-        <a href="/" class="logo" style="margin-left: 15px;">
-          <i class="fas fa-mug-hot logo-icon"></i>
-          <span class="logo-text">mr. TEA</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="lesson-page">
-        <div class="lesson-container">
-            <nav class="lesson-breadcrumb">
-                <a href="/index.html">Home</a> <span class="sep">/</span>
-                <a href="/index.html#syllabus">Grade 12 PROG</a> <span class="sep">/</span>
-                <span>12.2A — Mouse Control</span>
-            </nav>
-            <div class="lesson-header">
-                <div class="lesson-unit-badge"><i class="fab fa-python"></i> Unit 12.2A · Term 2</div>
-                <h1 class="lesson-title">Mouse Control</h1>
-                <p class="lesson-intro">PyGame tracks the <strong>mouse position</strong>, <strong>button
-                        clicks</strong>, and <strong>movement</strong> through events and the <code>pygame.mouse</code>
-                    module — essential for interactive games and user interfaces.</p>
-            </div>
-            <div class="lesson-lo-card">
-                <h3><i class="fas fa-bullseye"></i> Learning Objectives</h3>
-                <ul class="lesson-lo-list">
-                    <li><span class="lo-code">12.5.3.3</span> Code mouse control</li>
-                </ul>
-            </div>
-
-            <div class="lesson-pdf-block">
-                <div class="lesson-pdf-icon"><i class="fas fa-file-powerpoint"></i></div>
-                <div class="lesson-pdf-info">
-                    <h4>Lesson Presentation</h4>
-                    <p>12.2A-mouse-control.pdf · Slides for classroom use</p>
-                </div>
-                <div class="lesson-pdf-actions">
-                    <a href="#" class="lesson-pdf-btn view-btn"><i class="fas fa-eye"></i> View</a>
-                    <a href="#" class="lesson-pdf-btn download-btn"><i class="fas fa-download"></i> Download</a>
-                </div>
-            </div>
-
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-lightbulb"></i> Conceptual Anchor</h2>
-                <div class="analogy-box">
-                    <h4><i class="fas fa-mouse-pointer"></i> The Touch Screen Analogy</h4>
-                    <p>Just like a touch screen knows <strong>where</strong> your finger is and <strong>when</strong>
-                        you tap, PyGame tracks the mouse cursor's <strong>coordinates</strong> and detects
-                        <strong>clicks</strong>. You can use this to let players aim, click buttons, drag objects, and
-                        more.</p>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-book"></i> Rules &amp; Theory</h2>
-
-                <h3 style="font-size:1rem;margin-bottom:var(--space-sm);color:var(--text-primary);">Mouse Functions</h3>
-                <table class="theory-table">
-                    <thead>
-                        <tr>
-                            <th>Function</th>
-                            <th>Returns</th>
-                            <th>Example</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><code>pygame.mouse.get_pos()</code></td>
-                            <td>(x, y) tuple — cursor position</td>
-                            <td><code>mx, my = pygame.mouse.get_pos()</code></td>
-                        </tr>
-                        <tr>
-                            <td><code>pygame.mouse.get_pressed()</code></td>
-                            <td>(left, middle, right) — booleans</td>
-                            <td><code>buttons = pygame.mouse.get_pressed()</code></td>
-                        </tr>
-                        <tr>
-                            <td><code>pygame.mouse.set_visible(bool)</code></td>
-                            <td>Show/hide cursor</td>
-                            <td><code>pygame.mouse.set_visible(False)</code></td>
-                        </tr>
-                        <tr>
-                            <td><code>pygame.mouse.set_pos((x,y))</code></td>
-                            <td>Move cursor to position</td>
-                            <td><code>pygame.mouse.set_pos((400, 300))</code></td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">Mouse
-                    Events</h3>
-                <table class="theory-table">
-                    <thead>
-                        <tr>
-                            <th>Event</th>
-                            <th>When It Fires</th>
-                            <th>Attributes</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><code>MOUSEBUTTONDOWN</code></td>
-                            <td>Button pressed</td>
-                            <td><code>event.pos</code>, <code>event.button</code></td>
-                        </tr>
-                        <tr>
-                            <td><code>MOUSEBUTTONUP</code></td>
-                            <td>Button released</td>
-                            <td><code>event.pos</code>, <code>event.button</code></td>
-                        </tr>
-                        <tr>
-                            <td><code>MOUSEMOTION</code></td>
-                            <td>Cursor moved</td>
-                            <td><code>event.pos</code>, <code>event.rel</code></td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <div class="note-box">
-                    <h4><i class="fas fa-info-circle"></i> Button Numbers</h4>
-                    <p><code>event.button</code>: 1 = left, 2 = middle, 3 = right, 4 = scroll up, 5 = scroll down.</p>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-pencil-alt"></i> Worked Examples</h2>
-
-                <div class="worked-example">
-                    <h4><span class="step-num">1</span> Object Follows Mouse</h4>
-                    <div class="code-block"><code>import pygame, sys
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mouse Control — mr. TEA</title><link href="/assets/images/mr-tea.png" rel="icon" type="image/png"/>
+<meta content="PyGame mouse input, events, drawing, drag and drop. NIS Grade 12." name="description"/>
+<meta content="website" property="og:type"/><meta content="mr. TEA — CS Knowledge Base" property="og:site_name"/><meta content="Mouse Control — mr. TEA" property="og:title"/><meta content="Interactive mouse control in PyGame. NIS Grade 12." property="og:description"/><meta content="https://mr-tea.net/pages/12-programming/term2/mouse-control.html" property="og:url"/><meta content="https://mr-tea.net/assets/images/OG_mr-tea.net.png" property="og:image"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/><link href="/css/style.css" rel="stylesheet"/><link href="/css/lesson.css" rel="stylesheet"/>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-P4C0Y8SW2K"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P4C0Y8SW2K');</script>
+<style>
+.mouse-lesson{--ml-border:var(--border-color,#94a3b866);--ml-muted:var(--text-secondary,#64748b);--ml-accent:#2563eb}.mouse-lesson *{box-sizing:border-box}.mouse-lesson{min-width:0;max-width:100%}.ml-split>*,.ml-lab .layout>*{min-width:0;max-width:100%}.mouse-lesson pre{max-width:100%}.ml-card{border:1px solid var(--ml-border);border-radius:12px;padding:clamp(12px,2vw,20px);min-width:0;margin:12px 0}.ml-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.ml-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}.mouse-lesson canvas,.mouse-lesson svg{display:block;width:100%;height:auto;border-radius:9px}.mouse-lesson canvas{touch-action:none;cursor:crosshair;border:1px solid #8194aa;background:#142338}.mouse-lesson button,.mouse-lesson select,.mouse-lesson input[type=number]{font:inherit;color:var(--text-primary,inherit);background:var(--bg-secondary,transparent);border:1px solid var(--ml-border);border-radius:8px;padding:8px 12px}.mouse-lesson button{cursor:pointer}.mouse-lesson button:hover,.mouse-lesson button:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}.mouse-lesson button[aria-pressed=true],.mouse-lesson .ml-primary{background:#2563eb;color:white;border-color:#2563eb}.mouse-lesson button:disabled{opacity:.45;cursor:default}.ml-controls,.ml-tabs,.ml-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.ml-tabs button{flex:1 1 115px}.ml-tabs small{display:block;font-size:.72em}.ml-nav a{padding:7px 10px;border:1px solid var(--ml-border);border-radius:8px;text-decoration:none}.ml-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.ml-stat{border:1px solid var(--ml-border);border-radius:8px;padding:8px;min-width:0}.ml-stat small{display:block;color:var(--ml-muted);font-size:.75rem}.ml-stat strong{font-family:monospace;overflow-wrap:anywhere}.mouse-lesson pre{background:#142338;color:#e5edf7;padding:14px;border-radius:9px;overflow:auto;white-space:pre;line-height:1.55;font-size:clamp(12px,1.4vw,15px);tab-size:4;margin:10px 0;max-height:480px}.mouse-lesson pre code{color:inherit;background:none;padding:0}.ml-muted{color:var(--ml-muted);font-size:.88rem}.ml-steps{padding-left:24px}.ml-steps li{margin:5px 0}.ml-lab:fullscreen{background:var(--bg-primary,#fff);color:var(--text-primary,#172b40);padding:20px;overflow:auto}.ml-lab:fullscreen pre{font-size:clamp(16px,1.5vw,24px);max-height:60vh}.ml-lab:fullscreen canvas{max-height:65vh;object-fit:contain}.ml-log{height:190px;white-space:pre-wrap!important;overflow:auto}.ml-q label{display:block;margin:7px 0;cursor:pointer}.ml-q fieldset{border:0;margin:0;padding:0}.ml-q legend{font-weight:600}.ml-feedback{margin-top:8px;font-weight:600}.ml-correct{color:#16804b}.ml-wrong{color:#d14c4c}.ml-scroll{overflow-x:auto}.ml-flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.ml-flow span{padding:12px;border:1px solid var(--ml-border);border-radius:8px;text-align:center}.ml-visual{background:#142338;color:#e5edf7;padding:12px;border-radius:9px}.ml-color{width:38px;height:35px;padding:0!important}.ml-target{font-size:1.3rem;font-weight:700}.ml-status{min-height:1.5em}.ml-lab .arena{background:#f8fbff}.ml-lab .instruction{min-height:2em}.ml-lab .steps{padding-left:24px}.ml-lab .check{border-left:3px solid #22a06b;padding-left:12px}.ml-lab .tag{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ml-muted)}.ml-lab .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.ml-lab .stat{border:1px solid var(--ml-border);padding:8px;border-radius:8px}.ml-lab .stat small{display:block;font-size:.75rem}.ml-lab .stat strong{font-family:monospace;overflow-wrap:anywhere}.ml-lab .controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.ml-lab .foot{font-size:.85rem;color:var(--ml-muted)}.ml-lab details{margin:12px 0}.ml-lab summary{cursor:pointer;font-weight:600}.ml-lab .status{font-size:.85rem}.ml-lab .primary{background:#2563eb;color:white}.ml-lab .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}.ml-lab .panel{min-width:0}.ml-lab .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.ml-lab .tabs button{flex:1 1 115px}.ml-lab .tabs small{display:block}.ml-lab .panel h2{font-size:1.2rem}.ml-lab .layout pre{max-height:360px}@media(max-width:760px){.ml-split,.ml-lab .layout{grid-template-columns:minmax(0,1fr)}.ml-tabs button{flex:1 1 100px}}@media(prefers-reduced-motion:reduce){.mouse-lesson *{scroll-behavior:auto!important}}
+</style></head><body><div class="layout-wrapper"><main class="main-content"><div class="mobile-header"><div class="header-left"><button aria-label="Open menu" class="mobile-toggle" id="mobile-menu-btn"><i class="fas fa-bars"></i></button><a class="logo" href="/" style="margin-left:15px"><i class="fas fa-mug-hot logo-icon"></i><span class="logo-text">mr. TEA</span></a></div></div><div class="lesson-page"><div class="lesson-container mouse-lesson"><nav class="lesson-breadcrumb"><a href="/index.html">Home</a> <span class="sep">/</span> <a href="/index.html#syllabus">Grade 12 PROG</a> <span class="sep">/</span> <span>12.2A — Mouse Control</span></nav><div class="lesson-header"><div class="lesson-unit-badge"><i class="fab fa-python"></i> Unit 12.2A · Term 2</div><h1 class="lesson-title">Mouse Control</h1><p class="lesson-intro">Use mouse coordinates, button states and events to control game objects. Experiment, predict the output, then implement the same behaviour in PyGame.</p></div><div class="lesson-lo-card"><h3><i class="fas fa-bullseye"></i> Learning Objectives</h3><ul class="lesson-lo-list"><li><span class="lo-code">12.5.3.3</span> Code mouse control</li></ul></div><div class="lesson-pdf-block"><div class="lesson-pdf-icon"><i class="fas fa-file-powerpoint"></i></div><div class="lesson-pdf-info"><h4>Lesson Presentation</h4><p>12.2A-mouse-control.pdf · Slides for classroom use</p></div><div class="lesson-pdf-actions"><a class="lesson-pdf-btn view-btn" href="#"><i class="fas fa-eye"></i> View</a><a class="lesson-pdf-btn download-btn" href="#"><i class="fas fa-download"></i> Download</a></div></div><nav class="ml-nav" aria-label="Lesson sections"><a href="#concept">Concept</a><a href="#theory">Theory</a><a href="#lab">Mouse lab</a><a href="#state-vs-event">State vs event</a><a href="#inspector">Event inspector</a><a href="#examples">Examples</a><a href="#pitfalls">Pitfalls</a><a href="#tasks">Tasks</a><a href="#quiz">Quiz</a></nav><p class="ml-muted">All interactive outputs below are browser simulations of PyGame behaviour, not Python execution. On touchscreens, a finger simulates the left mouse button. Right/middle clicks and wheel scrolling have separate demonstration controls.</p><section class="lesson-section" id="concept"><h2 class="lesson-section-title"><i class="fas fa-lightbulb"></i> Conceptual Anchor</h2><div class="analogy-box"><h4>The Touch Screen Analogy</h4><p>Like a touchscreen detecting a tap, PyGame reads where the cursor is and what the user does. The game changes its objects in response.</p></div><div class="ml-card ml-flow"><span><strong>Input</strong><br>Move · click · hold</span> → <span><strong>Read</strong><br>Position or event</span> → <span><strong>Update</strong><br>Object properties</span> → <span><strong>Render</strong><br>Draw next frame</span></div><div class="ml-split"><div class="ml-card"><h3>Mouse buttons</h3><svg viewBox="0 0 340 210" role="img" aria-label="Mouse left button 1, middle button 2, right button 3"><rect x="115" y="12" width="110" height="186" rx="50" fill="#94a3b8"/><path d="M170 12 Q115 12 115 70 V90 H170Z" fill="#60a5fa"/><path d="M170 12 Q225 12 225 70 V90 H170Z" fill="#4ade80"/><rect x="160" y="30" width="20" height="40" rx="10" fill="#fbbf24"/><path d="M135 55H52 M205 55H285 M170 50V6H250" stroke="currentColor" fill="none"/><g fill="currentColor" font-size="12"><text x="5" y="42">Left (1)</text><text x="245" y="42">Right (3)</text><text x="255" y="12">Middle (2)</text></g></svg><p>Event button numbers start at 1; tuple indices start at 0.</p><div class="ml-controls"><button data-mbutton="1">Left</button><button data-mbutton="2">Middle</button><button data-mbutton="3">Right</button></div><pre id="buttonDemo">Select a button.</pre><p class="ml-muted">Illustration of one button held at a time.</p></div><div class="ml-card"><h3>Coordinate system</h3><canvas id="coords" width="400" height="250" aria-label="Move pointer to explore coordinates"></canvas><p id="coordText" aria-live="polite">Move or tap inside the grid.</p><div class="ml-controls"><button id="cursorToggle">Hide cursor</button><button id="warp">Simulate set_pos((200, 125))</button></div><p class="ml-muted">The simulated cursor jumps; a browser cannot reposition your real system pointer. Move or tap again to update it.</p></div></div></section><section class="lesson-section" id="theory"><h2 class="lesson-section-title"><i class="fas fa-book"></i> Rules &amp; Theory</h2><h3>Mouse Functions</h3><div class="ml-scroll"><table class="theory-table"><thead><tr><th>Function</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td><code>pygame.mouse.get_pos()</code></td><td>Current (x, y) relative to window top-left</td><td><code>mx, my = pygame.mouse.get_pos()</code></td></tr><tr><td><code>pygame.mouse.get_pressed()</code></td><td>Current left, middle, right states (Boolean tuple)</td><td><code>left = pygame.mouse.get_pressed()[0]</code></td></tr><tr><td><code>pygame.mouse.set_visible(bool)</code></td><td>Show or hide cursor; returns previous visibility</td><td><code>pygame.mouse.set_visible(False)</code></td></tr><tr><td><code>pygame.mouse.set_pos((x, y))</code></td><td>Move cursor inside the display coordinate system</td><td><code>pygame.mouse.set_pos((400, 300))</code></td></tr><tr><td><code>pygame.mouse.get_rel()</code></td><td>Movement since previous call</td><td><code>dx, dy = pygame.mouse.get_rel()</code></td></tr><tr><td><code>player.collidepoint(pos)</code></td><td>True if point lies inside a Rect (right and bottom excluded)</td><td><code>player.collidepoint(event.pos)</code></td></tr></tbody></table></div><h3>Mouse Events</h3><div class="ml-scroll"><table class="theory-table"><thead><tr><th>Event</th><th>When</th><th>Attributes</th></tr></thead><tbody><tr><td><code>MOUSEBUTTONDOWN</code></td><td>Button pressed</td><td>pos, button</td></tr><tr><td><code>MOUSEBUTTONUP</code></td><td>Button released</td><td>pos, button</td></tr><tr><td><code>MOUSEMOTION</code></td><td>Pointer moved</td><td>pos, rel, buttons</td></tr><tr><td><code>MOUSEWHEEL</code></td><td>Wheel scrolled (PyGame 2)</td><td>x, y, flipped</td></tr></tbody></table></div><div class="note-box"><h4>Button numbers and wheel events</h4><p>1 = left, 2 = middle, 3 = right; legacy wheel up/down use 4/5. In PyGame 2 use MOUSEWHEEL for scrolling; avoid counting both the wheel event and legacy button events for the same action.</p><p>Process the event queue every frame before polling the mouse state. Use <code>event.pos</code> to read where a click happened, not the cursor's potentially newer position.</p></div><p class="ml-muted">Reference: <a href="https://www.pygame.org/docs/ref/mouse.html">pygame.mouse</a> · <a href="https://www.pygame.org/docs/ref/event.html">pygame.event</a>.</p></section><section class="lesson-section" id="lab"><h2 class="lesson-section-title"><i class="fas fa-mouse"></i> Interactive Mouse Control Lab</h2><div class="ml-card ml-lab" id="mouseLab"><div class="ml-controls"><button id="full" type="button">Full screen</button></div><nav aria-label="Mouse control modes" class="tabs" id="tabs"></nav><div class="layout"><section class="panel"><h2 id="heading"></h2><p class="instruction" id="hint"></p><canvas aria-label="Interactive mouse-controlled character. Use the mouse or touch to demonstrate the selected mode." class="arena" height="440" id="arena" width="800"></canvas><div class="stats"><div class="stat"><small>Mouse position (x, y)</small><strong id="mousepos">—</strong></div><div class="stat"><small>Character centre (x, y)</small><strong id="playerpos">—</strong></div><div class="stat"><small>Last mouse event</small><strong id="eventname">—</strong></div><div class="stat"><small>Left button / drag</small><strong id="state">Released</strong></div></div><div class="controls"><button id="reset">↺ Reset character</button><button id="prev">← Previous</button><button class="primary" id="next">Next mode →</button></div><p class="foot">Canvas simulation, 800 × 440 logical pixels. Touch input simulates the left button.</p></section>
+<aside class="panel"><div class="tag">Python / PyGame</div><h2>How it works</h2><pre id="snippet"></pre><button id="copy">Copy code snippet</button><div aria-live="polite" class="status" id="copyStatus"></div><div class="tag">Step by step</div><ol class="steps" id="steps"></ol><div class="check"><strong>Predict → Test → Explain</strong><p id="challenge"></p></div><details><summary>Where does the code go?</summary><p id="placement"></p><pre id="loop"></pre></details></aside></div><p class="foot">mr-tea.net · Computer Science learning resources · Offline classroom demonstration</p><details><summary>Complete runnable Python program</summary><pre id="fullProgram"></pre><button type="button" data-copy="fullProgram">Copy full program</button></details></div></section><section class="lesson-section" id="state-vs-event"><h2 class="lesson-section-title"><i class="fas fa-exchange-alt"></i> State vs Event</h2><p>Hold the button for two seconds, then release it. A state condition is checked every frame; a press event is created once per press.</p><div class="ml-card"><button id="holdTest" class="ml-primary" style="touch-action:none;min-height:64px">Press and hold here</button> <button id="countReset">Reset counters</button><div class="ml-grid"><div class="ml-stat"><small>get_pressed()[0] — simulated 60 FPS</small><strong class="ml-target" id="stateCount">0</strong><svg viewBox="0 0 260 65" role="img" aria-label="State stays high while held"><path d="M8 50H45V12H210V50H252" fill="none" stroke="#22a06b" stroke-width="3"/><text x="127" y="63" text-anchor="middle" font-size="10" fill="currentColor">held interval</text></svg></div><div class="ml-stat"><small>MOUSEBUTTONDOWN — number of presses</small><strong class="ml-target" id="eventCount">0</strong><svg viewBox="0 0 260 65" role="img" aria-label="Event occurs once"><path d="M8 50H45V12H50V50H252" fill="none" stroke="#60a5fa" stroke-width="3"/><text x="127" y="63" text-anchor="middle" font-size="10" fill="currentColor">one press event</text></svg></div></div><p id="holdStatus">Released</p></div><div class="ml-grid"><div class="ml-card"><h4>Continuous action</h4><pre><code>if pygame.mouse.get_pressed()[0]:
+    x += 1</code></pre><p>Use for drawing or continuous movement.</p></div><div class="ml-card"><h4>One action per click</h4><pre><code>if event.type == pygame.MOUSEBUTTONDOWN:
+    if event.button == 1:
+        score += 1</code></pre><p>Use for buttons, selecting items or firing one shot.</p></div></div></section><section class="lesson-section" id="inspector"><h2 class="lesson-section-title"><i class="fas fa-terminal"></i> Mouse Event Inspector</h2><div class="ml-split"><div class="ml-card"><canvas id="inspect" width="400" height="240" aria-label="Mouse event test area"></canvas><p>Move, click or scroll inside the area. On touchscreens use the controls below for other buttons.</p><div class="ml-controls"><button data-evtbtn="1">Left click</button><button data-evtbtn="2">Middle click</button><button data-evtbtn="3">Right click</button><button data-wheel="1">Wheel up</button><button data-wheel="-1">Wheel down</button></div><label><input type="checkbox" id="motionLog" checked> Log movement</label> <button id="clearLog">Clear log</button></div><div class="ml-card"><h3>Live event log (simulated)</h3><pre class="ml-log" id="eventLog">Waiting for input…</pre><div class="ml-stat"><small>Current mouse button state (left, middle, right)</small><strong id="inspectState">(False, False, False)</strong></div><p class="ml-muted">Browser wheel motion is normalised to a direction (+1 / −1); actual PyGame scroll amounts may differ. Movement events are sampled from browser pointer events.</p></div></div><pre><code>for event in pygame.event.get():
+    if event.type == pygame.MOUSEMOTION:
+        print(event.pos, event.rel)
+    elif event.type == pygame.MOUSEBUTTONDOWN:
+        print(event.button, event.pos)
+    elif event.type == pygame.MOUSEBUTTONUP:
+        print(event.button, event.pos)
+    elif event.type == pygame.MOUSEWHEEL:
+        print(event.x, event.y)</code></pre></section><section class="lesson-section" id="examples"><h2 class="lesson-section-title"><i class="fas fa-pencil-alt"></i> Worked Examples</h2><article class="worked-example"><h4><span class="step-num">1</span> Object Follows Mouse</h4><p>Read the current position every frame. Use it as the centre of the circle.</p><div class="ml-split"><div><pre id="code-follower"><code>import pygame
 
 pygame.init()
-screen = pygame.display.set_mode((800, 600))
-pygame.display.set_caption("Mouse Follower")
+screen = pygame.display.set_mode((800, 440))
+pygame.display.set_caption(&#x27;Mouse Follower&#x27;)
 clock = pygame.time.Clock()
+BLUE = (23, 99, 181)
+GREEN = (19, 128, 92)
+WHITE = (248, 251, 255)
+RED = (255, 50, 50)
+font = pygame.font.SysFont(&quot;Arial&quot;, 18)
 
 running = True
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-
-    # Get mouse position
     mx, my = pygame.mouse.get_pos()
-
     screen.fill((30, 30, 30))
-
-    # Draw circle at mouse position
     pygame.draw.circle(screen, (0, 200, 255), (mx, my), 25)
-
-    # Show coordinates
-    font = pygame.font.SysFont("Arial", 18)
-    text = font.render(f"({mx}, {my})", True, (255, 255, 255))
+    text = font.render(f&quot;({mx}, {my})&quot;, True, (255, 255, 255))
     screen.blit(text, (mx + 30, my - 10))
-
     pygame.display.flip()
     clock.tick(60)
 
-pygame.quit()
-sys.exit()</code></div>
-                </div>
-
-                <div class="worked-example">
-                    <h4><span class="step-num">2</span> Click to Paint Dots</h4>
-                    <div class="code-block"><code>import pygame, sys
+pygame.quit()</code></pre><button data-copy="code-follower">Copy Python program</button></div><div class="ml-card"><canvas id="ex-follower" width="800" height="440" aria-label="Object Follows Mouse demonstration"></canvas><p>Move the cursor; on touchscreens slide your finger.</p><p class="ml-status" id="status-follower"></p><button data-reset="follower">Reset demo</button></div></div></article><article class="worked-example"><h4><span class="step-num">2</span> Click to Paint Dots</h4><p>Append event.pos to dots once per left click, then redraw every stored position after clearing the screen.</p><div class="ml-split"><div><pre id="code-dots"><code>import pygame
 
 pygame.init()
-screen = pygame.display.set_mode((800, 600))
-pygame.display.set_caption("Click Painter")
+screen = pygame.display.set_mode((800, 440))
+pygame.display.set_caption(&#x27;Click Painter&#x27;)
 clock = pygame.time.Clock()
-
-dots = []  # store painted dots
+BLUE = (23, 99, 181)
+GREEN = (19, 128, 92)
+WHITE = (248, 251, 255)
+RED = (255, 50, 50)
+dots = []
 
 running = True
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-        if event.type == pygame.MOUSEBUTTONDOWN:
-            if event.button == 1:  # left click
-                dots.append(event.pos)
-
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            dots.append(event.pos)
     screen.fill((255, 255, 255))
     for dot in dots:
-        pygame.draw.circle(screen, (255, 50, 50), dot, 15)
-
+        pygame.draw.circle(screen, RED, dot, 15)
     pygame.display.flip()
     clock.tick(60)
 
-pygame.quit()
-sys.exit()</code></div>
-                </div>
-
-                <div class="worked-example">
-                    <h4><span class="step-num">3</span> Clickable Button</h4>
-                    <div class="code-block"><code>import pygame, sys
+pygame.quit()</code></pre><button data-copy="code-dots">Copy Python program</button></div><div class="ml-card"><canvas id="ex-dots" width="800" height="440" aria-label="Click to Paint Dots demonstration"></canvas><p>Click or tap to add dots. Holding the mouse still does not add more.</p><p class="ml-status" id="status-dots"></p><button data-reset="dots">Reset demo</button></div></div></article><article class="worked-example"><h4><span class="step-num">3</span> Clickable Button</h4><p>Poll for hover. For clicks, use event.pos and check event.button == 1 before hit-testing.</p><div class="ml-split"><div><pre id="code-button"><code>import pygame
 
 pygame.init()
-screen = pygame.display.set_mode((800, 600))
-pygame.display.set_caption("Button Demo")
+screen = pygame.display.set_mode((800, 440))
+pygame.display.set_caption(&#x27;Clickable Button&#x27;)
 clock = pygame.time.Clock()
-font = pygame.font.SysFont("Arial", 28)
-
-# Button rect
-button = pygame.Rect(300, 250, 200, 60)
+BLUE = (23, 99, 181)
+GREEN = (19, 128, 92)
+WHITE = (248, 251, 255)
+RED = (255, 50, 50)
+button = pygame.Rect(300, 190, 200, 60)
 clicks = 0
+font = pygame.font.SysFont(&quot;Arial&quot;, 28)
 
 running = True
 while running:
-    mx, my = pygame.mouse.get_pos()
-
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-        if event.type == pygame.MOUSEBUTTONDOWN:
-            if button.collidepoint(mx, my):  # click on button?
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if button.collidepoint(event.pos):
                 clicks += 1
-
+    mx, my = pygame.mouse.get_pos()
+    color = (80, 180, 80) if button.collidepoint(mx, my) else (60, 120, 60)
     screen.fill((30, 30, 30))
-
-    # Change color on hover
-    if button.collidepoint(mx, my):
-        color = (80, 180, 80)  # green hover
-    else:
-        color = (60, 120, 60)
-
     pygame.draw.rect(screen, color, button, border_radius=8)
-    label = font.render(f"Clicks: {clicks}", True, (255, 255, 255))
+    label = font.render(f&quot;Clicks: {clicks}&quot;, True, (255, 255, 255))
     screen.blit(label, (button.x + 30, button.y + 15))
-
     pygame.display.flip()
     clock.tick(60)
 
-pygame.quit()
-sys.exit()</code></div>
-                </div>
-            </section>
+pygame.quit()</code></pre><button data-copy="code-button">Copy Python program</button></div><div class="ml-card"><canvas id="ex-button" width="800" height="440" aria-label="Clickable Button demonstration"></canvas><p>Move over the button, click inside, then click outside.</p><p class="ml-status" id="status-button"></p><button data-reset="button">Reset demo</button></div></div></article><article class="worked-example"><h4><span class="step-num">4</span> Drag and Drop</h4><p>Only start dragging on a hit. Store the grab offset, update during motion, clamp the rectangle and release on button-up.</p><div class="ml-split"><div><pre id="code-drag"><code>import pygame
 
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-exclamation-triangle"></i> Common Pitfalls</h2>
-                <div class="pitfall-box">
-                    <h4><i class="fas fa-bug"></i> get_pressed() vs MOUSEBUTTONDOWN Event</h4>
-                    <p><code>get_pressed()</code> returns the <strong>current state</strong> (held down?).
-                        <code>MOUSEBUTTONDOWN</code> fires <strong>once per click</strong>. For single-click actions
-                        (buttons), use the event. For continuous actions (dragging), use <code>get_pressed()</code>.</p>
-                </div>
-            </section>
+pygame.init()
+screen = pygame.display.set_mode((800, 440))
+pygame.display.set_caption(&#x27;Drag and drop&#x27;)
+clock = pygame.time.Clock()
+BLUE = (23, 99, 181)
+GREEN = (19, 128, 92)
+WHITE = (248, 251, 255)
+RED = (255, 50, 50)
+player = pygame.Rect(365, 195, 70, 50)
+dragging = False
+dx = dy = 0
 
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Tasks</h2>
-                <div class="assessment-tasks">
-                    <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Create a drawing app: hold left mouse button to draw a line trail as the mouse moves.</p>
-                    </div>
-                    <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Create a "target practice" game: random circles appear, click them to score points.</p>
-                    </div>
-                    <div class="task-item"><span class="task-level create">Create</span>
-                        <p>Build a color picker: 5 colored squares at the top, click one to select the paint color, then
-                            draw with that color.</p>
-                    </div>
-                </div>
-            </section>
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if player.collidepoint(event.pos):
+                dragging = True
+                dx = player.x - event.pos[0]
+                dy = player.y - event.pos[1]
+        elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+            dragging = False
+        elif event.type == pygame.WINDOWFOCUSLOST:
+            dragging = False
+        elif event.type == pygame.MOUSEMOTION and dragging:
+            player.topleft = (event.pos[0] + dx, event.pos[1] + dy)
+            player.clamp_ip(screen.get_rect())
+    screen.fill(WHITE)
+    pygame.draw.rect(screen, BLUE, player)
+    pygame.display.flip()
+    clock.tick(60)
 
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-question-circle"></i> Self-Check Quiz</h2>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q1: How do you get the current mouse position?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">
-                        <code>mx, my = pygame.mouse.get_pos()</code> — returns (x, y) tuple.</div>
-                </div>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q2: How do you detect if a button was clicked?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">Use
-                        <code>button_rect.collidepoint(mx, my)</code> inside a <code>MOUSEBUTTONDOWN</code> event to
-                        check if the click position is inside the button rectangle.</div>
-                </div>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q3: What button number is left click?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')"><code>event.button == 1</code>
-                        — 1=left, 2=middle, 3=right.</div>
-                </div>
-            </section>
+pygame.quit()</code></pre><button data-copy="code-drag">Copy Python program</button></div><div class="ml-card"><canvas id="ex-drag" width="800" height="440" aria-label="Drag and Drop demonstration"></canvas><p>Grab a corner of the rectangle, move it and release.</p><p class="ml-status" id="status-drag"></p><button data-reset="drag">Reset demo</button></div></div></article><article class="worked-example"><h4><span class="step-num">5</span> Freehand Drawing</h4><p>While held, join consecutive positions. Draw to a persistent surface and clear last when released to avoid connecting separate strokes.</p><div class="ml-split"><div><pre id="code-paint"><code>import pygame
 
-            <nav class="lesson-nav">
-                        <a href="movement-animation.html"><span class="nav-label">← Previous</span><span class="nav-title">Movement &amp;amp; Animation</span></a>
-                        <a href="../term3/keyboard-control.html"><span class="nav-label">Next →</span><span class="nav-title">Keyboard Control</span></a>
-                    </nav>
-        </div>
-        </div>
-    </main>
-  </div>
-    <footer class="site-footer">
-        <p>mr. TEA © 2025 — NIS Grade 12 Programming</p>
-    </footer>
+pygame.init()
+screen = pygame.display.set_mode((800, 440))
+pygame.display.set_caption(&#x27;Freehand Drawing&#x27;)
+clock = pygame.time.Clock()
+BLUE = (23, 99, 181)
+GREEN = (19, 128, 92)
+WHITE = (248, 251, 255)
+RED = (255, 50, 50)
+ink = pygame.Surface(screen.get_size())
+ink.fill(WHITE)
+last = None
 
-    <script src="/js/sidebar.js"></script>
-    <script src="/js/app.js"></script>
-</body>
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+    if pygame.mouse.get_pressed()[0]:
+        pos = pygame.mouse.get_pos()
+        if last is not None:
+            pygame.draw.line(ink, BLUE, last, pos, 5)
+        else:
+            pygame.draw.circle(ink, BLUE, pos, 2)
+        last = pos
+    else:
+        last = None
+    screen.fill(WHITE)
+    screen.blit(ink, (0, 0))
+    pygame.display.flip()
+    clock.tick(60)
 
-</html>
+pygame.quit()</code></pre><button data-copy="code-paint">Copy Python program</button></div><div class="ml-card"><canvas id="ex-paint" width="800" height="440" aria-label="Freehand Drawing demonstration"></canvas><p>Hold and draw; release and start a separate stroke.</p><p class="ml-status" id="status-paint"></p><button data-reset="paint">Reset demo</button></div></div></article></section><section class="lesson-section" id="pitfalls"><h2 class="lesson-section-title"><i class="fas fa-exclamation-triangle"></i> Common Pitfalls</h2><div class="ml-card"><h3>Drag with or without the grab offset</h3><p>Switch the mode, then grab a corner. Without an offset the rectangle snaps to the pointer; with an offset the same point stays under the pointer (unless clamped by a wall).</p><div class="ml-controls"><button id="offsetOn" aria-pressed="true">Preserve offset</button><button id="offsetOff" aria-pressed="false">Snap to cursor</button><button data-reset="offset">Reset</button></div><canvas id="ex-offset" width="800" height="440" aria-label="Compare drag offsets"></canvas><p class="ml-status" id="status-offset"></p></div><div class="ml-scroll"><table class="theory-table"><thead><tr><th>Common mistake</th><th>Consequence</th><th>Correction</th></tr></thead><tbody><tr><td>Polling for a single click</td><td>Score increases every held frame</td><td>Use MOUSEBUTTONDOWN</td></tr><tr><td>Reading get_pos() for an old click</td><td>Current pointer may have moved</td><td>Use event.pos</td></tr><tr><td>Ignoring event.button</td><td>Other buttons may trigger action</td><td>Check event.button == 1</td></tr><tr><td>Dragging without offset</td><td>Object snaps to cursor</td><td>Save the grab offset</td></tr><tr><td>Not clamping</td><td>Object can leave the window</td><td>player.clamp_ip(screen.get_rect())</td></tr><tr><td>Missing hit test</td><td>Clicks outside trigger selection</td><td>Rect.collidepoint(event.pos)</td></tr></tbody></table></div><div class="ml-card"><h3>Hit-test boundaries</h3><p>Rect(100, 70, 160, 90) covers x = 100…259 and y = 70…159. Test the edges.</p><canvas id="hitTest" width="400" height="240" aria-label="Test if a point is inside a rectangle"></canvas><p id="hitResult">Move or tap to test a point.</p><div class="ml-controls"><button data-hit="100,70">(100, 70)</button><button data-hit="259,159">(259, 159)</button><button data-hit="260,160">(260, 160)</button></div></div></section><section class="lesson-section" id="tasks"><h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Practical Tasks</h2><p>Try the expected behaviour first, then write your own PyGame program. The full task solutions are not provided here.</p><div class="task-item"><span class="task-level apply">Apply</span><h4>Drawing App</h4><p>Hold left mouse button to draw a line trail as the mouse moves.</p><div class="ml-card"><canvas id="ex-taskdraw" width="800" height="440" aria-label="Drawing App expected behaviour"></canvas><p id="status-taskdraw" class="ml-status"></p><button data-reset="taskdraw">Reset demo</button><details><summary>Hint</summary><p>Store previous position; connect points; reset previous position after release.</p></details></div></div><div class="task-item"><span class="task-level apply">Apply</span><h4>Target Practice</h4><p>Random circles appear; click a circle to score a point and spawn the next target.</p><div class="ml-card"><canvas id="ex-target" width="800" height="440" aria-label="Target Practice expected behaviour"></canvas><p id="status-target" class="ml-status"></p><button data-reset="target">Reset demo</button><details><summary>Hint</summary><p>Use the distance from the click to the target centre; only count left clicks.</p></details></div></div><div class="task-item"><span class="task-level create">Create</span><h4>Color Picker</h4><p>Build five coloured squares at the top. Click one to select the paint colour, then draw in that colour.</p><div class="ml-card"><canvas id="ex-picker" width="800" height="440" aria-label="Color Picker expected behaviour"></canvas><p id="status-picker" class="ml-status"></p><button data-reset="picker">Reset demo</button><details><summary>Hint</summary><p>Use Rect objects for swatches; separate palette clicks from drawing.</p></details></div></div></section><section class="lesson-section" id="quiz"><h2 class="lesson-section-title"><i class="fas fa-question-circle"></i> Self-Check Quiz</h2><form id="quizForm"><div class="ml-card ml-q"><fieldset><legend>1. Which function gives the current cursor position?</legend><label><input type="radio" name="q0" value="0"> pygame.mouse.get_pos()</label><label><input type="radio" name="q0" value="1"> pygame.mouse.get_pressed()</label><label><input type="radio" name="q0" value="2"> pygame.event.get()</label></fieldset><div class="ml-feedback" id="feedback0" aria-live="polite"></div></div><div class="ml-card ml-q"><fieldset><legend>2. What is the left button event number?</legend><label><input type="radio" name="q1" value="0"> 0</label><label><input type="radio" name="q1" value="1"> 1</label><label><input type="radio" name="q1" value="2"> 3</label></fieldset><div class="ml-feedback" id="feedback1" aria-live="polite"></div></div><div class="ml-card ml-q"><fieldset><legend>3. What is the left button tuple index in get_pressed()?</legend><label><input type="radio" name="q2" value="0"> 0</label><label><input type="radio" name="q2" value="1"> 1</label><label><input type="radio" name="q2" value="2"> 2</label></fieldset><div class="ml-feedback" id="feedback2" aria-live="polite"></div></div><div class="ml-card ml-q"><fieldset><legend>4. Which event fires when the button is released?</legend><label><input type="radio" name="q3" value="0"> MOUSEMOTION</label><label><input type="radio" name="q3" value="1"> MOUSEBUTTONDOWN</label><label><input type="radio" name="q3" value="2"> MOUSEBUTTONUP</label></fieldset><div class="ml-feedback" id="feedback3" aria-live="polite"></div></div><div class="ml-card ml-q"><fieldset><legend>5. A user holds the left button for 2 seconds at 60 FPS. How often is the state condition true, approximately?</legend><label><input type="radio" name="q4" value="0"> 1</label><label><input type="radio" name="q4" value="1"> 2</label><label><input type="radio" name="q4" value="2"> 120</label></fieldset><div class="ml-feedback" id="feedback4" aria-live="polite"></div></div><div class="ml-card ml-q"><fieldset><legend>6. How often does MOUSEBUTTONDOWN occur for one ordinary press and hold?</legend><label><input type="radio" name="q5" value="0"> Once</label><label><input type="radio" name="q5" value="1"> Every frame</label><label><input type="radio" name="q5" value="2"> Only when released</label></fieldset><div class="ml-feedback" id="feedback5" aria-live="polite"></div></div><div class="ml-card ml-q"><fieldset><legend>7. Which value is best for the position of a queued click?</legend><label><input type="radio" name="q6" value="0"> event.pos</label><label><input type="radio" name="q6" value="1"> pygame.mouse.get_pos()</label><label><input type="radio" name="q6" value="2"> event.rel</label></fieldset><div class="ml-feedback" id="feedback6" aria-live="polite"></div></div><div class="ml-card ml-q"><fieldset><legend>8. Rect(100, 70, 160, 90): is (260, 100) inside?</legend><label><input type="radio" name="q7" value="0"> Yes</label><label><input type="radio" name="q7" value="1"> No</label></fieldset><div class="ml-feedback" id="feedback7" aria-live="polite"></div></div><div class="ml-card ml-q"><fieldset><legend>9. Which event contains rel (relative movement)?</legend><label><input type="radio" name="q8" value="0"> MOUSEWHEEL</label><label><input type="radio" name="q8" value="1"> MOUSEMOTION</label><label><input type="radio" name="q8" value="2"> MOUSEBUTTONUP</label></fieldset><div class="ml-feedback" id="feedback8" aria-live="polite"></div></div><div class="ml-card ml-q"><fieldset><legend>10. A rectangle snaps to the pointer on drag start. What is missing?</legend><label><input type="radio" name="q9" value="0"> A larger window</label><label><input type="radio" name="q9" value="1"> A grab offset</label><label><input type="radio" name="q9" value="2"> A frame limit</label></fieldset><div class="ml-feedback" id="feedback9" aria-live="polite"></div></div><div class="ml-card ml-q"><fieldset><legend>11. Which code keeps a Rect inside the game window?</legend><label><input type="radio" name="q10" value="0"> player.clamp_ip(screen.get_rect())</label><label><input type="radio" name="q10" value="1"> player.collidepoint(event.pos)</label><label><input type="radio" name="q10" value="2"> pygame.mouse.set_visible(False)</label></fieldset><div class="ml-feedback" id="feedback10" aria-live="polite"></div></div><div class="ml-card ml-q"><fieldset><legend>12. Complete the condition for one left click: if event.type == pygame.MOUSEBUTTONDOWN and ____:</legend><label><input type="radio" name="q11" value="0"> event.button == 0</label><label><input type="radio" name="q11" value="1"> event.button == 1</label><label><input type="radio" name="q11" value="2"> pygame.mouse.get_pos() == 1</label></fieldset><div class="ml-feedback" id="feedback11" aria-live="polite"></div></div><div class="ml-controls"><button class="ml-primary" type="submit">Check answers</button><button type="reset">Try again</button></div><p id="quizScore" role="status"></p></form></section><nav class="lesson-nav"><a href="movement-animation.html"><span class="nav-label">← Previous</span><span class="nav-title">Movement &amp; Animation</span></a><a href="keyboard-control.html"><span class="nav-label">Next →</span><span class="nav-title">Keyboard Control</span></a></nav></div></div></main></div><footer class="site-footer"><p>mr. TEA © 2025 — NIS Grade 12 Programming</p></footer><script src="/js/sidebar.js"></script><script src="/js/app.js"></script><script>(()=>{
+'use strict';
+const modes=[
+{title:'Follow the mouse',hint:'Move the cursor around the game area without pressing a button. The blue character follows the mouse continuously.',code:'x, y = pygame.mouse.get_pos()\npygame.draw.circle(screen, BLUE, (x, y), 20)',steps:['Read the current mouse coordinates (x, y).','Use the coordinates as the centre of the circle.','Repeat every frame to follow the cursor.'],challenge:'Move the cursor without clicking. Why does the character still move?',placement:'Read the mouse position during the update stage of every game-loop iteration, then draw the circle.',loop:'while running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n    x, y = pygame.mouse.get_pos()\n    screen.fill(WHITE)\n    pygame.draw.circle(screen, BLUE, (x, y), 20)\n    pygame.display.flip()\n    clock.tick(60)'},
+{title:'Click to move',hint:'Click anywhere in the game area. Move the mouse again without clicking: the character stays at the last clicked position.',code:'if event.type == pygame.MOUSEBUTTONDOWN:\n    if event.button == 1:\n        x, y = event.pos',steps:['Detect a mouse button press event.','Check that the button is 1 (left click).','Store the position of the click, then draw at that position.'],challenge:'Click once, then move the cursor. Why is the circle not following it?',placement:'Put this event handler inside the event loop. Initialise x and y before the game loop; draw the circle after the event loop.',loop:'x, y = 400, 220  # Before the game loop\n# Inside the game loop:\nfor event in pygame.event.get():\n    if event.type == pygame.QUIT:\n        running = False\n    elif event.type == pygame.MOUSEBUTTONDOWN:\n        if event.button == 1:\n            x, y = event.pos\nscreen.fill(WHITE)\npygame.draw.circle(screen, BLUE, (x, y), 20)\npygame.display.flip()'},
+{title:'Click on a character',hint:'Click inside the rectangular character to change its colour. Click outside it to test whether the hit-test rejects the click.',code:'if event.type == pygame.MOUSEBUTTONDOWN:\n    if event.button == 1:\n        if player.collidepoint(event.pos):\n            selected = not selected',steps:['Detect a left-button press.','Test whether the clicked point is inside the player Rect.','Toggle the Boolean selected and draw using the appropriate colour.'],challenge:'Click exactly outside the rectangle. Why does the colour stay the same?',placement:'Create player as a pygame.Rect and set selected = False before the loop. Put the event handler in the event loop and draw after it.',loop:'# Before the game loop:\nplayer = pygame.Rect(365, 195, 70, 50)\nselected = False\n# After processing events each frame:\ncolour = GREEN if selected else BLUE\npygame.draw.rect(screen, colour, player)'},
+{title:'Hold to move',hint:'Hold the left mouse button and move the cursor. Release the button: the character stops moving.',code:'if pygame.mouse.get_pressed()[0]:\n    player.center = pygame.mouse.get_pos()\n    player.clamp_ip(screen.get_rect())',steps:['Read the current mouse button state every frame.','If the left button (index 0) is pressed, update the character centre.','Keep the character within the game window using clamp_ip().'],challenge:'Press outside the character and move. Does the character follow? How is this different from drag and drop?',placement:'Check the button state in the update stage, after handling events. Initialise player before the game loop.',loop:'player = pygame.Rect(365, 195, 70, 50)\n# Inside the game loop, after events:\nif pygame.mouse.get_pressed()[0]:\n    player.center = pygame.mouse.get_pos()\n    player.clamp_ip(screen.get_rect())\nscreen.fill(WHITE)\npygame.draw.rect(screen, BLUE, player)\npygame.display.flip()'},
+{title:'Drag and drop',hint:'Press inside the character, hold, drag and release. Try grabbing a corner: the character keeps the original grab point instead of snapping to the cursor.',code:'if event.type == pygame.MOUSEBUTTONDOWN:\n    if event.button == 1 and player.collidepoint(event.pos):\n        dragging = True\n        dx = player.x - event.pos[0]\n        dy = player.y - event.pos[1]\nelif event.type == pygame.MOUSEBUTTONUP:\n    if event.button == 1:\n        dragging = False\nelif event.type == pygame.MOUSEMOTION and dragging:\n    player.topleft = (event.pos[0] + dx,\n                      event.pos[1] + dy)\n    player.clamp_ip(screen.get_rect())',steps:['Start dragging only if the left click hits the character.','Save the offset between the mouse and the rectangle’s top-left corner.','During mouse motion, add the offset to the new mouse position.','Stop dragging when the left button is released.'],challenge:'Try pressing outside the character, then moving across it. Why does it not start dragging?',placement:'Initialise player, dragging = False, and dx = dy = 0 before the game loop. Put the entire event handler inside the event loop.',loop:'player = pygame.Rect(365, 195, 70, 50)\ndragging = False\ndx = dy = 0\n# Inside the game loop:\nfor event in pygame.event.get():\n    # Handle QUIT and the mouse events above\n    ...\n# Draw the player after the event loop.'}
+];
+const programs=["import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((800, 440))\npygame.display.set_caption('Follow the mouse')\nclock = pygame.time.Clock()\nBLUE = (23, 99, 181)\nGREEN = (19, 128, 92)\nWHITE = (248, 251, 255)\nRED = (255, 50, 50)\n\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n    x, y = pygame.mouse.get_pos()\n    screen.fill(WHITE)\n    pygame.draw.circle(screen, BLUE, (x, y), 20)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()", "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((800, 440))\npygame.display.set_caption('Click to move')\nclock = pygame.time.Clock()\nBLUE = (23, 99, 181)\nGREEN = (19, 128, 92)\nWHITE = (248, 251, 255)\nRED = (255, 50, 50)\nx, y = 400, 220\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:\n            x, y = event.pos\n    screen.fill(WHITE)\n    pygame.draw.circle(screen, BLUE, (x, y), 20)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()", "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((800, 440))\npygame.display.set_caption('Click on a character')\nclock = pygame.time.Clock()\nBLUE = (23, 99, 181)\nGREEN = (19, 128, 92)\nWHITE = (248, 251, 255)\nRED = (255, 50, 50)\nplayer = pygame.Rect(365, 195, 70, 50)\nselected = False\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:\n            if player.collidepoint(event.pos):\n                selected = not selected\n    screen.fill(WHITE)\n    pygame.draw.rect(screen, GREEN if selected else BLUE, player)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()", "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((800, 440))\npygame.display.set_caption('Hold to move')\nclock = pygame.time.Clock()\nBLUE = (23, 99, 181)\nGREEN = (19, 128, 92)\nWHITE = (248, 251, 255)\nRED = (255, 50, 50)\nplayer = pygame.Rect(365, 195, 70, 50)\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n    if pygame.mouse.get_pressed()[0]:\n        player.center = pygame.mouse.get_pos()\n        player.clamp_ip(screen.get_rect())\n    screen.fill(WHITE)\n    pygame.draw.rect(screen, BLUE, player)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()", "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((800, 440))\npygame.display.set_caption('Drag and drop')\nclock = pygame.time.Clock()\nBLUE = (23, 99, 181)\nGREEN = (19, 128, 92)\nWHITE = (248, 251, 255)\nRED = (255, 50, 50)\nplayer = pygame.Rect(365, 195, 70, 50)\ndragging = False\ndx = dy = 0\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:\n            if player.collidepoint(event.pos):\n                dragging = True\n                dx = player.x - event.pos[0]\n                dy = player.y - event.pos[1]\n        elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:\n            dragging = False\n        elif event.type == pygame.WINDOWFOCUSLOST:\n            dragging = False\n        elif event.type == pygame.MOUSEMOTION and dragging:\n            player.topleft = (event.pos[0] + dx, event.pos[1] + dy)\n            player.clamp_ip(screen.get_rect())\n    screen.fill(WHITE)\n    pygame.draw.rect(screen, BLUE, player)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()"];
+const $=id=>document.getElementById(id), c=$('arena'),ctx=c.getContext('2d');
+let mode=0,x=400,y=220,mx=null,my=null,held=false,drag=false,selected=false,ox=0,oy=0,evt='—',activePointer=null;
+function reset(){if(activePointer!==null&&c.hasPointerCapture(activePointer))c.releasePointerCapture(activePointer);activePointer=null;x=400;y=220;mx=null;my=null;held=false;drag=false;selected=false;ox=oy=0;evt='—';draw()}
+function selectMode(i){mode=i;const m=modes[i];$('heading').textContent=`Step ${i+1}. ${m.title}`;$('hint').textContent=m.hint;$('snippet').textContent=m.code;$('fullProgram').textContent=programs[i];$('steps').replaceChildren(...m.steps.map(s=>{let li=document.createElement('li');li.textContent=s;return li}));$('challenge').textContent=m.challenge;$('placement').textContent=m.placement;$('loop').textContent=m.loop;$('copyStatus').textContent='';[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));$('prev').disabled=i===0;$('next').disabled=i===modes.length-1;$('prev').style.opacity=i===0?.4:1;$('next').style.opacity=i===modes.length-1?.4:1;reset()}
+modes.forEach((m,i)=>{const b=document.createElement('button');b.type='button';const small=document.createElement('small');small.textContent=`Step 0${i+1}`;b.append(small,document.createTextNode(m.title));b.addEventListener('click',()=>selectMode(i));$('tabs').appendChild(b)});
+function draw(){ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,c.width,c.height);ctx.strokeStyle='#dfE8f3';ctx.lineWidth=1;for(let a=0;a<=c.width;a+=50){ctx.beginPath();ctx.moveTo(a,0);ctx.lineTo(a,c.height);ctx.stroke()}for(let a=0;a<=c.height;a+=50){ctx.beginPath();ctx.moveTo(0,a);ctx.lineTo(c.width,a);ctx.stroke()}ctx.font='13px Consolas, monospace';ctx.fillStyle='#657b91';ctx.fillText('(0, 0)',8,18);ctx.fillText('x →',760,18);ctx.fillText('y ↓',8,425);
+if(mx!==null&&my!==null&&mx>=0&&mx<c.width&&my>=0&&my<c.height){ctx.strokeStyle='#9eb3c9';ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(mx,0);ctx.lineTo(mx,c.height);ctx.moveTo(0,my);ctx.lineTo(c.width,my);ctx.stroke();ctx.setLineDash([])}
+ctx.fillStyle=selected?'#13805c':'#1763b5';ctx.strokeStyle='#0c3e78';ctx.lineWidth=2;if(mode<2){ctx.beginPath();ctx.arc(x,y,20,0,Math.PI*2);ctx.fill();ctx.stroke()}else{ctx.fillRect(x-35,y-25,70,50);ctx.strokeRect(x-35,y-25,70,50);ctx.fillStyle='#fff';ctx.fillRect(x-17,y-10,10,10);ctx.fillRect(x+7,y-10,10,10);ctx.fillRect(x-11,y+8,22,3)}if(drag){ctx.strokeStyle='#d18a12';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x-35-ox,y-25-oy,6,0,Math.PI*2);ctx.stroke()}
+$('mousepos').textContent=mx===null?'—':`(${mx}, ${my})`;$('playerpos').textContent=`(${x}, ${y})`;$('eventname').textContent=evt;$('state').textContent=drag?'Dragging':held?'Pressed':'Released'}
+function pos(e){const r=c.getBoundingClientRect();mx=Math.floor((e.clientX-r.left)*c.width/r.width);my=Math.floor((e.clientY-r.top)*c.height/r.height)}
+function hit(){return mx>=x-35&&mx<x+35&&my>=y-25&&my<y+25}
+function move(nx,ny){x=Math.max(35,Math.min(c.width-35,nx));y=Math.max(25,Math.min(c.height-25,ny))}
+c.addEventListener('pointermove',e=>{if(activePointer!==null&&e.pointerId!==activePointer)return;pos(e);evt='MOUSEMOTION';if(mode===0){x=mx;y=my}if(mode===3&&held)move(mx,my);if(mode===4&&drag)move(mx+35+ox,my+25+oy);draw()});
+c.addEventListener('pointerdown',e=>{if(e.button!==0||activePointer!==null)return;pos(e);held=true;activePointer=e.pointerId;evt='MOUSEBUTTONDOWN';c.setPointerCapture(e.pointerId);if(mode===0||mode===1){x=mx;y=my}if(mode===2&&hit())selected=!selected;if(mode===3)move(mx,my);if(mode===4&&hit()){drag=true;ox=x-35-mx;oy=y-25-my}draw()});
+function release(e){if(activePointer!==e.pointerId)return;pos(e);held=false;drag=false;activePointer=null;evt='MOUSEBUTTONUP';draw()}
+c.addEventListener('pointerup',release);c.addEventListener('pointercancel',e=>{if(activePointer===e.pointerId){held=false;drag=false;activePointer=null;evt='Cancelled';draw()}});c.addEventListener('lostpointercapture',()=>{if(activePointer!==null){activePointer=null;held=false;drag=false;draw()}});c.addEventListener('pointerleave',()=>{if(activePointer===null){mx=my=null;draw()}});c.addEventListener('contextmenu',e=>e.preventDefault());
+$('reset').onclick=reset;$('prev').onclick=()=>{if(mode>0)selectMode(mode-1)};$('next').onclick=()=>{if(mode<4)selectMode(mode+1)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(modes[mode].code);$('copyStatus').textContent='Copied.'}catch(e){const range=document.createRange();range.selectNodeContents($('snippet'));const s=window.getSelection();s.removeAllRanges();s.addRange(range);$('copyStatus').textContent='Code selected. Press Ctrl+C (Windows) or Cmd+C (Mac).'}};
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('mouseLab').requestFullscreen()}catch(e){$('full').textContent='Full screen unavailable (try F11)'}};document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'});
+selectMode(0);
+})();</script><script>
+const mouseQuiz=[[0, "get_pos() returns an (x, y) tuple."], [1, "event.button uses 1 for the left button."], [0, "The three-element tuple begins at index 0."], [2, "MOUSEBUTTONUP marks release."], [2, "The condition is checked once per frame."], [0, "A down event occurs at the initial press."], [0, "event.pos records the position associated with the event."], [1, "The right boundary x=260 is excluded."], [1, "MOUSEMOTION has pos and rel attributes."], [1, "Save the difference between object and pointer coordinates."], [0, "clamp_ip modifies the rectangle in place."], [1, "Check the event button number, not a tuple index."]];
+(()=>{'use strict';
+const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll('.mouse-lesson '+q)], clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), tuple=a=>'('+a.join(', ')+')', bool=b=>b?'True':'False';
+function point(c,e){const r=c.getBoundingClientRect();return [Math.floor((e.clientX-r.left-c.clientLeft)*c.width/c.clientWidth),Math.floor((e.clientY-r.top-c.clientTop)*c.height/c.clientHeight)]}
+function grid(c,light=false){const g=c.getContext('2d');g.fillStyle=light?'#f8fbff':'#142338';g.fillRect(0,0,c.width,c.height);g.strokeStyle=light?'#dce7f1':'#304259';g.lineWidth=1;g.beginPath();for(let x=0;x<c.width;x+=50){g.moveTo(x,0);g.lineTo(x,c.height)}for(let y=0;y<c.height;y+=50){g.moveTo(0,y);g.lineTo(c.width,y)}g.stroke();g.fillStyle=light?'#52677a':'#b4c4d8';g.font='14px monospace';g.fillText('(0, 0)',8,17);return g}
+function circle(g,x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+function text(g,s,x,y,color='#e5edf7',size=20){g.fillStyle=color;g.font=`${size}px monospace`;g.fillText(s,x,y)}
+function cross(g,c,x,y){g.setLineDash([4,4]);g.strokeStyle='#8298b4';g.beginPath();g.moveTo(x,0);g.lineTo(x,c.height);g.moveTo(0,y);g.lineTo(c.width,y);g.stroke();g.setLineDash([])}
+function buttonTuple(bits){return tuple([1,4,2].map(b=>bool(!!(bits&b))))}
+all('[data-mbutton]').forEach(b=>b.onclick=()=>{const n=+b.dataset.mbutton;$('buttonDemo').textContent=`event.button = ${n}\npygame.mouse.get_pressed()\n→ ${tuple([1,2,3].map(i=>bool(i===n)))}`;all('[data-mbutton]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+const cc=$('coords');let cp=[200,125],visible=true;
+function drawCoords(){const g=grid(cc);cross(g,cc,...cp);if(visible){circle(g,...cp,6,'#facc15');g.strokeStyle='white';g.beginPath();g.moveTo(cp[0],cp[1]);g.lineTo(cp[0]+13,cp[1]+20);g.stroke()}text(g,tuple(cp),clamp(cp[0]+10,5,310),clamp(cp[1]-12,18,235));$('coordText').textContent=`get_pos() → ${tuple(cp)} · cursor visible: ${bool(visible)}`}
+function coordMove(e){cp=point(cc,e).map((v,i)=>clamp(v,0,(i?cc.height:cc.width)-1));drawCoords()}
+cc.onpointermove=coordMove;cc.onpointerdown=coordMove;$('cursorToggle').onclick=()=>{visible=!visible;cc.style.cursor=visible?'crosshair':'none';$('cursorToggle').textContent=visible?'Hide cursor':'Show cursor';drawCoords()};$('warp').onclick=()=>{cp=[200,125];drawCoords()};drawCoords();
+// fixed-rate conceptual counter, independent of actual browser frame rate
+let count=0,presses=0,heldAt=null;const hold=$('holdTest');function refreshCount(){const extra=heldAt===null?0:Math.floor((performance.now()-heldAt)*60/1000);$('stateCount').textContent=count+extra;$('eventCount').textContent=presses;$('holdStatus').textContent=heldAt===null?'Released':'Held — state checked each simulated frame'}function startHold(){if(heldAt!==null)return;heldAt=performance.now();presses++;refreshCount()}function stopHold(){if(heldAt===null)return;count+=Math.floor((performance.now()-heldAt)*60/1000);heldAt=null;refreshCount()}
+hold.onpointerdown=e=>{if(e.button!==0)return;hold.setPointerCapture(e.pointerId);startHold()};hold.onpointerup=stopHold;hold.onpointercancel=stopHold;hold.onlostpointercapture=stopHold;hold.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)startHold()}};hold.onkeyup=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();stopHold()}};hold.onblur=stopHold;window.addEventListener('blur',stopHold);$('countReset').onclick=()=>{stopHold();count=presses=0;refreshCount()};setInterval(()=>{if(heldAt!==null)refreshCount()},30);
+// event inspector: real browser events mapped to PyGame attributes
+const ic=$('inspect');let ip=[200,120],prev=null,logs=[],bits=0;function renderInspect(){const g=grid(ic);cross(g,ic,...ip);circle(g,...ip,6,'#60a5fa');text(g,tuple(ip),clamp(ip[0]+10,5,300),clamp(ip[1]-10,20,230));$('inspectState').textContent=buttonTuple(bits)}function log(s){logs.unshift(s);logs=logs.slice(0,24);$('eventLog').textContent=logs.join('\n\n')}
+function pgButton(e){return [1,2,3][e.button]||null}ic.oncontextmenu=e=>e.preventDefault();ic.onauxclick=e=>e.preventDefault();ic.onpointermove=e=>{ip=point(ic,e);bits=e.buttons;let rel=prev?[ip[0]-prev[0],ip[1]-prev[1]]:[0,0];prev=ip;if($('motionLog').checked)log(`MOUSEMOTION\npos = ${tuple(ip)}  rel = ${tuple(rel)}\nbuttons = ${buttonTuple(bits)}`);renderInspect()};ic.onpointerdown=e=>{const b=pgButton(e);if(!b)return;ip=point(ic,e);bits=e.buttons;ic.setPointerCapture(e.pointerId);log(`MOUSEBUTTONDOWN\nbutton = ${b}  pos = ${tuple(ip)}`);renderInspect()};ic.onpointerup=e=>{ip=point(ic,e);bits=e.buttons;const b=pgButton(e);if(b)log(`MOUSEBUTTONUP\nbutton = ${b}  pos = ${tuple(ip)}`);renderInspect()};ic.onpointercancel=ic.onlostpointercapture=()=>{bits=0;prev=null;renderInspect()};ic.onpointerleave=()=>{prev=null};ic.addEventListener('wheel',e=>{e.preventDefault();log(`MOUSEWHEEL\nx = ${Math.sign(e.deltaX)}  y = ${-Math.sign(e.deltaY)}`)},{passive:false});all('[data-evtbtn]').forEach(b=>b.onclick=()=>{const n=+b.dataset.evtbtn;log(`MOUSEBUTTONDOWN (simulated)\nbutton = ${n}  pos = ${tuple(ip)}`);log(`MOUSEBUTTONUP (simulated)\nbutton = ${n}  pos = ${tuple(ip)}`);bits=0;renderInspect()});all('[data-wheel]').forEach(b=>b.onclick=()=>log(`MOUSEWHEEL (simulated)\nx = 0  y = ${b.dataset.wheel}`));$('clearLog').onclick=()=>{logs=[];$('eventLog').textContent='Waiting for input…'};renderInspect();
+// independent canvases for examples, comparison, and expected task outputs
+const palette=['#ef4444','#2563eb','#16a34a','#eab308','#111827'];let preserve=true;const resetters={};
+function setupDemo(key){const c=$('ex-'+key),g=c.getContext('2d'),status=$('status-'+key),W=c.width,H=c.height;let p,player,clicks,dots,strokes,score,target,dragging,pid,last,offset,color;const isDrag=key==='drag'||key==='offset',isPaint=['paint','taskdraw','picker'].includes(key);function spawn(){return [45+Math.random()*(W-90),75+Math.random()*(H-120)]}function reset(){if(pid!==null&&pid!==undefined&&c.hasPointerCapture(pid))c.releasePointerCapture(pid);p=[400,220];player=[365,195];clicks=0;dots=[];strokes=[];score=0;target=spawn();dragging=false;pid=null;last=null;offset=[0,0];color=1;draw()}function inRect(pos,x,y,w,h){return pos[0]>=x&&pos[0]<x+w&&pos[1]>=y&&pos[1]<y+h}function dragMove(){player=[clamp(p[0]+offset[0],0,W-70),clamp(p[1]+offset[1],0,H-50)]}function draw(){const light=['dots','paint','taskdraw','picker'].includes(key);g.fillStyle=light?'#f8fbff':'#1e1e1e';g.fillRect(0,0,W,H);if(key==='follower'){circle(g,...p,25,'#00c8ff');text(g,tuple(p),clamp(p[0]+30,5,W-120),clamp(p[1]-10,18,H-5));status.textContent='mx, my = '+tuple(p)}else if(key==='dots'){dots.forEach(d=>circle(g,...d,15,'#ff3232'));status.textContent=`len(dots) = ${dots.length} · last dot = ${dots.length?tuple(dots.at(-1)):'None'}`}else if(key==='button'){const hover=inRect(p,300,190,200,60);g.fillStyle=hover?'#50b450':'#3c783c';g.beginPath();g.roundRect(300,190,200,60,8);g.fill();text(g,`Clicks: ${clicks}`,330,228,'white',28);status.textContent=`collidepoint = ${bool(hover)} · clicks = ${clicks}`}else if(isDrag){g.fillStyle='#1763b5';g.fillRect(...player,70,50);g.strokeStyle='#8fc4fc';g.strokeRect(...player,70,50);if(dragging){circle(g,...p,5,'#facc15');g.strokeStyle='#facc15';g.beginPath();g.moveTo(...player);g.lineTo(...p);g.stroke()}status.textContent=`player.topleft = ${tuple(player)} · dragging = ${bool(dragging)} · offset = ${tuple(offset)}`}else if(isPaint){for(const s of strokes){g.strokeStyle=palette[s.color];g.fillStyle=palette[s.color];g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(...s.a);g.lineTo(...s.b);g.stroke();if(s.a[0]===s.b[0]&&s.a[1]===s.b[1])circle(g,...s.a,2.5,palette[s.color])}if(key==='picker'){g.fillStyle='#e1e8f0';g.fillRect(0,0,W,60);palette.forEach((col,i)=>{g.fillStyle=col;g.fillRect(12+i*58,8,44,44);if(i===color){g.strokeStyle='#0f172a';g.lineWidth=3;g.strokeRect(9+i*58,5,50,50)}})}status.textContent=key==='picker'?`Selected color: ${['Red','Blue','Green','Yellow','Black'][color]}`:`Drawing = ${bool(dragging)} · segments = ${strokes.length}`}else if(key==='target'){circle(g,...target,35,'#ef4444');circle(g,...target,23,'white');circle(g,...target,11,'#ef4444');text(g,`Score: ${score}`,12,30,'white',24);status.textContent=`Score = ${score} · click the target`}}
+function paintPoint(){if(key==='picker'&&p[1]<60){last=null;return}if(last)strokes.push({a:last,b:[...p],color});else strokes.push({a:[...p],b:[...p],color});last=[...p]}
+c.oncontextmenu=e=>e.preventDefault();c.onpointerdown=e=>{if(e.button!==0||pid!==null)return;p=point(c,e);pid=e.pointerId;c.setPointerCapture(pid);if(key==='dots')dots.push([...p]);else if(key==='button'&&inRect(p,300,190,200,60))clicks++;else if(isDrag&&inRect(p,...player,70,50)){dragging=true;offset=(key==='offset'&&!preserve)?[-35,-25]:[player[0]-p[0],player[1]-p[1]];dragMove()}else if(isPaint){if(key==='picker'&&p[1]<60){palette.forEach((_,i)=>{if(inRect(p,12+i*58,8,44,44))color=i})}else{dragging=true;last=null;paintPoint()}}else if(key==='target'&&Math.hypot(p[0]-target[0],p[1]-target[1])<=35){score++;target=spawn()}draw()};c.onpointermove=e=>{if(pid!==null&&e.pointerId!==pid)return;p=point(c,e);if(dragging&&isDrag)dragMove();if(dragging&&isPaint)paintPoint();draw()};function release(e){if(pid!==e.pointerId)return;pid=null;dragging=false;last=null;draw()}c.onpointerup=release;c.onpointercancel=release;c.onlostpointercapture=release;c.onpointerleave=()=>{if(pid===null&&key==='button'){p=[-1,-1];draw()}};resetters[key]=reset;reset()}
+['follower','dots','button','drag','paint','offset','taskdraw','target','picker'].forEach(setupDemo);all('[data-reset]').forEach(b=>b.onclick=()=>resetters[b.dataset.reset]());$('offsetOn').onclick=()=>{preserve=true;$('offsetOn').setAttribute('aria-pressed','true');$('offsetOff').setAttribute('aria-pressed','false');resetters.offset()};$('offsetOff').onclick=()=>{preserve=false;$('offsetOn').setAttribute('aria-pressed','false');$('offsetOff').setAttribute('aria-pressed','true');resetters.offset()};
+const hc=$('hitTest');function hitDraw(p){const g=grid(hc);const inside=p[0]>=100&&p[0]<260&&p[1]>=70&&p[1]<160;g.fillStyle='#2563eb55';g.fillRect(100,70,160,90);g.strokeStyle='#60a5fa';g.strokeRect(100,70,160,90);circle(g,...p,5,inside?'#4ade80':'#fb7185');$('hitResult').textContent=`rect.collidepoint(${tuple(p)}) → ${bool(inside)}`};hc.onpointermove=e=>hitDraw(point(hc,e));hc.onpointerdown=e=>hitDraw(point(hc,e));all('[data-hit]').forEach(b=>b.onclick=()=>hitDraw(b.dataset.hit.split(',').map(Number)));hitDraw([100,70]);
+// copying, including local/offline fallback
+all('[data-copy]').forEach(b=>b.onclick=async()=>{const node=$(b.dataset.copy),s=node.textContent,original=b.textContent;try{await navigator.clipboard.writeText(s);b.textContent='Copied!'}catch{const range=document.createRange();range.selectNodeContents(node);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);b.textContent='Selected — Ctrl/Cmd+C'}setTimeout(()=>b.textContent=original,2000)});
+$('quizForm').onsubmit=e=>{e.preventDefault();let score=0,answered=0;mouseQuiz.forEach(([correct,ex],i)=>{const a=document.querySelector(`input[name="q${i}"]:checked`),fb=$('feedback'+i);if(!a){fb.textContent='Not answered. '+ex;fb.className='ml-feedback ml-wrong';return}answered++;const ok=+a.value===correct;score+=Number(ok);fb.textContent=(ok?'Correct. ':'Incorrect. ')+ex;fb.className='ml-feedback '+(ok?'ml-correct':'ml-wrong')});$('quizScore').textContent=`Score: ${score} / ${mouseQuiz.length} · Answered: ${answered} / ${mouseQuiz.length}`};$('quizForm').onreset=()=>{mouseQuiz.forEach((_,i)=>{$('feedback'+i).textContent='';$('feedback'+i).className='ml-feedback'});$('quizScore').textContent=''};
+})();
+
+</script></body></html>
