@@ -1,157 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movement &amp; Animation — mr. TEA</title><link rel="icon" type="image/png" href="/assets/images/mr-tea.png">
+<meta name="description" content="PyGame movement, velocity, bouncing, frame tracing and animation. NIS Grade 12.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mr. TEA — CS Knowledge Base"><meta property="og:title" content="Movement &amp; Animation — mr. TEA"><meta property="og:description" content="Interactive movement and animation in PyGame. NIS Grade 12."><meta property="og:url" content="https://mr-tea.net/pages/12-programming/term2/movement-animation.html"><meta property="og:image" content="https://mr-tea.net/assets/images/OG_mr-tea.net.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/lesson.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P4C0Y8SW2K"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P4C0Y8SW2K');</script>
+<style>
+.draw-lab{--d-border:var(--border-color,#64748b55);--d-panel:var(--bg-secondary,transparent);color:var(--text-primary,inherit)}
+.draw-lab *{box-sizing:border-box}.draw-lab svg,.draw-lab canvas{display:block;width:100%;height:auto;border-radius:10px}.draw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}.draw-card{border:1px solid var(--d-border);border-radius:12px;padding:14px;background:var(--d-panel);min-width:0}.draw-card h4{margin:0 0 10px;font-size:1rem}.draw-card p{margin:9px 0;font-size:.9rem}.draw-card code{overflow-wrap:anywhere}.draw-card svg{background:#192332}.draw-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.draw-split>*{min-width:0}.draw-controls{display:grid;gap:10px}.draw-control{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center;font-size:.9rem}.draw-control input[type=range]{grid-column:1/-1;width:100%;accent-color:#5791f5}.draw-lab select,.draw-lab button,.draw-lab input[type=color]{font:inherit;color:inherit;background:var(--d-panel);border:1px solid var(--d-border);border-radius:7px;padding:8px}.draw-lab select option{color:#111827;background:white}.draw-lab button{cursor:pointer}.draw-lab button:hover,.draw-lab button:focus-visible{outline:2px solid #5791f5;outline-offset:2px}.draw-lab input[type=color]{width:65px;height:38px;padding:3px}.draw-lab pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;background:#192332;color:#e2e8f0;border-radius:8px;padding:12px;font-size:.85rem}.draw-lab .draw-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.draw-lab .draw-caption{font-size:.83rem;opacity:.8;margin-top:8px}.draw-lab .draw-scroll{overflow-x:auto}.draw-lab .draw-scroll table{min-width:560px}.draw-lab .example-output{position:sticky;top:16px}.draw-lab .draw-feedback{min-height:1.4em;font-size:.9rem}.draw-lab .draw-correct{color:var(--success-color,#16a34a);font-weight:600}.draw-lab .draw-wrong{color:var(--danger-color,#dc2626);font-weight:600}.draw-lab .draw-task svg{max-width:270px;margin:12px auto}.draw-lab .draw-task{margin-bottom:12px}.draw-lab .draw-check{margin:8px 0;display:grid;gap:8px}.draw-lab .draw-check button{text-align:left}.draw-lab .draw-check button[aria-pressed=true]{outline:2px solid #5791f5}.draw-lab .draw-code{max-height:650px;overflow:auto;white-space:pre;overflow-wrap:normal}.draw-lab .draw-code code{white-space:inherit}.draw-lab .draw-control output{font-family:monospace}.draw-lab .draw-view{background:#192332}.draw-lab .draw-inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.draw-lab .draw-inline label{display:flex;align-items:center;gap:5px}.draw-lab .draw-hint{font-size:.85rem;opacity:.85}.draw-lab .draw-link{color:inherit;text-decoration:underline}.draw-lab .draw-status{font-family:monospace;min-height:1.4em;font-size:.84rem}.draw-lab .draw-section-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.draw-lab .draw-section-nav a{padding:6px 9px;border-radius:6px;border:1px solid var(--d-border);font-size:.85rem;color:inherit;text-decoration:none}.draw-lab section{scroll-margin-top:80px}
+@media(max-width:760px){.draw-split{grid-template-columns:1fr}.draw-lab .example-output{position:static}.draw-lab .draw-code{max-height:440px}}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movement &amp; Animation — mr. TEA</title>
-    <link rel="icon" type="image/png" href="/assets/images/mr-tea.png">
-    <meta name="description"
-        content="PyGame animation: moving objects, velocity, bouncing, frame-based animation. NIS Grade 12.">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="mr. TEA — CS Knowledge Base">
-    <meta property="og:title" content="Movement &amp;amp; Animation — mr. TEA">
-    <meta property="og:description" content="PyGame animation: moving objects, velocity, bouncing, frame-based animation. NIS Grade 12.">
-    <meta property="og:url" content="https://mr-tea.net/pages/12-programming/term2/movement-animation.html">
-    <meta property="og:image" content="https://mr-tea.net/assets/images/OG_mr-tea.net.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/lesson.css">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4C0Y8SW2K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-P4C0Y8SW2K');
-</script>
-</head>
-
-<body>
-
-<div class="layout-wrapper">
-    <main class="main-content">
-
-    <div class="mobile-header">
-      <div class="header-left">
-        <button id="mobile-menu-btn" class="mobile-toggle">
-          <i class="fas fa-bars"></i>
-        </button>
-        <a href="/" class="logo" style="margin-left: 15px;">
-          <i class="fas fa-mug-hot logo-icon"></i>
-          <span class="logo-text">mr. TEA</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="lesson-page">
-        <div class="lesson-container">
-            <nav class="lesson-breadcrumb">
-                <a href="/index.html">Home</a> <span class="sep">/</span>
-                <a href="/index.html#syllabus">Grade 12 PROG</a> <span class="sep">/</span>
-                <span>12.2A — Movement &amp; Animation</span>
-            </nav>
-            <div class="lesson-header">
-                <div class="lesson-unit-badge"><i class="fab fa-python"></i> Unit 12.2A · Term 2</div>
-                <h1 class="lesson-title">Movement &amp; Animation</h1>
-                <p class="lesson-intro">Animation in PyGame works by <strong>changing object coordinates</strong> each
-                    frame. Move an object by adding <strong>velocity</strong> to its position on every loop iteration —
-                    clear, move, redraw.</p>
-            </div>
-            <div class="lesson-lo-card">
-                <h3><i class="fas fa-bullseye"></i> Learning Objectives</h3>
-                <ul class="lesson-lo-list">
-                    <li><span class="lo-code">12.5.3.1</span> Code the movement of graphic objects</li>
-                    <li><span class="lo-code">12.5.3.8</span> Analyse the result of the programme execution</li>
-                </ul>
-            </div>
-
-            <div class="lesson-pdf-block">
-                <div class="lesson-pdf-icon"><i class="fas fa-file-powerpoint"></i></div>
-                <div class="lesson-pdf-info">
-                    <h4>Lesson Presentation</h4>
-                    <p>12.2A-movement-animation.pdf · Slides for classroom use</p>
-                </div>
-                <div class="lesson-pdf-actions">
-                    <a href="#" class="lesson-pdf-btn view-btn"><i class="fas fa-eye"></i> View</a>
-                    <a href="#" class="lesson-pdf-btn download-btn"><i class="fas fa-download"></i> Download</a>
-                </div>
-            </div>
-
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-lightbulb"></i> Conceptual Anchor</h2>
-                <div class="analogy-box">
-                    <h4><i class="fas fa-running"></i> The Flipbook Analogy</h4>
-                    <p>A flipbook creates motion by drawing a figure in slightly different positions on each page.
-                        PyGame animation works the same way: <strong>erase old position → draw at new position → show
-                            frame</strong>. The <strong>velocity</strong> is how far the figure moves between each page.
-                    </p>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-book"></i> Rules &amp; Theory</h2>
-
-                <h3 style="font-size:1rem;margin-bottom:var(--space-sm);color:var(--text-primary);">Movement Formula
-                </h3>
-                <div class="code-block"><code># Each frame:
-x = x + vel_x   # horizontal movement
-y = y + vel_y   # vertical movement
-
-# vel_x > 0 → moving right     vel_x < 0 → moving left
-# vel_y > 0 → moving down      vel_y < 0 → moving up</code></div>
-
-                <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">Boundary
-                    Handling</h3>
-                <table class="theory-table">
-                    <thead>
-                        <tr>
-                            <th>Strategy</th>
-                            <th>Behavior</th>
-                            <th>Code Pattern</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Bounce</strong></td>
-                            <td>Reverse direction at edges</td>
-                            <td><code>if x &gt; WIDTH: vel_x = -vel_x</code></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Wrap</strong></td>
-                            <td>Appear on opposite side</td>
-                            <td><code>x = x % WIDTH</code></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Clamp</strong></td>
-                            <td>Stop at edge</td>
-                            <td><code>x = max(0, min(x, WIDTH))</code></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Destroy</strong></td>
-                            <td>Remove object when offscreen</td>
-                            <td><code>if x &gt; WIDTH: objects.remove(obj)</code></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-pencil-alt"></i> Worked Examples</h2>
-
-                <div class="worked-example">
-                    <h4><span class="step-num">1</span> Bouncing Ball</h4>
-                    <div class="code-block"><code>import pygame, sys
+.draw-lab .move-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:10px 0}.move-stat div{border:1px solid var(--d-border);border-radius:8px;padding:8px;font-size:.8rem}.move-stat strong{display:block;font:600 1.05rem monospace;margin-top:3px}.draw-lab button.primary-move{background:#2563eb;color:white;border-color:#2563eb}.draw-lab .move-caption{font-size:.85rem;opacity:.85}.draw-lab .move-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}.move-flow div{border:1px solid var(--d-border);border-radius:8px;padding:10px}.move-flow b{display:block;color:#60a5fa;font-size:.82rem}.draw-lab .move-active{outline:2px solid #60a5fa}.draw-lab .move-table{overflow:auto;max-height:260px}.move-table table{width:100%;border-collapse:collapse;font-size:.85rem}.move-table td,.move-table th{text-align:left;padding:7px;border-bottom:1px solid var(--d-border);white-space:nowrap}.move-table th{position:sticky;top:0;background:var(--bg-secondary,#253247)}.draw-lab .draw-code{max-height:580px}.draw-lab canvas{background:#192332}.draw-lab .move-quiz button{display:block;width:100%;text-align:left;margin:5px 0}.draw-lab .move-quiz button[aria-pressed=true]{outline:2px solid #60a5fa}.draw-lab .move-control{display:grid;gap:4px;margin:10px 0}.move-control input{width:100%;accent-color:#5791f5}.move-control label{display:flex;justify-content:space-between}.draw-lab details{margin:10px 0}.draw-lab summary{cursor:pointer;font-weight:600}.draw-lab .move-key{font-family:monospace;font-size:.9rem}.draw-lab .move-feedback{min-height:1.4em}.draw-lab .draw-card h4{line-height:1.4}
+</style></head><body><div class="layout-wrapper"><main class="main-content"><div class="mobile-header"><div class="header-left"><button id="mobile-menu-btn" class="mobile-toggle" aria-label="Open menu"><i class="fas fa-bars"></i></button><a href="/" class="logo" style="margin-left:15px"><i class="fas fa-mug-hot logo-icon"></i><span class="logo-text">mr. TEA</span></a></div></div>
+<div class="lesson-page"><div class="lesson-container draw-lab"><nav class="lesson-breadcrumb"><a href="/index.html">Home</a> <span class="sep">/</span> <a href="/index.html#syllabus">Grade 12 PROG</a> <span class="sep">/</span> <span>12.2A — Movement &amp; Animation</span></nav>
+<div class="lesson-header"><div class="lesson-unit-badge"><i class="fab fa-python"></i> Unit 12.2A · Term 2</div><h1 class="lesson-title">Movement &amp; Animation</h1><p class="lesson-intro">Animation in PyGame works by <strong>changing object coordinates</strong> each frame. Explore velocity, frame updates, boundary handling and program tracing through live demonstrations.</p></div>
+<div class="lesson-lo-card"><h3><i class="fas fa-bullseye"></i> Learning Objectives</h3><ul class="lesson-lo-list"><li><span class="lo-code">12.5.3.1</span> Code the movement of graphic objects</li><li><span class="lo-code">12.5.3.8</span> Analyse the result of the programme execution</li></ul></div>
+<div class="lesson-pdf-block"><div class="lesson-pdf-icon"><i class="fas fa-file-powerpoint"></i></div><div class="lesson-pdf-info"><h4>Lesson Presentation</h4><p>12.2A-movement-animation.pdf · Slides for classroom use</p></div><div class="lesson-pdf-actions"><a href="#" class="lesson-pdf-btn view-btn"><i class="fas fa-eye"></i> View</a><a href="#" class="lesson-pdf-btn download-btn"><i class="fas fa-download"></i> Download</a></div></div>
+<nav class="draw-section-nav" aria-label="Lesson sections"><a href="#frames">Frames</a><a href="#velocity">Velocity lab</a><a href="#boundaries">Boundaries</a><a href="#examples">Examples</a><a href="#trace">Trace</a><a href="#pitfalls">Pitfalls</a><a href="#practice">Tasks</a><a href="#quiz">Quiz</a></nav><section class="lesson-section" id="frames"><h2 class="lesson-section-title"><i class="fas fa-lightbulb"></i> Conceptual Anchor — The Flipbook Analogy</h2><div class="analogy-box"><h4><i class="fas fa-running"></i> Why does a static drawing appear to move?</h4><p>A flipbook creates motion by showing a figure in slightly different positions on each page. PyGame repeats this process: update the position, clear the old frame, draw the object and display the new frame.</p></div><div class="draw-grid"><div class="draw-card"><h4>Frame 0 · x = 40</h4><svg viewBox="0 0 160 90" role="img" aria-label="Frame 0: ball at x 40, y 45"><path d="M10 45H150" stroke="#475569" stroke-dasharray="4 4"/><circle cx="40" cy="45" r="13" fill="#60a5fa"/><text x="80" y="77" font-size="10" fill="#e2e8f0" text-anchor="middle">(40, 45)</text></svg></div><div class="draw-card"><h4>Frame 1 · x = 64</h4><svg viewBox="0 0 160 90" role="img" aria-label="Frame 1: ball at x 64, y 45"><path d="M10 45H150" stroke="#475569" stroke-dasharray="4 4"/><circle cx="64" cy="45" r="13" fill="#60a5fa"/><text x="80" y="77" font-size="10" fill="#e2e8f0" text-anchor="middle">(64, 45)</text></svg></div><div class="draw-card"><h4>Frame 2 · x = 88</h4><svg viewBox="0 0 160 90" role="img" aria-label="Frame 2: ball at x 88, y 45"><path d="M10 45H150" stroke="#475569" stroke-dasharray="4 4"/><circle cx="88" cy="45" r="13" fill="#60a5fa"/><text x="80" y="77" font-size="10" fill="#e2e8f0" text-anchor="middle">(88, 45)</text></svg></div><div class="draw-card"><h4>Frame 3 · x = 112</h4><svg viewBox="0 0 160 90" role="img" aria-label="Frame 3: ball at x 112, y 45"><path d="M10 45H150" stroke="#475569" stroke-dasharray="4 4"/><circle cx="112" cy="45" r="13" fill="#60a5fa"/><text x="80" y="77" font-size="10" fill="#e2e8f0" text-anchor="middle">(112, 45)</text></svg></div></div><p>Here <code>vel_x = 24</code> and <code>vel_y = 0</code>. The object moves 24 pixels to the right per update.</p><div class="move-flow"><div><b>1 · EVENTS</b>Handle input and quit events.</div><div><b>2 · UPDATE</b><code>x += vel_x</code><br>Change the position.</div><div><b>3 · RENDER</b><code>screen.fill()</code><br>Clear, then draw.</div><div><b>4 · DISPLAY</b><code>pygame.display.flip()</code><br>Show the frame.</div><div><b>5 · LIMIT FPS</b><code>clock.tick(60)</code><br>Limit the loop rate.</div></div></section><section class="lesson-section" id="velocity"><h2 class="lesson-section-title"><i class="fas fa-sliders"></i> Rules &amp; Theory — Interactive Velocity Lab</h2><div class="draw-split"><div class="draw-card"><canvas id="velocityCanvas" width="400" height="260" aria-label="Animated ball with velocity and coordinate guides"></canvas><div class="move-stat" id="velocityStats"></div><div class="draw-toolbar"><button id="velPlay" class="primary-move" type="button">Play</button><button id="velStep" type="button">Next frame</button><button id="velReset" type="button">Reset position</button></div><p class="move-caption" id="velStatus">Paused at frame 0. Change a parameter, then play or step.</p><pre id="velocityCode"></pre><button type="button" id="copyVelocity">Copy complete Python program</button><p id="copyVelocityStatus" class="move-feedback" role="status"></p></div><div class="draw-card"><h4>Change the velocity</h4><div class="move-control"><label for="vx">vel_x <output id="vxOut"></output></label><input type="range" id="vx" min="-12" max="12" value="4"></div><div class="move-control"><label for="vy">vel_y <output id="vyOut"></output></label><input type="range" id="vy" min="-12" max="12" value="-3"></div><div class="move-control"><label for="fps">Target FPS <output id="fpsOut"></output></label><input type="range" id="fps" min="5" max="60" step="5" value="20"></div><div class="draw-inline"><label><input id="velGrid" type="checkbox" checked> Grid</label><label><input id="velTrail" type="checkbox" checked> Previous positions</label></div><p>Each frame:</p><pre>x = x + vel_x
+y = y + vel_y</pre><svg viewBox="0 0 280 175" role="img" aria-label="Positive x points right, positive y points down"><defs><marker id="axisarr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cbd5e1"/></marker></defs><path d="M140 83H250M140 83H30M140 83V150M140 83V15" stroke="#cbd5e1" stroke-width="2" marker-end="url(#axisarr)"/><circle cx="140" cy="83" r="5" fill="#60a5fa"/><g fill="#e2e8f0" font-size="12" text-anchor="middle"><text x="235" y="74">+x right</text><text x="46" y="74">−x left</text><text x="140" y="12">−y up</text><text x="140" y="165">+y down</text></g></svg><p><strong>Velocity</strong> is measured here in pixels per frame. At 60 FPS, 4 px/frame means 240 px/s horizontally if the game maintains that frame rate.</p><p>Try positive x and negative y, then set both values to zero. What happens?</p></div></div><div class="note-box"><h4>Frame rate and speed</h4><p><code>clock.tick(60)</code> limits the loop to about 60 FPS; it does not guarantee 60 FPS. With frame-based movement the same velocity produces different real-world speeds at different FPS. In this lab the ball bounces to remain visible; the preview runs at the selected target FPS.</p></div></section><section class="lesson-section" id="boundaries"><h2 class="lesson-section-title"><i class="fas fa-arrows-alt"></i> Boundary Handling — Four Strategies</h2><p>All four objects start at the same position and move right at the same speed. Watch what happens when each reaches the right edge. Use Next frame to compare their exact positions.</p><div class="draw-toolbar"><button type="button" id="boundPlay" class="primary-move">Play all</button><button type="button" id="boundStep">Next frame</button><button type="button" id="boundReset">Reset all</button><span id="boundFrame" class="move-key"></span></div><div class="draw-grid"><article class="draw-card"><h4>Bounce</h4><canvas id="boundary0" width="300" height="120" aria-label="Bounce animation"></canvas><p id="boundaryStatus0" class="move-key"></p><p>Reverse direction at the wall. Clamp the centre to prevent overshoot.</p><pre>if x + r &gt;= WIDTH and vx &gt; 0:
+    x = WIDTH - r
+    vx = -vx
+elif x - r &lt;= 0 and vx &lt; 0:
+    x = r
+    vx = -vx</pre></article><article class="draw-card"><h4>Wrap</h4><canvas id="boundary1" width="300" height="120" aria-label="Wrap animation"></canvas><p id="boundaryStatus1" class="move-key"></p><p>When the entire ball leaves one side, move it to the opposite side.</p><pre>if x - r &gt;= WIDTH:
+    x = -r
+elif x + r &lt;= 0:
+    x = WIDTH + r</pre></article><article class="draw-card"><h4>Clamp</h4><canvas id="boundary2" width="300" height="120" aria-label="Clamp animation"></canvas><p id="boundaryStatus2" class="move-key"></p><p>Keep the object within the window. Stop horizontal movement at the wall.</p><pre>x = max(r, min(x, WIDTH - r))
+if x == r or x == WIDTH - r:
+    vx = 0</pre></article><article class="draw-card"><h4>Destroy</h4><canvas id="boundary3" width="300" height="120" aria-label="Destroy animation"></canvas><p id="boundaryStatus3" class="move-key"></p><p>Remove the object after it has completely left the window.</p><pre>if x - r &gt;= WIDTH or x + r &lt;= 0:
+    alive = False
+# Draw only while alive.</pre></article></div><div class="note-box"><h4>Centre vs. object edges</h4><p>The ball's centre is <code>x</code>. Its left edge is <code>x - radius</code> and its right edge is <code>x + radius</code>. For a point, <code>x = x % WIDTH</code> is another wrap strategy; for a circle it wraps the centre, not the entire object. A list-based game may remove a destroyed object from its list (iterate over a copy if removing during iteration).</p></div><div class="draw-card"><h4>When should a ball bounce?</h4><svg viewBox="0 0 360 155" role="img" aria-label="Ball touching right wall with centre at width minus radius"><rect x="15" y="15" width="320" height="115" stroke="#94a3b8" fill="none"/><circle cx="305" cy="72" r="30" fill="#60a5fa"/><path d="M305 72H335" stroke="white" stroke-dasharray="4 3"/><circle cx="305" cy="72" r="3" fill="white"/><g font-size="11" fill="#e2e8f0"><text x="318" y="65">r</text><text x="300" y="116" text-anchor="end">x = WIDTH − r</text><text x="335" y="145" text-anchor="end">WIDTH</text></g><path d="M245 72H202m0 0 10 -6m-10 6 10 6" fill="none" stroke="#facc15" stroke-width="3"/><text x="224" y="58" fill="#facc15" font-size="10" text-anchor="middle">vx becomes negative</text></svg><p>Changing the velocity reverses motion on the next update. Correcting the position keeps the object inside the window even if it overshot the edge.</p></div></section><section class="lesson-section" id="examples"><h2 class="lesson-section-title"><i class="fas fa-pencil-alt"></i> Worked Examples — Code &amp; Live Output</h2><div class="worked-example"><h4><span class="step-num">1</span> Bouncing Ball</h4><div class="draw-split"><div><pre class="code-block draw-code" id="exampleCode0"><code>import pygame, sys
 
 pygame.init()
 WIDTH, HEIGHT = 800, 600
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Bouncing Ball")
+pygame.display.set_caption(&quot;Bouncing Ball&quot;)
 clock = pygame.time.Clock()
-
-# Ball properties
 ball_x, ball_y = 400, 300
 ball_radius = 20
 vel_x, vel_y = 4, 3
@@ -167,10 +51,18 @@ while running:
     ball_x += vel_x
     ball_y += vel_y
 
-    # Bounce off walls
-    if ball_x - ball_radius <= 0 or ball_x + ball_radius >= WIDTH:
+    # Bounce and correct any overshoot
+    if ball_x - ball_radius &lt;= 0 and vel_x &lt; 0:
+        ball_x = ball_radius
         vel_x = -vel_x
-    if ball_y - ball_radius <= 0 or ball_y + ball_radius >= HEIGHT:
+    elif ball_x + ball_radius &gt;= WIDTH and vel_x &gt; 0:
+        ball_x = WIDTH - ball_radius
+        vel_x = -vel_x
+    if ball_y - ball_radius &lt;= 0 and vel_y &lt; 0:
+        ball_y = ball_radius
+        vel_y = -vel_y
+    elif ball_y + ball_radius &gt;= HEIGHT and vel_y &gt; 0:
+        ball_y = HEIGHT - ball_radius
         vel_y = -vel_y
 
     # RENDER
@@ -180,19 +72,12 @@ while running:
     clock.tick(60)
 
 pygame.quit()
-sys.exit()</code></div>
-                </div>
-
-                <div class="worked-example">
-                    <h4><span class="step-num">2</span> Moving Square (with Rect)</h4>
-                    <div class="code-block"><code>import pygame, sys
+sys.exit()</code></pre><button type="button" class="copy-example" data-copy="exampleCode0">Copy Python program</button><p id="exampleCopy0" role="status"></p></div><div class="draw-card example-output"><canvas id="exampleCanvas0" width="800" height="600" aria-label="Live output of Bouncing Ball"></canvas><div class="move-stat" id="exampleStats0"></div><div class="draw-toolbar"><button type="button" id="examplePlay0" class="primary-move">Play</button><button type="button" id="exampleStep0">Next frame</button><button type="button" id="exampleReset0">Reset</button></div><p class="move-caption">800 × 600 logical pixels · 60 FPS target · paused initially</p><p>The circle uses centre coordinates and radius. Both velocity components change sign independently at the corresponding walls.</p></div></div></div><div class="worked-example"><h4><span class="step-num">2</span> Moving Square (with Rect)</h4><div class="draw-split"><div><pre class="code-block draw-code" id="exampleCode1"><code>import pygame, sys
 
 pygame.init()
 WIDTH, HEIGHT = 800, 600
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 clock = pygame.time.Clock()
-
-# Using pygame.Rect for the object
 player = pygame.Rect(100, 100, 50, 50)
 vel_x, vel_y = 3, 2
 RED = (255, 50, 50)
@@ -208,9 +93,17 @@ while running:
     player.y += vel_y
 
     # Bounce using Rect properties
-    if player.left <= 0 or player.right >= WIDTH:
+    if player.left &lt;= 0 and vel_x &lt; 0:
+        player.left = 0
         vel_x = -vel_x
-    if player.top <= 0 or player.bottom >= HEIGHT:
+    elif player.right &gt;= WIDTH and vel_x &gt; 0:
+        player.right = WIDTH
+        vel_x = -vel_x
+    if player.top &lt;= 0 and vel_y &lt; 0:
+        player.top = 0
+        vel_y = -vel_y
+    elif player.bottom &gt;= HEIGHT and vel_y &gt; 0:
+        player.bottom = HEIGHT
         vel_y = -vel_y
 
     # Draw
@@ -220,94 +113,69 @@ while running:
     clock.tick(60)
 
 pygame.quit()
-sys.exit()</code></div>
-                </div>
-
-                <div class="worked-example">
-                    <h4><span class="step-num">3</span> Analyzing Code — Trace the Output</h4>
-                    <div class="code-block"><code># Question: What does this code do?
+sys.exit()</code></pre><button type="button" class="copy-example" data-copy="exampleCode1">Copy Python program</button><p id="exampleCopy1" role="status"></p></div><div class="draw-card example-output"><canvas id="exampleCanvas1" width="800" height="600" aria-label="Live output of Moving Square (with Rect)"></canvas><div class="move-stat" id="exampleStats1"></div><div class="draw-toolbar"><button type="button" id="examplePlay1" class="primary-move">Play</button><button type="button" id="exampleStep1">Next frame</button><button type="button" id="exampleReset1">Reset</button></div><p class="move-caption">800 × 600 logical pixels · 60 FPS target · paused initially</p><p>Rect uses the top-left corner as x, y. Its right and bottom properties include its width and height.</p></div></div></div><div class="worked-example"><h4><span class="step-num">3</span> Analyzing Code — Trace the Output</h4><div class="draw-split"><div><pre class="code-block draw-code" id="exampleCode2"><code># Inside an initialized game loop
 x, y = 0, 300
 vel_x = 5
 
 while running:
+    # Handle events here
     x += vel_x
-    if x > 800:
+    if x &gt; 800:
         x = 0
+    screen.fill((0, 0, 0))
     pygame.draw.circle(screen, RED, (x, y), 10)
-
-# Answer: Draws a red circle moving RIGHT at speed 5.
-# When it goes past x=800, it WRAPS back to x=0.
-# The circle moves horizontally along y=300 (middle).
-# This is a "wrap" boundary strategy.</code></div>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-exclamation-triangle"></i> Common Pitfalls</h2>
-                <div class="pitfall-box">
-                    <h4><i class="fas fa-bug"></i> Forgetting screen.fill() Before Drawing</h4>
-                    <p>If you don't clear the screen each frame, old positions remain visible — you'll see a "trail" of
-                        the moving object instead of clean animation.</p>
-                </div>
-                <div class="pitfall-box">
-                    <h4><i class="fas fa-bug"></i> Bounce Misses the Radius</h4>
-                    <p>For circles, check <code>x - radius</code> and <code>x + radius</code>, not just <code>x</code>.
-                        Otherwise the ball partially exits the screen before bouncing.</p>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Tasks</h2>
-                <div class="assessment-tasks">
-                    <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Create a ball that bounces around the screen. Add gravity (increase <code>vel_y</code> by 0.1
-                            each frame).</p>
-                    </div>
-                    <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Create 3 balls with different speeds and colors, all bouncing independently.</p>
-                    </div>
-                    <div class="task-item"><span class="task-level analyze">Analyze</span>
-                        <p>Given a code snippet with <code>x += 3</code> and <code>y -= 2</code>, trace the object's
-                            path over 10 frames and describe its direction.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-question-circle"></i> Self-Check Quiz</h2>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q1: How do you make an object move right?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">Add a positive velocity to its
-                        x-coordinate each frame: <code>x += vel_x</code> where <code>vel_x > 0</code>.</div>
-                </div>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q2: How do you make an object bounce off the right wall?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">
-                        <code>if x + radius >= WIDTH: vel_x = -vel_x</code> — reverse the horizontal velocity when the
-                        object reaches the right edge.</div>
-                </div>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q3: What is the difference between bounce and wrap?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">Bounce reverses direction at
-                        the edge. Wrap teleports the object to the opposite side (e.g., exits right → appears on left).
-                    </div>
-                </div>
-            </section>
-
-            <nav class="lesson-nav">
-                        <a href="pygame-drawing.html"><span class="nav-label">← Previous</span><span class="nav-title">Drawing Primitives</span></a>
-                        <a href="mouse-control.html"><span class="nav-label">Next →</span><span class="nav-title">Mouse Control</span></a>
-                    </nav>
-        </div>
-        </div>
-    </main>
-  </div>
-    <footer class="site-footer">
-        <p>mr. TEA © 2025 — NIS Grade 12 Programming</p>
-    </footer>
-
-    <script src="/js/sidebar.js"></script>
-    <script src="/js/app.js"></script>
-</body>
-
-</html>
+    pygame.display.flip()
+    clock.tick(60)</code></pre><button type="button" class="copy-example" data-copy="exampleCode2">Copy snippet</button><p id="exampleCopy2" role="status"></p></div><div class="draw-card example-output"><canvas id="exampleCanvas2" width="800" height="600" aria-label="Live output of Analyzing Code — Trace the Output"></canvas><div class="move-stat" id="exampleStats2"></div><div class="draw-toolbar"><button type="button" id="examplePlay2" class="primary-move">Play</button><button type="button" id="exampleStep2">Next frame</button><button type="button" id="exampleReset2">Reset</button></div><p class="move-caption">800 × 600 logical pixels · 60 FPS target · paused initially</p><p>The red circle moves right by 5 pixels per frame at y = 300. When x > 800, x resets to 0. This is centre-based wrap; the circle can be partly outside the window. The snippet assumes a game setup and event handling.</p></div></div></div></section><section class="lesson-section" id="trace"><h2 class="lesson-section-title"><i class="fas fa-table"></i> Frame-by-Frame Trace — Predict, Step, Verify</h2><div class="draw-split"><div class="draw-card"><h4>Trace the movement</h4><pre>x, y = 100, 100
+vel_x, vel_y = 3, -2
+# Repeat 10 times:
+x += vel_x
+y += vel_y</pre><canvas id="traceCanvas" width="400" height="260" aria-label="Trace of movement over ten frames"></canvas><div class="draw-toolbar"><button type="button" id="traceStep" class="primary-move">Next frame</button><button type="button" id="traceAll">Show all 10</button><button type="button" id="traceReset">Reset</button></div><p id="traceLabel" class="move-key"></p><p>Predict the coordinates after frame 10 before revealing the answer.</p><details><summary>Check prediction</summary><p>x = 100 + 10 × 3 = 130; y = 100 − 10 × 2 = 80. The object moves diagonally up-right.</p></details></div><div class="draw-card"><h4>Trace table</h4><div class="move-table"><table><thead><tr><th>Frame</th><th>x</th><th>y</th><th>Direction</th></tr></thead><tbody id="traceRows"></tbody></table></div><p>Frame 0 is the initial state, before any update. One loop iteration means one position update.</p><h4>Boundary trace challenge</h4><pre>WIDTH = 800
+x, r, vx = 776, 20, 4
+# Update then bounce</pre><details><summary>What happens on the next two frames?</summary><p>Frame 1: x = 780, right edge = 800, vx becomes −4. Frame 2: x = 776, vx remains −4.</p></details></div></div></section><section class="lesson-section" id="pitfalls"><h2 class="lesson-section-title"><i class="fas fa-exclamation-triangle"></i> Common Pitfalls — See the Difference</h2><div class="draw-grid"><div class="draw-card"><h4>Correct: clear before drawing</h4><canvas id="clearCanvas" width="300" height="130" aria-label="Moving ball without a trail"></canvas><pre>screen.fill((0, 0, 0))
+pygame.draw.circle(...)</pre><p>Only the current position is visible.</p></div><div class="draw-card"><h4>Incorrect: no screen.fill()</h4><canvas id="trailCanvas" width="300" height="130" aria-label="Moving ball leaving a trail"></canvas><pre># No screen.fill()
+pygame.draw.circle(...)</pre><p>Previously drawn pixels remain visible.</p></div></div><div class="draw-toolbar"><button id="pitPlay" class="primary-move" type="button">Play comparison</button><button id="pitStep" type="button">Next frame</button><button id="pitReset" type="button">Reset</button></div><div class="pitfall-box"><h4><i class="fas fa-bug"></i> Bounce Misses the Radius</h4><p>Checking only <code>x >= WIDTH</code> lets part of the circle leave the window. Check <code>x + radius</code> instead, and correct overshoot. The two previews use identical speed.</p></div><div class="draw-grid"><div class="draw-card"><h4>Correct: x + radius</h4><canvas id="edgeGood" width="300" height="110" aria-label="Circle bounces at its edge"></canvas><p id="edgeGoodStatus" class="move-key"></p></div><div class="draw-card"><h4>Incorrect: x only</h4><canvas id="edgeBad" width="300" height="110" aria-label="Circle partially leaves window"></canvas><p id="edgeBadStatus" class="move-key"></p></div></div><div class="draw-toolbar"><button id="edgePlay" class="primary-move" type="button">Play comparison</button><button id="edgeStep" type="button">Next frame</button><button id="edgeReset" type="button">Reset</button></div><div class="pitfall-box"><h4><i class="fas fa-bug"></i> Resetting x and y inside the loop</h4><p>Initialize position before <code>while running</code>. If you assign x = 100 every frame before adding velocity, the object stays at the same visible position.</p></div></section><section class="lesson-section" id="practice"><h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Tasks — Apply &amp; Analyze</h2><div class="assessment-tasks"><div class="task-item"><span class="task-level apply">Apply</span><p>Create a bouncing ball with gravity: increase <code>vel_y</code> by 0.1 each frame. Use floating-point coordinates and convert to integers when drawing.</p></div></div><div class="draw-card"><h4>Task 1 · Gravity preview</h4><canvas id="gravityCanvas" width="400" height="250" aria-label="Ball accelerating downward and bouncing"></canvas><div class="move-control"><label for="gravity">Gravity (px/frame²) <output id="gravityOut">0.1</output></label><input id="gravity" type="range" min="0" max="0.5" step="0.1" value="0.1"></div><div class="draw-toolbar"><button type="button" id="gravityPlay" class="primary-move">Play</button><button type="button" id="gravityStep">Next frame</button><button type="button" id="gravityReset">Reset</button></div><p id="gravityStatus" class="move-key"></p><details><summary>Hint</summary><p>Update velocity before position: <code>vel_y += 0.1</code>, then <code>ball_y += vel_y</code>. At the floor, correct the position and reverse vertical velocity. This preview uses a perfectly elastic bounce (no damping).</p></details></div><div class="assessment-tasks"><div class="task-item"><span class="task-level apply">Apply</span><p>Create 3 balls with different speeds and colors, all bouncing independently.</p></div></div><div class="draw-card"><h4>Task 2 · Three independent balls</h4><canvas id="multiCanvas" width="400" height="250" aria-label="Three independently moving balls"></canvas><div class="draw-toolbar"><button type="button" id="multiPlay" class="primary-move">Play</button><button type="button" id="multiStep">Next frame</button><button type="button" id="multiReset">Reset</button></div><p>Each ball needs its own x, y, vel_x and vel_y. Ball-to-ball collisions are not required.</p><details><summary>Hint</summary><p>Store the ball properties in a list of dictionaries, then update and draw each ball inside a for loop.</p></details></div><div class="assessment-tasks"><div class="task-item"><span class="task-level analyze">Analyze</span><p>Given <code>x += 3</code> and <code>y -= 2</code>, trace the object's path over 10 frames and describe its direction. Use a different initial position from the worked trace: (50, 70).</p></div></div><details><summary>Check Task 3</summary><p>Final coordinates: (80, 50). Direction: diagonally up-right.</p></details></section><section class="lesson-section" id="quiz"><h2 class="lesson-section-title"><i class="fas fa-question-circle"></i> Self-Check Quiz</h2><div class="draw-card move-quiz" data-q="0" style="margin-bottom:10px"><h4>Q1. How do you make an object move right?</h4><button type="button" data-option="0" aria-pressed="false">A. vel_x &gt; 0</button><button type="button" data-option="1" aria-pressed="false">B. vel_y &gt; 0</button><button type="button" data-option="2" aria-pressed="false">C. vel_x &lt; 0</button><p class="move-feedback" role="status"></p></div><div class="draw-card move-quiz" data-q="1" style="margin-bottom:10px"><h4>Q2. Which condition detects a circle touching the right wall?</h4><button type="button" data-option="0" aria-pressed="false">A. x &gt;= WIDTH</button><button type="button" data-option="1" aria-pressed="false">B. x + radius &gt;= WIDTH</button><button type="button" data-option="2" aria-pressed="false">C. x - radius &gt;= WIDTH</button><p class="move-feedback" role="status"></p></div><div class="draw-card move-quiz" data-q="2" style="margin-bottom:10px"><h4>Q3. What does wrap do?</h4><button type="button" data-option="0" aria-pressed="false">A. Reverse velocity</button><button type="button" data-option="1" aria-pressed="false">B. Stop the object</button><button type="button" data-option="2" aria-pressed="false">C. Move the object to the opposite side</button><p class="move-feedback" role="status"></p></div><div class="draw-card move-quiz" data-q="3" style="margin-bottom:10px"><h4>Q4. With vel_x = -3 and vel_y = 2, which direction is movement?</h4><button type="button" data-option="0" aria-pressed="false">A. Up-right</button><button type="button" data-option="1" aria-pressed="false">B. Down-left</button><button type="button" data-option="2" aria-pressed="false">C. Up-left</button><p class="move-feedback" role="status"></p></div><div class="draw-card move-quiz" data-q="4" style="margin-bottom:10px"><h4>Q5. Start at (20, 40). After four updates of (3, -2), where is the object?</h4><button type="button" data-option="0" aria-pressed="false">A. (32, 32)</button><button type="button" data-option="1" aria-pressed="false">B. (23, 38)</button><button type="button" data-option="2" aria-pressed="false">C. (8, 48)</button><p class="move-feedback" role="status"></p></div><div class="draw-card move-quiz" data-q="5" style="margin-bottom:10px"><h4>Q6. Why call screen.fill() before drawing?</h4><button type="button" data-option="0" aria-pressed="false">A. To change velocity</button><button type="button" data-option="1" aria-pressed="false">B. To clear the previous frame</button><button type="button" data-option="2" aria-pressed="false">C. To increase FPS automatically</button><p class="move-feedback" role="status"></p></div><div class="draw-card move-quiz" data-q="6" style="margin-bottom:10px"><h4>Q7. At 30 FPS, what is the nominal horizontal speed for 5 px/frame?</h4><button type="button" data-option="0" aria-pressed="false">A. 5 px/s</button><button type="button" data-option="1" aria-pressed="false">B. 30 px/s</button><button type="button" data-option="2" aria-pressed="false">C. 150 px/s</button><p class="move-feedback" role="status"></p></div><div class="draw-card move-quiz" data-q="7" style="margin-bottom:10px"><h4>Q8. For a Rect with x = 100 and width = 50, what is player.right?</h4><button type="button" data-option="0" aria-pressed="false">A. 100</button><button type="button" data-option="1" aria-pressed="false">B. 150</button><button type="button" data-option="2" aria-pressed="false">C. 50</button><p class="move-feedback" role="status"></p></div><div class="draw-card move-quiz" data-q="8" style="margin-bottom:10px"><h4>Q9. What does vel_x = -vel_x do?</h4><button type="button" data-option="0" aria-pressed="false">A. Reverses horizontal movement</button><button type="button" data-option="1" aria-pressed="false">B. Resets the position</button><button type="button" data-option="2" aria-pressed="false">C. Changes vertical movement</button><p class="move-feedback" role="status"></p></div><div class="draw-card move-quiz" data-q="9" style="margin-bottom:10px"><h4>Q10. Where should initial coordinates normally be assigned?</h4><button type="button" data-option="0" aria-pressed="false">A. Before the game loop</button><button type="button" data-option="1" aria-pressed="false">B. After every draw</button><button type="button" data-option="2" aria-pressed="false">C. Inside the event loop on every frame</button><p class="move-feedback" role="status"></p></div><div class="draw-toolbar"><strong id="quizScore">Score: 0 / 10</strong><button id="quizReset" type="button">Reset quiz</button></div></section><p class="draw-hint">All interactive previews are browser-based JavaScript Canvas simulations of the illustrated Python logic, not a PyGame runtime. Copy and execute Python programs locally to verify the actual PyGame output.</p><nav class="lesson-nav"><a href="pygame-drawing.html"><span class="nav-label">← Previous</span><span class="nav-title">Drawing Primitives</span></a><a href="mouse-control.html"><span class="nav-label">Next →</span><span class="nav-title">Mouse Control</span></a></nav></div></div></main></div><footer class="site-footer"><p>mr. TEA © 2025 — NIS Grade 12 Programming</p></footer><script src="/js/sidebar.js"></script><script src="/js/app.js"></script><script>
+const quizData=[[0, "Positive x velocity increases x, moving right."], [1, "The right edge of the circle is x + radius."], [2, "Wrap keeps the object moving in the same direction on the other side."], [1, "Negative x moves left; positive y moves down."], [0, "20 + 4 \u00d7 3 = 32; 40 \u2212 4 \u00d7 2 = 32."], [1, "Clearing prevents old positions from remaining on the Surface."], [2, "5 \u00d7 30 = 150 pixels per second at a sustained 30 FPS."], [1, "right = x + width."], [0, "Negating horizontal velocity reverses its direction."], [0, "Initialization before the loop allows position updates to accumulate."]];
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), on=(id,fn,event='click')=>$(id).addEventListener(event,fn), val=id=>Number($(id).value), ctx=id=>$(id).getContext('2d');
+function bg(c,color='#192332',grid=false){const w=c.canvas.width,h=c.canvas.height;c.fillStyle=color;c.fillRect(0,0,w,h);if(grid){c.strokeStyle='#344256';c.lineWidth=1;c.beginPath();for(let x=0;x<w;x+=20){c.moveTo(x,0);c.lineTo(x,h)}for(let y=0;y<h;y+=20){c.moveTo(0,y);c.lineTo(w,y)}c.stroke();}}
+function dot(c,x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+function text(c,s,x,y,color='#e2e8f0'){c.fillStyle=color;c.font='12px monospace';c.fillText(s,x,y)}
+function arrow(c,x,y,dx,dy){if(!dx&&!dy)return;let a=Math.atan2(dy,dx),ex=x+dx,ey=y+dy;c.strokeStyle='#facc15';c.fillStyle='#facc15';c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(ex,ey);c.stroke();c.beginPath();c.moveTo(ex,ey);c.lineTo(ex-9*Math.cos(a-.5),ey-9*Math.sin(a-.5));c.lineTo(ex-9*Math.cos(a+.5),ey-9*Math.sin(a+.5));c.fill()}
+function stat(id,items){$(id).innerHTML=items.map(([k,v])=>`<div>${k}<strong>${v}</strong></div>`).join('')}
+function bounce(p,lo,hi,v){if(p<=lo&&v<0)return [lo,-v];if(p>=hi&&v>0)return [hi,-v];return [p,v]}
+function move(b,w,h){b.x+=b.vx;b.y+=b.vy;[b.x,b.vx]=bounce(b.x,b.r,w-b.r,b.vx);[b.y,b.vy]=bounce(b.y,b.r,h-b.r,b.vy)}
+const runners=[];
+function runner(prefix,step,render,reset,fps,suffix=""){let play=false,acc=0;const button=$(prefix+'Play'+suffix);function toggle(v){play=v;acc=0;button.textContent=v?'Pause':(button.dataset.playLabel||'Play');button.setAttribute('aria-pressed',String(v));}button.dataset.playLabel=button.textContent;on(prefix+'Play'+suffix,()=>toggle(!play));on(prefix+'Step'+suffix,()=>{toggle(false);step();render()});on(prefix+'Reset'+suffix,()=>{toggle(false);reset();render()});runners.push(dt=>{if(!play)return;acc+=dt;let interval=1000/fps(),n=0;while(acc>=interval&&n<8){step();acc-=interval;n++}if(n)render()});toggle(false);reset();render();return {pause:()=>toggle(false)}}
+let last;function tick(t){let dt=last===undefined?0:Math.min(t-last,100);last=t;for(const r of runners)r(dt);requestAnimationFrame(tick)}
+async function copy(s,status){try{await navigator.clipboard.writeText(s);$(status).textContent='Copied.'}catch{const a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();$(status).textContent=ok?'Copied.':'Copy unavailable. Select the code manually.'}}
+// Interactive velocity lab. The sliders specify initial/current velocity; after a bounce they track the current value.
+let v,history,frame;
+function velReset(){v={x:200,y:130,r:14,vx:val('vx'),vy:val('vy')};history=[];frame=0;}
+function velStep(){history.push([v.x,v.y]);if(history.length>30)history.shift();move(v,400,260);frame++;}
+function velocityProgram(){return `import pygame\npygame.init()\nWIDTH, HEIGHT = 400, 260\nscreen = pygame.display.set_mode((WIDTH, HEIGHT))\nclock = pygame.time.Clock()\nx, y = 200, 130\nr = 14\nvel_x, vel_y = ${val('vx')}, ${val('vy')}\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n    x += vel_x\n    y += vel_y\n    if x <= r and vel_x < 0:\n        x = r\n        vel_x = -vel_x\n    elif x >= WIDTH - r and vel_x > 0:\n        x = WIDTH - r\n        vel_x = -vel_x\n    if y <= r and vel_y < 0:\n        y = r\n        vel_y = -vel_y\n    elif y >= HEIGHT - r and vel_y > 0:\n        y = HEIGHT - r\n        vel_y = -vel_y\n    screen.fill((25, 35, 50))\n    pygame.draw.circle(screen, (96, 165, 250), (x, y), r)\n    pygame.display.flip()\n    clock.tick(${val('fps')})\npygame.quit()`}
+function velRender(){const c=ctx('velocityCanvas');bg(c,'#192332',$('velGrid').checked);if($('velTrail').checked)history.forEach(([x,y],i)=>{c.globalAlpha=.1+.5*(i+1)/history.length;dot(c,x,y,3,'#93c5fd')});c.globalAlpha=1;c.strokeStyle='#94a3b8';c.setLineDash([4,4]);c.beginPath();c.moveTo(v.x,0);c.lineTo(v.x,v.y);c.lineTo(0,v.y);c.stroke();c.setLineDash([]);dot(c,v.x,v.y,v.r,'#60a5fa');dot(c,v.x,v.y,2,'white');arrow(c,v.x,v.y,v.vx*5,v.vy*5);text(c,'(0, 0)',5,14);stat('velocityStats',[['Frame',frame],['x',v.x],['y',v.y],['Current vx',v.vx],['Current vy',v.vy],['Speed px/s',(Math.hypot(v.vx,v.vy)*val('fps')).toFixed(1)]]);for(const id of ['vx','vy','fps'])$(id+'Out').value=val(id);$('velocityCode').textContent=`# Starting velocity\nvel_x, vel_y = ${val('vx')}, ${val('vy')}\n# Each frame\nx += vel_x\ny += vel_y\nclock.tick(${val('fps')})`;$('velStatus').textContent=frame===0?'Frame 0 · initial position.':`Frame ${frame} · yellow arrow shows current velocity. Reset restores the selected starting velocity.`;}
+const vr=runner('vel',velStep,velRender,velReset,()=>val('fps'));
+for(const id of ['vx','vy'])on(id,()=>{v[id]=val(id);velRender()},'input');for(const id of ['fps','velGrid','velTrail'])on(id,velRender,'input');on('copyVelocity',()=>copy(velocityProgram(),'copyVelocityStatus'));
+// Boundary strategies
+let bs,bf;function bReset(){bf=0;bs=Array.from({length:4},()=>({x:60,vx:5,alive:true}))}
+function bStep(){bf++;bs.forEach((b,i)=>{if(!b.alive)return;b.x+=b.vx;if(i===0)[b.x,b.vx]=bounce(b.x,15,285,b.vx);else if(i===1){if(b.x-15>=300)b.x=-15;else if(b.x+15<=0)b.x=315}else if(i===2){b.x=Math.max(15,Math.min(b.x,285));if(b.x===15||b.x===285)b.vx=0}else if(b.x-15>=300||b.x+15<=0)b.alive=false})}
+function bRender(){$('boundFrame').textContent=`Frame ${bf}`;bs.forEach((b,i)=>{let c=ctx('boundary'+i);bg(c,'#192332',true);if(b.alive){dot(c,b.x,60,15,['#60a5fa','#2dd4bf','#facc15','#fb7185'][i]);arrow(c,b.x,60,b.vx*4,0)}else{text(c,'Object removed',95,64)}$('boundaryStatus'+i).textContent=b.alive?`x = ${b.x} | vx = ${b.vx}`:'alive = False'})}
+runner('bound',bStep,bRender,bReset,()=>30);
+// Worked examples, at the same logical resolution and update rate as the code.
+for(let i=0;i<3;i++){let b,f;function reset(){f=0;b=i===0?{x:400,y:300,r:20,vx:4,vy:3}:i===1?{x:100,y:100,vx:3,vy:2}:{x:0,y:300,r:10,vx:5,vy:0}}
+function step(){f++;if(i===0)move(b,800,600);else if(i===1){b.x+=b.vx;b.y+=b.vy;[b.x,b.vx]=bounce(b.x,0,750,b.vx);[b.y,b.vy]=bounce(b.y,0,550,b.vy)}else{b.x+=b.vx;if(b.x>800)b.x=0}}
+function render(){let c=ctx('exampleCanvas'+i);bg(c,i===1?'#1e1e1e':'#000');if(i===1){c.fillStyle='#ff3232';c.fillRect(b.x,b.y,50,50)}else dot(c,b.x,b.y,b.r,i===0?'#3264ff':'#ff3232');stat('exampleStats'+i,[['Frame',f],['x',b.x],['y',b.y],['vx',b.vx],['vy',b.vy]])}
+runner('example',step,render,reset,()=>60,i);
+}
+document.querySelectorAll('.copy-example').forEach((btn,i)=>btn.addEventListener('click',()=>copy($(btn.dataset.copy).textContent,'exampleCopy'+i)));
+// Trace uses zoomed displacement so that individual positions are visible.
+let tf=0;function trace(){let c=ctx('traceCanvas');bg(c,'#192332');const pos=n=>[55+n*27,205-n*16];c.strokeStyle='#42536b';c.beginPath();for(let n=0;n<=10;n++){let [x,y]=pos(n);if(n===0)c.moveTo(x,y);else c.lineTo(x,y)}c.stroke();for(let n=0;n<=tf;n++){let [x,y]=pos(n);dot(c,x,y,n===tf?7:3,n===tf?'#facc15':'#60a5fa');text(c,String(n),x+7,y+16)}text(c,'Zoomed path · 3 px right, 2 px up per frame',10,18);$('traceLabel').textContent=`Frame ${tf}: (${100+tf*3}, ${100-tf*2})`;$('traceRows').innerHTML=Array.from({length:tf+1},(_,n)=>`<tr><td>${n}</td><td>${100+n*3}</td><td>${100-n*2}</td><td>${n?'Up-right':'Initial'}</td></tr>`).join('');$('traceStep').disabled=tf===10}
+on('traceStep',()=>{tf=Math.min(tf+1,10);trace()});on('traceAll',()=>{tf=10;trace()});on('traceReset',()=>{tf=0;trace()});trace();
+let pit;function pitReset(){pit={x:30,y:65,r:12,vx:5,vy:0};bg(ctx('trailCanvas'),'#000')};function pitStep(){move(pit,300,130)}function pitRender(){let c=ctx('clearCanvas');bg(c,'#000');dot(c,pit.x,pit.y,pit.r,'#60a5fa');dot(ctx('trailCanvas'),pit.x,pit.y,pit.r,'#60a5fa')};runner('pit',pitStep,pitRender,pitReset,()=>30);
+let eGood,eBad;function edgeReset(){eGood={x:210,vx:5};eBad={x:210,vx:5}}function edgeStep(){for(const [e,r] of [[eGood,25],[eBad,0]]){e.x+=e.vx;[e.x,e.vx]=bounce(e.x,r,300-r,e.vx)}}function edgeRender(){for(const [id,e] of [['edgeGood',eGood],['edgeBad',eBad]]){let c=ctx(id);bg(c,'#192332',true);dot(c,e.x,55,25,'#60a5fa');dot(c,e.x,55,2,'white');$(id+'Status').textContent=`x = ${e.x} | right edge = ${e.x+25} | vx = ${e.vx}`}}runner('edge',edgeStep,edgeRender,edgeReset,()=>20);
+let g;function gReset(){g={x:60,y:35,r:15,vx:3,vy:0}}function gStep(){g.vy+=val('gravity');move(g,400,250)}function gRender(){let c=ctx('gravityCanvas');bg(c,'#192332',true);dot(c,g.x,g.y,g.r,'#facc15');arrow(c,g.x,g.y,g.vx*4,g.vy*4);$('gravityOut').value=val('gravity').toFixed(1);$('gravityStatus').textContent=`y = ${g.y.toFixed(1)} | vy = ${g.vy.toFixed(1)}`};runner('gravity',gStep,gRender,gReset,()=>30);on('gravity',gRender,'input');
+let multi;function mReset(){multi=[{x:65,y:55,r:13,vx:3,vy:2,color:'#60a5fa'},{x:200,y:125,r:17,vx:-5,vy:3,color:'#2dd4bf'},{x:315,y:175,r:10,vx:2,vy:-6,color:'#fb7185'}]}function mStep(){multi.forEach(b=>move(b,400,250))}function mRender(){let c=ctx('multiCanvas');bg(c,'#192332',true);multi.forEach(b=>{dot(c,b.x,b.y,b.r,b.color);arrow(c,b.x,b.y,b.vx*4,b.vy*4)})}runner('multi',mStep,mRender,mReset,()=>60);
+const answers=new Map();function score(){$('quizScore').textContent=`Score: ${[...answers].filter(([i,a])=>quizData[i][0]===a).length} / ${quizData.length}`};document.querySelectorAll('.move-quiz').forEach(card=>{let i=Number(card.dataset.q);card.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{let a=Number(btn.dataset.option);answers.set(i,a);card.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));let f=card.querySelector('.move-feedback'),correct=a===quizData[i][0];f.textContent=(correct?'Correct! ':'Not quite. ')+quizData[i][1];f.className='move-feedback '+(correct?'draw-correct':'draw-wrong');score()}))});on('quizReset',()=>{answers.clear();document.querySelectorAll('.move-quiz').forEach(card=>{card.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));card.querySelector('.move-feedback').textContent='' });score()});score();requestAnimationFrame(tick);
+})();
+</script></body></html>
