@@ -1,178 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PyGame Drawing Primitives — mr. TEA</title>
-    <link rel="icon" type="image/png" href="/assets/images/mr-tea.png">
-    <meta name="description"
-        content="pygame.draw: rect, circle, ellipse, line, polygon, arc. Drawing shapes in PyGame. NIS Grade 12.">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="mr. TEA — CS Knowledge Base">
-    <meta property="og:title" content="PyGame Drawing Primitives — mr. TEA">
-    <meta property="og:description" content="pygame.draw: rect, circle, ellipse, line, polygon, arc. Drawing shapes in PyGame. NIS Grade 12.">
-    <meta property="og:url" content="https://mr-tea.net/pages/12-programming/term2/pygame-drawing.html">
-    <meta property="og:image" content="https://mr-tea.net/assets/images/OG_mr-tea.net.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/lesson.css">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4C0Y8SW2K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-P4C0Y8SW2K');
-</script>
-</head>
-
-<body>
-
-<div class="layout-wrapper">
-    <main class="main-content">
-
-    <div class="mobile-header">
-      <div class="header-left">
-        <button id="mobile-menu-btn" class="mobile-toggle">
-          <i class="fas fa-bars"></i>
-        </button>
-        <a href="/" class="logo" style="margin-left: 15px;">
-          <i class="fas fa-mug-hot logo-icon"></i>
-          <span class="logo-text">mr. TEA</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="lesson-page">
-        <div class="lesson-container">
-            <nav class="lesson-breadcrumb">
-                <a href="/index.html">Home</a> <span class="sep">/</span>
-                <a href="/index.html#syllabus">Grade 12 PROG</a> <span class="sep">/</span>
-                <span>12.2A — Drawing Primitives</span>
-            </nav>
-            <div class="lesson-header">
-                <div class="lesson-unit-badge"><i class="fab fa-python"></i> Unit 12.2A · Term 2</div>
-                <h1 class="lesson-title">PyGame Drawing Primitives</h1>
-                <p class="lesson-intro">The <code>pygame.draw</code> module provides functions to draw
-                    <strong>shapes</strong> — rectangles, circles, lines, polygons — directly onto the game window
-                    surface.</p>
-            </div>
-            <div class="lesson-lo-card">
-                <h3><i class="fas fa-bullseye"></i> Learning Objectives</h3>
-                <ul class="lesson-lo-list">
-                    <li><span class="lo-code">12.5.2.1</span> Output graphic primitives to the application window</li>
-                </ul>
-            </div>
-
-            <div class="lesson-pdf-block">
-                <div class="lesson-pdf-icon"><i class="fas fa-file-powerpoint"></i></div>
-                <div class="lesson-pdf-info">
-                    <h4>Lesson Presentation</h4>
-                    <p>12.2A-pygame-drawing.pdf · Slides for classroom use</p>
-                </div>
-                <div class="lesson-pdf-actions">
-                    <a href="#" class="lesson-pdf-btn view-btn"><i class="fas fa-eye"></i> View</a>
-                    <a href="#" class="lesson-pdf-btn download-btn"><i class="fas fa-download"></i> Download</a>
-                </div>
-            </div>
-
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-lightbulb"></i> Conceptual Anchor</h2>
-                <div class="analogy-box">
-                    <h4><i class="fas fa-shapes"></i> The Geometry Toolkit Analogy</h4>
-                    <p><code>pygame.draw</code> is like a geometry set: you have a <strong>ruler</strong> (line),
-                        <strong>set-square</strong> (rect), <strong>compass</strong> (circle), and
-                        <strong>protractor</strong> (arc). Each tool takes specific measurements and draws on your
-                        screen canvas.</p>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-book"></i> Rules &amp; Theory</h2>
-
-                <h3 style="font-size:1rem;margin-bottom:var(--space-sm);color:var(--text-primary);">Drawing Functions
-                </h3>
-                <table class="theory-table">
-                    <thead>
-                        <tr>
-                            <th>Function</th>
-                            <th>Parameters</th>
-                            <th>Draws</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><code>pygame.draw.rect()</code></td>
-                            <td>surface, color, (x, y, w, h), width</td>
-                            <td>Rectangle</td>
-                        </tr>
-                        <tr>
-                            <td><code>pygame.draw.circle()</code></td>
-                            <td>surface, color, (cx, cy), radius, width</td>
-                            <td>Circle</td>
-                        </tr>
-                        <tr>
-                            <td><code>pygame.draw.ellipse()</code></td>
-                            <td>surface, color, (x, y, w, h), width</td>
-                            <td>Ellipse in bounding rect</td>
-                        </tr>
-                        <tr>
-                            <td><code>pygame.draw.line()</code></td>
-                            <td>surface, color, start, end, width</td>
-                            <td>Straight line</td>
-                        </tr>
-                        <tr>
-                            <td><code>pygame.draw.lines()</code></td>
-                            <td>surface, color, closed, points, width</td>
-                            <td>Connected line segments</td>
-                        </tr>
-                        <tr>
-                            <td><code>pygame.draw.polygon()</code></td>
-                            <td>surface, color, points, width</td>
-                            <td>Polygon from vertices</td>
-                        </tr>
-                        <tr>
-                            <td><code>pygame.draw.arc()</code></td>
-                            <td>surface, color, rect, start, end, width</td>
-                            <td>Arc (part of ellipse)</td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <div class="note-box">
-                    <h4><i class="fas fa-info-circle"></i> The width Parameter</h4>
-                    <p><code>width = 0</code> (default) → <strong>filled</strong> shape. <code>width &gt; 0</code> →
-                        <strong>outline only</strong> with that thickness. This applies to rect, circle, ellipse, and
-                        polygon.</p>
-                </div>
-
-                <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">
-                    Coordinate System</h3>
-                <div class="code-block"><code># PyGame coordinate system:
-# (0,0) ──────────► x (increases right)
-#   │
-#   │
-#   │
-#   ▼
-#   y (increases downward)
-#
-# rect = (x, y, width, height)
-# x, y = top-left corner position</code></div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-pencil-alt"></i> Worked Examples</h2>
-
-                <div class="worked-example">
-                    <h4><span class="step-num">1</span> Drawing All Shapes</h4>
-                    <div class="code-block"><code>import pygame, sys
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PyGame Drawing Primitives — mr. TEA</title><link rel="icon" type="image/png" href="/assets/images/mr-tea.png">
+<meta name="description" content="pygame.draw: rect, circle, ellipse, line, polygon, arc. Interactive drawing shapes in PyGame. NIS Grade 12.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mr. TEA — CS Knowledge Base"><meta property="og:title" content="PyGame Drawing Primitives — mr. TEA"><meta property="og:description" content="Interactive drawing shapes in PyGame. NIS Grade 12."><meta property="og:url" content="https://mr-tea.net/pages/12-programming/term2/pygame-drawing.html"><meta property="og:image" content="https://mr-tea.net/assets/images/OG_mr-tea.net.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/lesson.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P4C0Y8SW2K"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P4C0Y8SW2K');</script>
+<style>
+.draw-lab{--d-border:var(--border-color,#64748b55);--d-panel:var(--bg-secondary,transparent);color:var(--text-primary,inherit)}
+.draw-lab *{box-sizing:border-box}.draw-lab svg,.draw-lab canvas{display:block;width:100%;height:auto;border-radius:10px}.draw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}.draw-card{border:1px solid var(--d-border);border-radius:12px;padding:14px;background:var(--d-panel);min-width:0}.draw-card h4{margin:0 0 10px;font-size:1rem}.draw-card p{margin:9px 0;font-size:.9rem}.draw-card code{overflow-wrap:anywhere}.draw-card svg{background:#192332}.draw-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.draw-split>*{min-width:0}.draw-controls{display:grid;gap:10px}.draw-control{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center;font-size:.9rem}.draw-control input[type=range]{grid-column:1/-1;width:100%;accent-color:#5791f5}.draw-lab select,.draw-lab button,.draw-lab input[type=color]{font:inherit;color:inherit;background:var(--d-panel);border:1px solid var(--d-border);border-radius:7px;padding:8px}.draw-lab select option{color:#111827;background:white}.draw-lab button{cursor:pointer}.draw-lab button:hover,.draw-lab button:focus-visible{outline:2px solid #5791f5;outline-offset:2px}.draw-lab input[type=color]{width:65px;height:38px;padding:3px}.draw-lab pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;background:#192332;color:#e2e8f0;border-radius:8px;padding:12px;font-size:.85rem}.draw-lab .draw-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.draw-lab .draw-caption{font-size:.83rem;opacity:.8;margin-top:8px}.draw-lab .draw-scroll{overflow-x:auto}.draw-lab .draw-scroll table{min-width:560px}.draw-lab .example-output{position:sticky;top:16px}.draw-lab .draw-feedback{min-height:1.4em;font-size:.9rem}.draw-lab .draw-correct{color:var(--success-color,#16a34a);font-weight:600}.draw-lab .draw-wrong{color:var(--danger-color,#dc2626);font-weight:600}.draw-lab .draw-task svg{max-width:270px;margin:12px auto}.draw-lab .draw-task{margin-bottom:12px}.draw-lab .draw-check{margin:8px 0;display:grid;gap:8px}.draw-lab .draw-check button{text-align:left}.draw-lab .draw-check button[aria-pressed=true]{outline:2px solid #5791f5}.draw-lab .draw-code{max-height:650px;overflow:auto;white-space:pre;overflow-wrap:normal}.draw-lab .draw-code code{white-space:inherit}.draw-lab .draw-control output{font-family:monospace}.draw-lab .draw-view{background:#192332}.draw-lab .draw-inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.draw-lab .draw-inline label{display:flex;align-items:center;gap:5px}.draw-lab .draw-hint{font-size:.85rem;opacity:.85}.draw-lab .draw-link{color:inherit;text-decoration:underline}.draw-lab .draw-status{font-family:monospace;min-height:1.4em;font-size:.84rem}.draw-lab .draw-section-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.draw-lab .draw-section-nav a{padding:6px 9px;border-radius:6px;border:1px solid var(--d-border);font-size:.85rem;color:inherit;text-decoration:none}.draw-lab section{scroll-margin-top:80px}
+@media(max-width:760px){.draw-split{grid-template-columns:1fr}.draw-lab .example-output{position:static}.draw-lab .draw-code{max-height:440px}}
+</style></head><body><div class="layout-wrapper"><main class="main-content"><div class="mobile-header"><div class="header-left"><button id="mobile-menu-btn" class="mobile-toggle" aria-label="Open menu"><i class="fas fa-bars"></i></button><a href="/" class="logo" style="margin-left:15px"><i class="fas fa-mug-hot logo-icon"></i><span class="logo-text">mr. TEA</span></a></div></div>
+<div class="lesson-page"><div class="lesson-container draw-lab"><nav class="lesson-breadcrumb"><a href="/index.html">Home</a> <span class="sep">/</span> <a href="/index.html#syllabus">Grade 12 PROG</a> <span class="sep">/</span> <span>12.2A — Drawing Primitives</span></nav>
+<div class="lesson-header"><div class="lesson-unit-badge"><i class="fab fa-python"></i> Unit 12.2A · Term 2</div><h1 class="lesson-title">PyGame Drawing Primitives</h1><p class="lesson-intro">The <code>pygame.draw</code> module draws <strong>shapes</strong> directly onto a Surface. Explore the coordinate system, experiment with parameters, and see the result of each line of code.</p></div>
+<div class="lesson-lo-card"><h3><i class="fas fa-bullseye"></i> Learning Objectives</h3><ul class="lesson-lo-list"><li><span class="lo-code">12.5.2.1</span> Output graphic primitives to the application window</li></ul></div>
+<div class="lesson-pdf-block"><div class="lesson-pdf-icon"><i class="fas fa-file-powerpoint"></i></div><div class="lesson-pdf-info"><h4>Lesson Presentation</h4><p>12.2A-pygame-drawing.pdf · Slides for classroom use</p></div><div class="lesson-pdf-actions"><a href="#" class="lesson-pdf-btn view-btn"><i class="fas fa-eye"></i> View</a><a href="#" class="lesson-pdf-btn download-btn"><i class="fas fa-download"></i> Download</a></div></div>
+<nav class="draw-section-nav" aria-label="Lesson sections"><a href="#coordinates">Coordinates</a><a href="#gallery">Shape gallery</a><a href="#playground">Playground</a><a href="#examples">Examples</a><a href="#practice">Tasks</a><a href="#quiz">Quiz</a></nav>
+<section class="lesson-section"><h2 class="lesson-section-title"><i class="fas fa-lightbulb"></i> Conceptual Anchor</h2><div class="analogy-box"><h4><i class="fas fa-shapes"></i> The Geometry Toolkit Analogy</h4><p><code>pygame.draw</code> is like a geometry set: a ruler (line), set-square (rect), compass (circle), and protractor (arc). Each tool takes specific measurements and draws onto your screen canvas.</p></div></section>
+<section class="lesson-section" id="coordinates"><h2 class="lesson-section-title"><i class="fas fa-crosshairs"></i> Coordinate System</h2><div class="draw-split"><div class="draw-card"><canvas id="coordCanvas" width="400" height="260" aria-label="Interactive coordinate grid"></canvas><p id="coordStatus" class="draw-status" aria-live="polite">Click or tap the grid to select a point.</p></div><div class="draw-card"><h4>Where is a pixel?</h4><p>The origin <code>(0, 0)</code> is the top-left corner. X increases right; Y increases down.</p><p>In a 400 × 260 window, valid pixel coordinates are x = 0–399 and y = 0–259.</p><p>Click a point on the grid. The generated code draws a small circle at that position.</p><pre id="coordCode">pygame.draw.circle(screen, (255, 204, 0), (120, 80), 5)</pre><p><strong>Rectangle:</strong> (x, y, width, height) uses the top-left corner. <strong>Circle:</strong> (cx, cy) is the centre.</p></div></div></section>
+<section class="lesson-section" id="gallery"><h2 class="lesson-section-title"><i class="fas fa-book"></i> Rules &amp; Theory — Visual Shape Gallery</h2><div class="draw-grid"><article class="draw-card"><h4>Rectangle · <code>rect()</code></h4><svg viewBox="0 0 270 155" role="img" aria-label="Rectangle with labelled parameters"><g fill="#e2e8f0" font-size="10" font-family="sans-serif"><rect x="60" y="35" width="130" height="80" fill="#ef5350"/><circle cx="60" cy="35" r="3" fill="white"/><text x="60" y="24">(60, 35)</text><path d="M60 126v8m0-4h130m0-4v8M200 35h8m-4 0v80m-4 0h8" stroke="#cbd5e1" fill="none"/><text x="125" y="145" text-anchor="middle">w = 130</text><text x="217" y="78">h = 80</text></g></svg><p>Top-left position plus width and height.</p><pre>pygame.draw.rect(screen, (239, 83, 80), (60, 35, 130, 80), 0)</pre></article><article class="draw-card"><h4>Circle · <code>circle()</code></h4><svg viewBox="0 0 270 155" role="img" aria-label="Circle with labelled parameters"><g fill="#e2e8f0" font-size="10" font-family="sans-serif"><circle cx="125" cy="75" r="50" fill="#41b96b"/><circle cx="125" cy="75" r="3" fill="white"/><path d="M125 75h50" stroke="white" stroke-dasharray="4 3"/><text x="150" y="67" text-anchor="middle">r = 50</text><text x="125" y="92" text-anchor="middle">(125, 75)</text></g></svg><p>Centre and radius, not top-left position.</p><pre>pygame.draw.circle(screen, (65, 185, 107), (125, 75), 50, 0)</pre></article><article class="draw-card"><h4>Ellipse · <code>ellipse()</code></h4><svg viewBox="0 0 270 155" role="img" aria-label="Ellipse with labelled parameters"><g fill="#e2e8f0" font-size="10" font-family="sans-serif"><rect x="40" y="35" width="170" height="80" stroke="#aab6c6" stroke-dasharray="5 4" fill="none"/><ellipse cx="125" cy="75" rx="85" ry="40" fill="#5791f5"/><circle cx="40" cy="35" r="3" fill="white"/><text x="40" y="25">(40, 35)</text><text x="125" y="135" text-anchor="middle">Bounding rectangle: 170 × 80</text></g></svg><p>The ellipse fits inside a bounding rectangle.</p><pre>pygame.draw.ellipse(screen, (87, 145, 245), (40, 35, 170, 80), 0)</pre></article><article class="draw-card"><h4>Line · <code>line()</code></h4><svg viewBox="0 0 270 155" role="img" aria-label="Line with labelled parameters"><g fill="#e2e8f0" font-size="10" font-family="sans-serif"><path d="M45 35L205 115" stroke="#facc15" stroke-width="5"/><circle cx="45" cy="35" r="3" fill="white"/><circle cx="205" cy="115" r="3" fill="white"/><text x="45" y="23">(45, 35)</text><text x="205" y="135" text-anchor="end">(205, 115)</text></g></svg><p>Two points define a straight segment.</p><pre>pygame.draw.line(screen, (250, 204, 21), (45, 35), (205, 115), 5)</pre></article><article class="draw-card"><h4>Connected lines · <code>lines()</code></h4><svg viewBox="0 0 270 155" role="img" aria-label="Connected lines with labelled parameters"><g fill="#e2e8f0" font-size="10" font-family="sans-serif"><polyline points="35,105 90,35 150,100 215,45" stroke="#2dd4bf" stroke-width="4" fill="none"/><g fill="white"><circle cx="35" cy="105" r="3"/><circle cx="90" cy="35" r="3"/><circle cx="150" cy="100" r="3"/><circle cx="215" cy="45" r="3"/></g><text x="35" y="120">P1</text><text x="90" y="25">P2</text><text x="150" y="120">P3</text><text x="215" y="35">P4</text></g></svg><p>closed=False leaves the last and first points unconnected.</p><pre>pygame.draw.lines(screen, (45, 212, 191), False, [(35, 105), (90, 35), (150, 100), (215, 45)], 4)</pre></article><article class="draw-card"><h4>Polygon · <code>polygon()</code></h4><svg viewBox="0 0 270 155" role="img" aria-label="Polygon with labelled parameters"><g fill="#e2e8f0" font-size="10" font-family="sans-serif"><polygon points="125,25 45,120 205,120" fill="#a78bfa"/><g fill="white"><circle cx="125" cy="25" r="3"/><circle cx="45" cy="120" r="3"/><circle cx="205" cy="120" r="3"/></g><text x="125" y="15" text-anchor="middle">P1</text><text x="45" y="137">P2</text><text x="205" y="137" text-anchor="end">P3</text></g></svg><p>Three or more vertices; the polygon closes automatically.</p><pre>pygame.draw.polygon(screen, (167, 139, 250), [(125, 25), (45, 120), (205, 120)], 0)</pre></article><article class="draw-card"><h4>Arc · <code>arc()</code></h4><svg viewBox="0 0 270 155" role="img" aria-label="Arc with labelled parameters"><g fill="#e2e8f0" font-size="10" font-family="sans-serif"><ellipse cx="125" cy="75" rx="85" ry="50" fill="none" stroke="#64748b" stroke-dasharray="4 4"/><path d="M210 75 A85 50 0 0 0 40 75" stroke="#fb923c" stroke-width="5" fill="none"/><path d="M40 75H210" stroke="#64748b" stroke-dasharray="3 3"/><text x="215" y="90">0</text><text x="30" y="90">π</text><text x="125" y="109" text-anchor="middle">0 → π radians</text></g></svg><p>Angles are in radians, measured anticlockwise from the right.</p><pre>pygame.draw.arc(screen, (251, 146, 60), (40, 25, 170, 100), 0, math.pi, 5)</pre></article></div><h3>Drawing functions — reference</h3><div class="draw-scroll"><table class="theory-table"><thead><tr><th>Function</th><th>Parameters</th><th>Draws</th></tr></thead><tbody><tr><td><code>pygame.draw.rect()</code></td><td>surface, color, (x, y, w, h), width=0</td><td>Rectangle</td></tr><tr><td><code>pygame.draw.circle()</code></td><td>surface, color, center, radius, width=0</td><td>Circle</td></tr><tr><td><code>pygame.draw.ellipse()</code></td><td>surface, color, rect, width=0</td><td>Ellipse</td></tr><tr><td><code>pygame.draw.line()</code></td><td>surface, color, start, end, width=1</td><td>Line</td></tr><tr><td><code>pygame.draw.lines()</code></td><td>surface, color, closed, points, width=1</td><td>Connected lines</td></tr><tr><td><code>pygame.draw.polygon()</code></td><td>surface, color, points, width=0</td><td>Polygon</td></tr><tr><td><code>pygame.draw.arc()</code></td><td>surface, color, rect, start_angle, stop_angle, width=1</td><td>Arc</td></tr></tbody></table></div><div class="note-box"><h4><i class="fas fa-info-circle"></i> The width Parameter</h4><p>For <code>rect</code>, <code>circle</code>, <code>ellipse</code> and <code>polygon</code>, width=0 fills the shape; positive width draws its outline. For <code>line</code>, <code>lines</code> and <code>arc</code>, width must be at least 1 to draw anything. The default is 1 for these three functions.</p></div><div class="draw-grid"><div class="draw-card"><h4>width = 0 — Filled</h4><svg viewBox="0 0 220 110" role="img" aria-label="Rectangle with width 0"><rect x="35.0" y="20.0" width="150" height="70" fill="#5791f5" stroke="#5791f5" stroke-width="0"/></svg></div><div class="draw-card"><h4>width = 1 — Outline</h4><svg viewBox="0 0 220 110" role="img" aria-label="Rectangle with width 1"><rect x="35.5" y="20.5" width="149" height="69" fill="none" stroke="#5791f5" stroke-width="1"/></svg></div><div class="draw-card"><h4>width = 8 — Outline</h4><svg viewBox="0 0 220 110" role="img" aria-label="Rectangle with width 8"><rect x="39.0" y="24.0" width="142" height="62" fill="none" stroke="#5791f5" stroke-width="8"/></svg></div></div><p class="draw-caption">See the <a class="draw-link" href="https://www.pygame.org/docs/ref/draw.html" target="_blank" rel="noopener">official pygame.draw reference</a> for precise pixel and boundary rules.</p></section>
+<section class="lesson-section" id="playground"><h2 class="lesson-section-title"><i class="fas fa-sliders"></i> Interactive Drawing Playground</h2><p>Choose any primitive and change its parameters. The browser preview and corresponding Python statement update immediately.</p><div class="draw-split"><div class="draw-card"><canvas id="labCanvas" width="400" height="300" aria-label="Live drawing preview"></canvas><p class="draw-caption">400 × 300 Surface · grid and guides are learning aids</p><p id="labHint" class="draw-status"></p><pre id="labCode" aria-live="polite"></pre><div class="draw-toolbar"><button type="button" id="copyLine"><i class="fas fa-copy"></i> Copy statement</button><button type="button" id="copyProgram">Copy complete Python program</button><button type="button" id="resetLab">Reset</button></div><p id="copyStatus" class="draw-feedback" role="status"></p></div><div class="draw-card"><div class="draw-controls"><label for="shapeSelect">Drawing function</label><select id="shapeSelect"><option value="rect">rect — Rectangle</option><option value="circle">circle — Circle</option><option value="ellipse">ellipse — Ellipse</option><option value="line">line — Line</option><option value="lines">lines — Connected lines</option><option value="polygon">polygon — Polygon</option><option value="arc">arc — Arc</option></select><div class="draw-inline"><label for="labColor">Color (RGB)</label><input id="labColor" type="color" value="#ef5350"><output id="rgbText"></output></div><div id="labControls" class="draw-controls"></div><div class="draw-inline"><label><input id="showGrid" type="checkbox" checked> Grid</label><label><input id="showGuides" type="checkbox" checked> Parameter guides</label></div></div></div></div><p class="draw-hint">This is a JavaScript Canvas simulation, not a Python runtime. PyGame may rasterize edges slightly differently. Copy and run the complete program in Python to see the exact PyGame output.</p></section>
+<section class="lesson-section" id="examples"><h2 class="lesson-section-title"><i class="fas fa-pencil-alt"></i> Worked Examples</h2><div class="worked-example"><h4><span class="step-num">1</span> Drawing All Shapes</h4><div class="draw-split"><div><pre class="code-block draw-code" id="exampleCode1"><code>import pygame, sys
 
 pygame.init()
 screen = pygame.display.set_mode((800, 600))
-pygame.display.set_caption("Shape Gallery")
+pygame.display.set_caption(&quot;Shape Gallery&quot;)
 clock = pygame.time.Clock()
 
 WHITE  = (255, 255, 255)
@@ -208,20 +59,23 @@ while running:
     # Ellipse
     pygame.draw.ellipse(screen, WHITE, (250, 350, 200, 100), 2)
 
+    # Connected lines
+    pygame.draw.lines(screen, GREEN, False,
+                      [(50, 400), (100, 350), (150, 400)], 4)
+
+    # Arc
+    pygame.draw.arc(screen, YELLOW, (550, 480, 180, 90),
+                    0, 3.141592653589793, 4)
+
     pygame.display.flip()
     clock.tick(60)
 
 pygame.quit()
-sys.exit()</code></div>
-                </div>
-
-                <div class="worked-example">
-                    <h4><span class="step-num">2</span> Drawing a Simple Scene</h4>
-                    <div class="code-block"><code>import pygame, sys
+sys.exit()</code></pre><button type="button" data-copy="exampleCode1">Copy Python code</button> <span class="draw-feedback" role="status"></span></div><div class="draw-card example-output"><h4>Expected output</h4><canvas id="exampleCanvas1" width="800" height="600" aria-label="Expected output of example 1"></canvas><p class="draw-caption">800 × 600 pixels · All seven drawing functions</p><div class="draw-toolbar"><button type="button" id="prev1">← Previous step</button><button type="button" id="next1">Next step →</button><button type="button" id="all1">Show all</button></div><p id="step1" class="draw-status" aria-live="polite"></p><pre id="stepCode1"></pre></div></div></div><div class="worked-example"><h4><span class="step-num">2</span> Drawing a Simple Scene</h4><div class="draw-split"><div><pre class="code-block draw-code" id="exampleCode2"><code>import pygame, sys
 
 pygame.init()
 screen = pygame.display.set_mode((800, 500))
-pygame.display.set_caption("Simple Scene")
+pygame.display.set_caption(&quot;Simple Scene&quot;)
 clock = pygame.time.Clock()
 
 running = True
@@ -258,71 +112,45 @@ while running:
     clock.tick(60)
 
 pygame.quit()
-sys.exit()</code></div>
-                </div>
-            </section>
+sys.exit()</code></pre><button type="button" data-copy="exampleCode2">Copy Python code</button> <span class="draw-feedback" role="status"></span></div><div class="draw-card example-output"><h4>Expected output</h4><canvas id="exampleCanvas2" width="800" height="500" aria-label="Expected output of example 2"></canvas><p class="draw-caption">800 × 500 pixels · Build the scene from background to foreground</p><div class="draw-toolbar"><button type="button" id="prev2">← Previous step</button><button type="button" id="next2">Next step →</button><button type="button" id="all2">Show all</button></div><p id="step2" class="draw-status" aria-live="polite"></p><pre id="stepCode2"></pre></div></div></div></section><section class="lesson-section"><h2 class="lesson-section-title"><i class="fas fa-exclamation-triangle"></i> Common Pitfalls</h2><div class="pitfall-box"><h4><i class="fas fa-bug"></i> Draw ORDER Matters</h4><p>Shapes drawn later cover earlier shapes where they overlap. Draw the background first, then objects.</p></div><div class="draw-split"><div class="draw-card"><canvas id="orderCanvas" width="320" height="210" aria-label="Two overlapping shapes"></canvas><button type="button" id="swapOrder" style="margin-top:10px">Swap drawing order</button></div><div class="draw-card"><h4>Which shape is on top?</h4><pre id="orderCode"></pre><p id="orderText" aria-live="polite"></p></div></div><div class="draw-grid" style="margin-top:14px"><div class="draw-card"><h4>Mixing width and height</h4><p><code>(x, y, w, h)</code> is not <code>(x1, y1, x2, y2)</code>.</p></div><div class="draw-card"><h4>Wrong angle units</h4><p><code>math.pi / 2</code> means 90°. Use <code>math.radians(90)</code> for conversion.</p></div><div class="draw-card"><h4>Missing display update</h4><p>Call <code>pygame.display.flip()</code> after drawing. Fill the background before the shapes, not after them.</p></div></div></section>
+<section class="lesson-section" id="practice"><h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Tasks</h2><div class="assessment-tasks"><div class="task-item draw-task"><span class="task-level apply">Apply</span><p>Draw a traffic light using rectangles and circles.</p><svg viewBox="0 0 260 200" role="img" aria-label="Traffic light target"><rect width="260" height="200" rx="8" fill="#263344"/><rect x="94" y="13" width="72" height="166" rx="6" fill="#101820"/><circle cx="130" cy="45" r="22" fill="#ef4444"/><circle cx="130" cy="96" r="22" fill="#facc15"/><circle cx="130" cy="147" r="22" fill="#22c55e"/><rect x="122" y="179" width="16" height="21" fill="#64748b"/></svg><details><summary>Hint</summary>Use one rectangle for the housing and three circles with the same x-coordinate.</details></div><div class="task-item draw-task"><span class="task-level apply">Apply</span><p>Draw a chessboard (8×8 grid of alternating black and white squares).</p><canvas id="chessCanvas" width="240" height="240" style="max-width:200px;margin:12px auto" aria-label="8 by 8 chessboard target"></canvas><details><summary>Hint</summary>Use nested loops. The colour depends on <code>(row + col) % 2</code>.</details></div><div class="task-item draw-task"><span class="task-level create">Create</span><p>Design a night sky scene with a moon (circle), stars (small circles), and a city skyline (rectangles).</p><svg viewBox="0 0 260 160" role="img" aria-label="Night city target"><rect width="260" height="160" fill="#101c35"/><circle cx="205" cy="33" r="19" fill="#fde68a"/><g fill="#f1f5f9"><circle cx="24" cy="20" r="2"/><circle cx="72" cy="42" r="2"/><circle cx="130" cy="16" r="2"/><circle cx="166" cy="58" r="2"/><circle cx="45" cy="68" r="2"/></g><g fill="#35435a"><rect x="0" y="105" width="43" height="55"/><rect x="47" y="77" width="42" height="83"/><rect x="94" y="113" width="38" height="47"/><rect x="137" y="88" width="53" height="72"/><rect x="195" y="119" width="65" height="41"/></g><g fill="#facc15"><rect x="55" y="88" width="7" height="10"/><rect x="73" y="88" width="7" height="10"/><rect x="55" y="106" width="7" height="10"/><rect x="150" y="99" width="8" height="10"/><rect x="172" y="99" width="8" height="10"/></g></svg><details><summary>Hint</summary>Draw the background and sky objects first, then the buildings and windows.</details></div></div></section>
+<section class="lesson-section" id="quiz"><h2 class="lesson-section-title"><i class="fas fa-question-circle"></i> Self-Check Quiz</h2><p>Predict the output, then choose an answer for immediate feedback.</p><div id="drawQuiz" class="draw-controls"></div></section>
+<nav class="lesson-nav"><a href="game-loop.html"><span class="nav-label">← Previous</span><span class="nav-title">Game Loop</span></a><a href="movement-animation.html"><span class="nav-label">Next →</span><span class="nav-title">Movement &amp; Animation</span></a></nav></div></div></main></div><footer class="site-footer"><p>mr. TEA © 2025 — NIS Grade 12 Programming</p></footer><script src="/js/sidebar.js"></script><script src="/js/app.js"></script>
+<script>
 
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-exclamation-triangle"></i> Common Pitfalls</h2>
-                <div class="pitfall-box">
-                    <h4><i class="fas fa-bug"></i> Draw ORDER Matters</h4>
-                    <p>Shapes drawn later appear ON TOP of earlier shapes (like stacking paper). Draw the background
-                        first, then objects.</p>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Tasks</h2>
-                <div class="assessment-tasks">
-                    <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Draw a traffic light using rectangles and circles.</p>
-                    </div>
-                    <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Draw a chessboard (8×8 grid of alternating black and white squares).</p>
-                    </div>
-                    <div class="task-item"><span class="task-level create">Create</span>
-                        <p>Design a night sky scene with a moon (circle), stars (small circles), and a city skyline
-                            (rectangles).</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-question-circle"></i> Self-Check Quiz</h2>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q1: How do you draw a filled circle at position (400, 300) with radius 50?
-                    </p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">
-                        <code>pygame.draw.circle(screen, color, (400, 300), 50)</code> — width defaults to 0 (filled).
-                    </div>
-                </div>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q2: What does <code>width=3</code> do in <code>pygame.draw.rect()</code>?
-                    </p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">Draws only the outline of the
-                        rectangle with a 3-pixel thick border (not filled).</div>
-                </div>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q3: Where is (0, 0) in PyGame's coordinate system?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">Top-left corner of the window.
-                        X increases to the right, Y increases downward.</div>
-                </div>
-            </section>
-
-            <nav class="lesson-nav">
-                        <a href="game-loop.html"><span class="nav-label">← Previous</span><span class="nav-title">Game Loop</span></a>
-                        <a href="movement-animation.html"><span class="nav-label">Next →</span><span class="nav-title">Movement &amp;amp; Animation</span></a>
-                    </nav>
-        </div>
-        </div>
-    </main>
-  </div>
-    <footer class="site-footer">
-        <p>mr. TEA © 2025 — NIS Grade 12 Programming</p>
-    </footer>
-
-    <script src="/js/sidebar.js"></script>
-    <script src="/js/app.js"></script>
-</body>
-
-</html>
+(()=>{'use strict';const $=id=>document.getElementById(id), cctx=id=>$(id).getContext('2d');
+function bg(c,col='#1e1e1e'){c.fillStyle=col;c.fillRect(0,0,c.canvas.width,c.canvas.height)}
+function grid(c,step=20){c.save();c.strokeStyle='#94a3b833';c.lineWidth=1;c.beginPath();for(let x=0;x<c.canvas.width;x+=step){c.moveTo(x+.5,0);c.lineTo(x+.5,c.canvas.height)}for(let y=0;y<c.canvas.height;y+=step){c.moveTo(0,y+.5);c.lineTo(c.canvas.width,y+.5)}c.stroke();c.restore()}
+function dot(c,x,y,label){c.save();c.fillStyle='#fff';c.beginPath();c.arc(x,y,3,0,Math.PI*2);c.fill();c.font='11px sans-serif';c.strokeStyle='#192332';c.lineWidth=3;const tx=x>c.canvas.width-75?x-6:x+6,ty=y<16?y+15:y-6;c.textAlign=x>c.canvas.width-75?'right':'left';c.strokeText(label,tx,ty);c.fillText(label,tx,ty);c.restore()}
+function rect(c,x,y,w,h,color,sw=0){c.fillStyle=color;c.strokeStyle=color;if(!sw||sw*2>=Math.min(w,h))c.fillRect(x,y,w,h);else{c.lineWidth=sw;c.strokeRect(x+sw/2,y+sw/2,w-sw,h-sw)}}
+function ellipse(c,x,y,rx,ry,color,sw=0){c.beginPath();c.fillStyle=color;c.strokeStyle=color;if(!sw||sw>=Math.min(rx,ry)){c.ellipse(x,y,rx,ry,0,0,2*Math.PI);c.fill()}else{c.lineWidth=sw;c.ellipse(x,y,rx-sw/2,ry-sw/2,0,0,2*Math.PI);c.stroke()}}
+function path(c,pts,color,sw=0,closed=false){c.beginPath();c.moveTo(...pts[0]);pts.slice(1).forEach(p=>c.lineTo(...p));if(closed)c.closePath();c.fillStyle=color;c.strokeStyle=color;c.lineWidth=sw||1;if(sw)c.stroke();else c.fill()}
+function arc(c,x,y,w,h,start,end,color,sw){if(sw<1||start===end)return;let stop=end;if(stop<start)stop+=360;if(stop<=start)return;c.beginPath();c.strokeStyle=color;c.lineWidth=sw;c.ellipse(x+w/2,y+h/2,Math.max(.1,w/2-sw/2),Math.max(.1,h/2-sw/2),0,-start*Math.PI/180,-stop*Math.PI/180,true);c.stroke()}
+function bounding(c,x,y,w,h){c.save();c.setLineDash([4,4]);c.strokeStyle='#cbd5e1';c.lineWidth=1;c.strokeRect(x,y,w,h);c.restore()}
+const coord=cctx('coordCanvas');function coordDraw(x=120,y=80){bg(coord,'#192332');grid(coord,20);coord.fillStyle='#94a3b8';coord.font='10px sans-serif';for(let i=40;i<400;i+=40)coord.fillText(i,i+2,12);for(let i=40;i<260;i+=40)coord.fillText(i,2,i-2);coord.fillText('0',2,11);coord.save();coord.strokeStyle='#facc15';coord.setLineDash([4,4]);coord.beginPath();coord.moveTo(x,0);coord.lineTo(x,y);coord.lineTo(0,y);coord.stroke();coord.restore();ellipse(coord,x,y,5,5,'#ffcc00');dot(coord,x,y,`(${x}, ${y})`);$('coordStatus').textContent=`Selected point: (${x}, ${y})`; $('coordCode').textContent=`pygame.draw.circle(screen, (255, 204, 0), (${x}, ${y}), 5)`}
+coordDraw();let coordX=120,coordY=80;$('coordCanvas').tabIndex=0;$('coordCanvas').setAttribute('aria-label','Coordinate grid. Click, tap or use arrow keys to select a point.');$('coordCanvas').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();coordX=Math.max(0,Math.min(399,Math.floor((e.clientX-r.left)*400/r.width)));coordY=Math.max(0,Math.min(259,Math.floor((e.clientY-r.top)*260/r.height)));coordDraw(coordX,coordY)});$('coordCanvas').addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();coordX=Math.max(0,Math.min(399,coordX+d[0]*5));coordY=Math.max(0,Math.min(259,coordY+d[1]*5));coordDraw(coordX,coordY)}});
+const controls=$('labControls'),lc=cctx('labCanvas'),sel=$('shapeSelect');let values={},statement='';const fillShapes=['rect','ellipse','circle','polygon'];const param={x:['X position',0,399,75],y:['Y position',0,299,60],w:['Shape width (px)',10,350,150],h:['Shape height (px)',10,270,100],cx:['Centre X',0,399,200],cy:['Centre Y',0,299,150],r:['Radius (px)',1,145,60],x1:['Point 1 — X',0,399,50],y1:['Point 1 — Y',0,299,60],x2:['Point 2 — X',0,399,210],y2:['Point 2 — Y',0,299,200],x3:['Point 3 — X',0,399,340],y3:['Point 3 — Y',0,299,80],start:['Start angle (degrees)',0,360,0],end:['Stop angle (degrees)',0,360,180]};
+const keys={rect:['x','y','w','h'],ellipse:['x','y','w','h'],circle:['cx','cy','r'],line:['x1','y1','x2','y2'],lines:['x1','y1','x2','y2','x3','y3'],polygon:['x1','y1','x2','y2','x3','y3'],arc:['x','y','w','h','start','end']};
+function makeRange(key,config){const [name,min,max,initial]=config;values[key]=initial;const row=document.createElement('label');row.className='draw-control';const span=document.createElement('span');span.textContent=name;const out=document.createElement('output');out.textContent=initial;const inp=document.createElement('input');inp.type='range';inp.min=min;inp.max=max;inp.value=initial;inp.setAttribute('aria-label',name);inp.addEventListener('input',()=>{values[key]=Number(inp.value);out.textContent=inp.value;drawLab()});row.append(span,out,inp);controls.append(row)}
+function setup(){controls.replaceChildren();values={};keys[sel.value].forEach(k=>makeRange(k,param[k]));makeRange('sw',['Outline / stroke width (px)',0,16,fillShapes.includes(sel.value)?0:4]);if(sel.value==='lines'){const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';values.closed=false;i.addEventListener('change',()=>{values.closed=i.checked;drawLab()});l.append(i,' Closed (join last to first)');controls.append(l)}drawLab()}
+function drawLab(){const s=sel.value,v=values,col=$('labColor').value, rgb=col.match(/[0-9a-f]{2}/gi).map(n=>parseInt(n,16)).join(', '),sw=v.sw; $('rgbText').textContent=`(${rgb})`;bg(lc);if($('showGrid').checked)grid(lc);let hint='',args='',guides=[];const points=[[v.x1,v.y1],[v.x2,v.y2],[v.x3,v.y3]],pointString=points.map(p=>`(${p.join(', ')})`).join(', ');const box=`(${v.x}, ${v.y}, ${v.w}, ${v.h})`;
+if(s==='rect'){rect(lc,v.x,v.y,v.w,v.h,col,sw);args=`${box}, ${sw}`;guides=[[v.x,v.y,'top-left']];hint='(x, y, w, h) defines the rectangle.'}
+if(s==='ellipse'){ellipse(lc,v.x+v.w/2,v.y+v.h/2,v.w/2,v.h/2,col,sw);args=`${box}, ${sw}`;guides=[[v.x,v.y,'top-left']];hint='The ellipse is fitted inside its bounding rectangle.'}
+if(s==='circle'){ellipse(lc,v.cx,v.cy,v.r,v.r,col,sw);args=`(${v.cx}, ${v.cy}), ${v.r}, ${sw}`;guides=[[v.cx,v.cy,'centre']];hint='The radius is the distance from centre to edge.';if($('showGuides').checked){lc.save();lc.strokeStyle='#fff';lc.setLineDash([4,4]);lc.beginPath();lc.moveTo(v.cx,v.cy);lc.lineTo(v.cx+v.r,v.cy);lc.stroke();lc.restore()}}
+if(s==='line'){if(sw>0)path(lc,points.slice(0,2),col,sw);args=`(${v.x1}, ${v.y1}), (${v.x2}, ${v.y2}), ${sw}`;guides=points.slice(0,2).map((p,i)=>[...p,`P${i+1}`]);hint='A line joins two points.'}
+if(s==='lines'){if(sw>0)path(lc,points,col,sw,v.closed);args=`${v.closed?'True':'False'}, [${pointString}], ${sw}`;guides=points.map((p,i)=>[...p,`P${i+1}`]);hint='Closed=True adds a segment from the last point to the first.'}
+if(s==='polygon'){path(lc,points,col,sw,true);args=`[${pointString}], ${sw}`;guides=points.map((p,i)=>[...p,`P${i+1}`]);hint='The vertices are connected and closed automatically.'}
+if(s==='arc'){arc(lc,v.x,v.y,v.w,v.h,v.start,v.end,col,sw);args=`${box}, math.radians(${v.start}), math.radians(${v.end}), ${sw}`;guides=[[v.x,v.y,'top-left']];hint='Angles are entered in degrees and converted to radians.';if(v.start===v.end)hint+=' Equal angles draw nothing.'}
+if($('showGuides').checked){if(['ellipse','arc'].includes(s))bounding(lc,v.x,v.y,v.w,v.h);guides.forEach(([x,y,l])=>dot(lc,x,y,`${l} (${x},${y})`))}
+if(!fillShapes.includes(s)&&sw===0)hint+=' Stroke width 0 draws nothing.';statement=`pygame.draw.${s}(screen, (${rgb}), ${args})`;$('labCode').textContent=(s==='arc'?'import math\n':'')+statement;$('labHint').textContent=hint}
+sel.addEventListener('change',setup);['labColor','showGrid','showGuides'].forEach(id=>$(id).addEventListener('input',drawLab));$('resetLab').addEventListener('click',()=>{sel.value='rect';$('labColor').value='#ef5350';$('showGrid').checked=true;$('showGuides').checked=true;setup()});setup();
+async function copy(str,status){try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(str);status.textContent='Copied!'}catch(e){const ta=document.createElement('textarea');ta.value=str;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok){ta.remove();status.textContent='Copied!'}else{ta.style.width='100%';status.replaceChildren(document.createTextNode('Select and copy the code manually:'),ta)}}}
+$('copyLine').onclick=()=>copy($('labCode').textContent,$('copyStatus'));$('copyProgram').onclick=()=>copy(`import pygame\n${sel.value==='arc'?'import math\n':''}\npygame.init()\nscreen = pygame.display.set_mode((400, 300))\npygame.display.set_caption("Drawing Playground")\nclock = pygame.time.Clock()\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n    screen.fill((30, 30, 30))\n    ${statement}\n    pygame.display.flip()\n    clock.tick(60)\npygame.quit()`, $('copyStatus'));document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy($(b.dataset.copy).textContent,b.nextElementSibling)));
+const ex1=[['Filled rectangle','pygame.draw.rect(screen, RED, (50, 50, 150, 100))',c=>rect(c,50,50,150,100,'#ff3232')],['Outline rectangle','pygame.draw.rect(screen, RED, (50, 200, 150, 100), 3)',c=>rect(c,50,200,150,100,'#ff3232',3)],['Filled circle','pygame.draw.circle(screen, GREEN, (350, 100), 60)',c=>ellipse(c,350,100,60,60,'#32c832')],['Line','pygame.draw.line(screen, YELLOW, (500, 50), (750, 200), 4)',c=>path(c,[[500,50],[750,200]],'yellow',4)],['Polygon','pygame.draw.polygon(screen, BLUE, [(600,300),(700,450),(500,450)])',c=>path(c,[[600,300],[700,450],[500,450]],'#3264ff',0,true)],['Ellipse','pygame.draw.ellipse(screen, WHITE, (250,350,200,100), 2)',c=>ellipse(c,350,400,100,50,'white',2)],['Connected lines','pygame.draw.lines(screen, GREEN, False, [(50,400),(100,350),(150,400)], 4)',c=>path(c,[[50,400],[100,350],[150,400]],'#32c832',4)],['Arc','pygame.draw.arc(screen, YELLOW, (550,480,180,90), 0, 3.141592653589793, 4)',c=>arc(c,550,480,180,90,0,180,'yellow',4)]];
+const ex2=[['Sun','pygame.draw.circle(screen, (255,255,0), (700,80), 50)',c=>ellipse(c,700,80,50,50,'yellow')],['Ground','pygame.draw.rect(screen, (34,139,34), (0,380,800,120))',c=>rect(c,0,380,800,120,'#228b22')],['House body','pygame.draw.rect(screen, (210,180,140), (250,250,200,130))',c=>rect(c,250,250,200,130,'#d2b48c')],['Roof','pygame.draw.polygon(screen, (139,69,19), [(240,250),(350,170),(460,250)])',c=>path(c,[[240,250],[350,170],[460,250]],'#8b4513',0,true)],['Door','pygame.draw.rect(screen, (101,67,33), (325,310,50,70))',c=>rect(c,325,310,50,70,'#654321')],['Window','pygame.draw.rect(screen, (173,216,230), (280,280,40,40))',c=>rect(c,280,280,40,40,'#add8e6')],['Vertical window divider','pygame.draw.line(screen, (0,0,0), (300,280), (300,320), 2)',c=>path(c,[[300,280],[300,320]],'black',2)],['Horizontal window divider','pygame.draw.line(screen, (0,0,0), (280,300), (320,300), 2)',c=>path(c,[[280,300],[320,300]],'black',2)]];
+function examples(n,steps,background){let count=steps.length,c=cctx('exampleCanvas'+n);function update(){bg(c,background);steps.slice(0,count).forEach(s=>s[2](c));$('step'+n).textContent=count===0?'Step 0: background':`Step ${count}/${steps.length}: ${steps[count-1][0]}`;$('stepCode'+n).textContent=count===0?`screen.fill(${n===1?'(30, 30, 30)':'(135, 206, 235)'})`:steps[count-1][1];$('prev'+n).disabled=count===0;$('next'+n).disabled=count===steps.length;}$('prev'+n).onclick=()=>{count=Math.max(0,count-1);update()};$('next'+n).onclick=()=>{count=Math.min(steps.length,count+1);update()};$('all'+n).onclick=()=>{count=steps.length;update()};update()}examples(1,ex1,'#1e1e1e');examples(2,ex2,'#87ceeb');
+let swapped=false;const oc=cctx('orderCanvas');function order(){bg(oc,'#192332');const r=()=>rect(oc,45,45,150,110,'#ef5350'),b=()=>ellipse(oc,190,110,65,65,'#5791f5');const a='pygame.draw.rect(screen, RED, (45, 45, 150, 110))',z='pygame.draw.circle(screen, BLUE, (190, 110), 65)';if(swapped){b();r()}else{r();b()}$('orderCode').textContent=swapped?`${z}\n${a}`:`${a}\n${z}`;$('orderText').textContent=swapped?'The red rectangle is drawn last, so it covers the blue circle where they overlap.':'The blue circle is drawn last, so it covers the red rectangle where they overlap.'}$('swapOrder').onclick=()=>{swapped=!swapped;order()};order();const ch=cctx('chessCanvas');for(let r=0;r<8;r++)for(let c=0;c<8;c++)rect(ch,c*30,r*30,30,30,(r+c)%2?'#111111':'#ffffff');
+const qs=[['How do you draw a filled circle at (400, 300) with radius 50?',['pygame.draw.circle(screen, color, (400, 300), 50)','pygame.draw.circle(screen, color, (400, 300), 50, 3)','pygame.draw.rect(screen, color, (400, 300, 50, 50))'],0,'The circle uses its centre and radius. Its default width is 0 (filled).'],['What does width=3 do in pygame.draw.rect()?',['Fills the rectangle','Draws a 3-pixel outline','Sets the rectangle width to 3 pixels'],1,'The final width argument controls outline thickness, not the dimensions.'],['Where is (0, 0) in PyGame?',['Bottom-left','Centre','Top-left'],2,'X increases right and Y increases down.'],['What does pygame.draw.ellipse(screen, color, (30, 40, 100, 60)) use?',['Centre (30,40) and radii 100,60','Bounding rectangle at (30,40), size 100×60','Two end points'],1,'An ellipse is fitted into the given bounding rectangle.'],['What does closed=True do in pygame.draw.lines()?',['Fills the shape','Deletes the last point','Joins the last point back to the first'],2,'The extra segment closes the path without filling it.'],['Which value represents 90 degrees in pygame.draw.arc()?',['90','math.pi / 2','math.pi'],1,'Angles are in radians; π/2 equals 90 degrees.'],['What happens if pygame.draw.line(..., width=0) is used?',['No line is drawn','A filled line appears','A 1-pixel line appears'],0,'A line, connected lines or arc needs positive stroke width.'],['A circle is drawn after an overlapping rectangle. What appears on top?',['Rectangle','Circle','Whichever is larger'],1,'Later drawing operations overwrite earlier pixels.']];
+qs.forEach(([q,opts,ans,why],i)=>{const card=document.createElement('div');card.className='draw-card';const h=document.createElement('h4');h.textContent=`Q${i+1}: ${q}`;const group=document.createElement('div');group.className='draw-check';const feedback=document.createElement('p');feedback.className='draw-feedback';feedback.setAttribute('role','status');opts.forEach((o,j)=>{const b=document.createElement('button');b.type='button';b.textContent=`${String.fromCharCode(65+j)}. ${o}`;b.setAttribute('aria-pressed','false');b.onclick=()=>{group.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');feedback.className='draw-feedback '+(j===ans?'draw-correct':'draw-wrong');feedback.textContent=j===ans?'Correct! '+why:'Not quite. Try another answer.'};group.append(b)});const details=document.createElement('details'),summary=document.createElement('summary'),answer=document.createElement('p');summary.textContent='Reveal explanation';answer.textContent=`${String.fromCharCode(65+ans)}. ${opts[ans]}. ${why}`;details.append(summary,answer);card.append(h,group,feedback,details);$('drawQuiz').append(card)});
+})();
+</script></body></html>
