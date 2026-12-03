@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>Clock &amp; Timer | mr. TEA</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101722; color: #f2f6fc; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; }
+  main { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; gap: 1rem; padding: clamp(1rem, 3vw, 2rem); background: #101722; }
+  header, footer, .controls, form, nav { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+  header { justify-content: space-between; }
+  footer { flex-direction: column; justify-content: center; }
+  a { color: #a9dcff; text-underline-offset: .25em; }
+  button, input { font: inherit; min-height: 2.75rem; border: 1px solid #4a6078; border-radius: .65rem; padding: .5rem .8rem; }
+  button { cursor: pointer; background: #1b2939; color: inherit; }
+  button:hover { background: #263b51; }
+  button[aria-pressed="true"], .primary { background: #a9dcff; color: #101722; border-color: #a9dcff; }
+  button[aria-pressed="true"]:hover, .primary:hover { background: #c9eaff; }
+  :focus-visible { outline: 3px solid #a9dcff; outline-offset: 3px; }
+  input { width: 5.2rem; background: #101722; color: inherit; }
+  .display { text-align: center; align-self: center; min-width: 0; }
+  h1 { color: #b4c5d8; font-size: clamp(1rem, 2vw, 1.35rem); margin: 0 0 .75rem; font-weight: 600; }
+  .digits { display: block; white-space: nowrap; font-size: min(17vw, 28vh, 15rem); line-height: 1.05; font-weight: 710; font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
+  .active #clock { font-size: clamp(1.6rem, 5vw, 4rem); color: #b4c5d8; margin-bottom: .35em; }
+  #remaining { color: #a9dcff; }
+  .warning #remaining { color: #ffce81; }
+  .finished #remaining { color: #a8e8ba; }
+  .controls { justify-content: center; }
+  #status { min-height: 1.4em; margin: .5em 0 0; color: #b4c5d8; }
+  main.expanded { position: fixed; inset: 0; z-index: 1; overflow: auto; }
+  main:fullscreen { overflow: auto; }
+  @media (max-width: 480px) { footer form { justify-content: center; } }
+  @media (max-height: 480px) and (orientation: landscape) { main { gap: .4rem; padding: .65rem; } }
+</style>
+</head>
+<body>
+<main id="screen">
+  <header>
+    <a href="index.html">mr. TEA</a>
+    <nav aria-label="Language">
+      <button type="button" lang="en" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" lang="ru" data-lang="ru" aria-pressed="false">RU</button>
+      <button type="button" lang="kk" data-lang="kk" aria-pressed="false">KZ</button>
+      <button type="button" id="fullscreen" data-text="full">Full screen</button>
+    </nav>
+  </header>
+  <section class="display" aria-labelledby="title">
+    <h1 id="title" data-text="title">Clock &amp; Timer</h1>
+    <time id="clock" class="digits"></time>
+    <time id="remaining" class="digits" hidden></time>
+    <p id="status" role="status"></p>
+  </section>
+  <footer>
+    <div class="controls">
+      <button type="button" data-minutes="20">20 <span data-text="unit">min</span></button>
+      <button type="button" data-minutes="40">40 <span data-text="unit">min</span></button>
+      <button type="button" data-minutes="80">80 <span data-text="unit">min</span></button>
+    </div>
+    <form id="custom">
+      <label for="minutes" data-text="minutes">Minutes</label>
+      <input id="minutes" type="number" min="1" max="5999" step="1" inputmode="numeric" required>
+      <button class="primary" data-text="start">Start</button>
+    </form>
+    <div class="controls">
+      <button type="button" id="pause" data-text="pause" hidden>Pause</button>
+      <button type="button" id="reset" data-text="reset" hidden>Reset</button>
+      <button type="button" id="sound" data-text="sound">Test sound</button>
+    </div>
+  </footer>
+</main>
+<script>
+  const strings = {
+    en: {title:'Clock & Timer', full:'Full screen', exit:'Exit full screen', unit:'min', minutes:'Minutes', start:'Start', pause:'Pause', resume:'Resume', reset:'Reset', sound:'Test sound', paused:'Paused', done:'Time is up', ten:'10 minutes left', five:'5 minutes left', unavailable:'Sound unavailable', clock:'Local time', timer:'Time remaining'},
+    ru: {title:'Часы и таймер', full:'На весь экран', exit:'Выйти из полного экрана', unit:'мин', minutes:'Минуты', start:'Старт', pause:'Пауза', resume:'Продолжить', reset:'Сброс', sound:'Проверить звук', paused:'На паузе', done:'Время вышло', ten:'Осталось 10 минут', five:'Осталось 5 минут', unavailable:'Звук недоступен', clock:'Местное время', timer:'Оставшееся время'},
+    kk: {title:'Сағат және таймер', full:'Толық экран', exit:'Толық экраннан шығу', unit:'мин', minutes:'Минут', start:'Бастау', pause:'Кідірту', resume:'Жалғастыру', reset:'Қалпына келтіру', sound:'Дыбысты тексеру', paused:'Кідіртілді', done:'Уақыт аяқталды', ten:'10 минут қалды', five:'5 минут қалды', unavailable:'Дыбыс қолжетімсіз', clock:'Жергілікті уақыт', timer:'Қалған уақыт'}
+  };
+  const byId = id => document.getElementById(id);
+  const screen = byId('screen');
+  const clock = byId('clock');
+  const remaining = byId('remaining');
+  const status = byId('status');
+  const pause = byId('pause');
+  const reset = byId('reset');
+  const fullscreen = byId('fullscreen');
+  const pad = number => String(number).padStart(2, '0');
+  let lang = 'en';
+  let mode = 'idle';
+  let statusKey = '';
+  let previousMs = 0;
+  let deadline = 0;
+  let audio;
+
+  function setStatus(key) {
+    statusKey = key;
+    const message = strings[lang][key] || '';
+    if (status.textContent !== message) status.textContent = message;
+  }
+
+  function updateFullscreen() {
+    const active = document.fullscreenElement === screen || screen.classList.contains('expanded');
+    fullscreen.textContent = strings[lang][active ? 'exit' : 'full'];
+    fullscreen.setAttribute('aria-pressed', active);
+  }
+
+  function changeLanguage(next) {
+    lang = next;
+    document.documentElement.lang = lang;
+    document.title = strings[lang].title + ' | mr. TEA';
+    document.querySelectorAll('[data-text]').forEach(element => {
+      element.textContent = strings[lang][element.dataset.text];
+    });
+    document.querySelectorAll('[data-lang]').forEach(button => {
+      button.setAttribute('aria-pressed', button.dataset.lang === lang);
+    });
+    clock.setAttribute('aria-label', strings[lang].clock);
+    remaining.setAttribute('aria-label', strings[lang].timer);
+    pause.textContent = strings[lang][mode === 'paused' ? 'resume' : 'pause'];
+    setStatus(statusKey);
+    updateFullscreen();
+  }
+
+  function enableSound() {
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return Promise.resolve(false);
+      audio ??= new Audio();
+      return audio.resume().then(() => audio.state === 'running', () => false);
+    } catch {
+      return Promise.resolve(false);
+    }
+  }
+
+  function signal() {
+    if (audio?.state !== 'running') return false;
+    const notes = [880, 1175, 880];
+    notes.forEach((frequency, index) => {
+      const start = audio.currentTime + index * .17;
+      const tone = audio.createOscillator();
+      const gain = audio.createGain();
+      tone.frequency.value = frequency;
+      gain.gain.setValueAtTime(.001, start);
+      gain.gain.linearRampToValueAtTime(.7, start + .015);
+      gain.gain.exponentialRampToValueAtTime(.001, start + .14);
+      tone.connect(gain);
+      gain.connect(audio.destination);
+      tone.start(start);
+      tone.stop(start + .15);
+    });
+    return true;
+  }
+
+  function render(now = Date.now()) {
+    const local = new Date(now);
+    const time = [local.getHours(), local.getMinutes(), local.getSeconds()].map(pad).join(':');
+    if (clock.textContent !== time) {
+      clock.textContent = time;
+      clock.dateTime = time;
+    }
+    if (mode === 'running') {
+      const currentMs = Math.max(0, deadline - now);
+      const crossed = threshold => previousMs > threshold && currentMs <= threshold;
+      if (currentMs === 0) {
+        mode = 'finished';
+        setStatus('done');
+      } else if (crossed(300000)) {
+        setStatus('five');
+        signal();
+      } else if (crossed(600000)) {
+        setStatus('ten');
+        signal();
+      }
+      previousMs = currentMs;
+    }
+    const seconds = Math.ceil(previousMs / 1000);
+    const minutes = Math.floor(seconds / 60);
+    const countdown = [Math.floor(minutes / 60), minutes % 60, seconds % 60].map(pad).join(':');
+    if (remaining.textContent !== countdown) {
+      remaining.textContent = countdown;
+      remaining.dateTime = 'PT' + seconds + 'S';
+    }
+    remaining.hidden = mode === 'idle';
+    pause.hidden = mode === 'idle' || mode === 'finished';
+    reset.hidden = mode === 'idle';
+    screen.classList.toggle('active', mode !== 'idle');
+    screen.classList.toggle('warning', seconds > 0 && seconds <= 600);
+    screen.classList.toggle('finished', mode === 'finished');
+  }
+
+  function start(minutes) {
+    enableSound();
+    previousMs = minutes * 60000;
+    deadline = Date.now() + previousMs;
+    mode = 'running';
+    pause.textContent = strings[lang].pause;
+    setStatus('');
+    render();
+  }
+
+  document.querySelectorAll('[data-minutes]').forEach(button => {
+    button.addEventListener('click', () => start(Number(button.dataset.minutes)));
+  });
+  document.querySelectorAll('[data-lang]').forEach(button => {
+    button.addEventListener('click', () => changeLanguage(button.dataset.lang));
+  });
+  byId('custom').addEventListener('submit', event => {
+    event.preventDefault();
+    start(byId('minutes').valueAsNumber);
+  });
+  pause.addEventListener('click', () => {
+    const now = Date.now();
+    render(now);
+    if (mode === 'running') {
+      mode = 'paused';
+      pause.textContent = strings[lang].resume;
+      setStatus('paused');
+    } else if (mode === 'paused') {
+      enableSound();
+      deadline = now + previousMs;
+      mode = 'running';
+      pause.textContent = strings[lang].pause;
+      setStatus('');
+    }
+    render(now);
+  });
+  reset.addEventListener('click', () => {
+    mode = 'idle';
+    previousMs = 0;
+    setStatus('');
+    render();
+  });
+  byId('sound').addEventListener('click', async () => {
+    const ready = await enableSound();
+    if (!ready || !signal()) setStatus('unavailable');
+    else if (statusKey === 'unavailable') setStatus('');
+  });
+  fullscreen.addEventListener('click', async () => {
+    if (document.fullscreenElement === screen) {
+      await document.exitFullscreen();
+    } else if (screen.classList.contains('expanded')) {
+      screen.classList.remove('expanded');
+    } else {
+      try {
+        if (!screen.requestFullscreen) throw new Error('Fullscreen is unavailable');
+        await screen.requestFullscreen();
+      } catch {
+        screen.classList.add('expanded');
+      }
+    }
+    updateFullscreen();
+  });
+  document.addEventListener('fullscreenchange', updateFullscreen);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && screen.classList.contains('expanded')) {
+      screen.classList.remove('expanded');
+      updateFullscreen();
+    }
+  });
+  document.addEventListener('visibilitychange', () => render());
+  changeLanguage('en');
+  render();
+  setInterval(render, 100);
+</script>
+</body>
+</html>
