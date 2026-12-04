@@ -12,7 +12,7 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="mr. TEA — CS Knowledge Base">
-    <meta property="og:title" content="Set Operations &amp;amp; Comparison — mr. TEA">
+    <meta property="og:title" content="Set Operations &amp; Comparison — mr. TEA">
     <meta property="og:description" content="Python set operations: union, intersection, difference, symmetric difference, subsets. NIS Grade 11 Programming 11.2.1.3, 11.2.1.4.">
     <meta property="og:url" content="https://mr-tea.net/pages/11-programming/term2/lesson-10-set-operations.html">
     <meta property="og:image" content="https://mr-tea.net/assets/images/OG_mr-tea.net.png">
@@ -65,7 +65,7 @@
             <div class="lesson-lo-card">
                 <h3><i class="fas fa-bullseye"></i> Learning Objectives</h3>
                 <ul class="lesson-lo-list">
-                    <li><span class="lo-code">11.2.1.3</span> Use operations on sets</li>
+                    <li><span class="lo-code">11.2.1.3</span> Use operations on sets (union, intersection, difference, symmetric difference)</li>
                     <li><span class="lo-code">11.2.1.4</span> Compare sets</li>
                 </ul>
             </div>
@@ -88,10 +88,27 @@
                 <div class="analogy-box">
                     <h4><i class="fas fa-circle-notch"></i> The Venn Diagram</h4>
                     <p>Every set operation corresponds to a region in a Venn diagram. <strong>Union</strong> =
-                        everything in both circles. <strong>Intersection</strong> = the overlapping middle.
+                        all elements in at least one circle (including the overlap). <strong>Intersection</strong> = the overlapping middle.
                         <strong>Difference</strong> = one circle minus the overlap. <strong>Symmetric
                             difference</strong> = both circles minus the overlap.</p>
                 </div>
+            <h3 class="lesson-subheading">Visual Guide — Four Set Operations</h3><p class="concept-text">A = {1, 2, 3, 4}, B = {3, 4, 5, 6}. The teal regions show the result.</p><div class="lesson-grid lesson-grid--2"><div class="definition-item"><h4>Union</h4><svg viewBox="0 0 300 180" width="100%" role="img" aria-label="Venn diagram of sets A and B" xmlns="http://www.w3.org/2000/svg">
+<defs><mask id="l10static0-left"><rect width="300" height="180" fill="white"/><circle cx="190" cy="93" r="70" fill="black"/></mask><mask id="l10static0-right"><rect width="300" height="180" fill="white"/><circle cx="110" cy="93" r="70" fill="black"/></mask><clipPath id="l10static0-clip"><circle cx="190" cy="93" r="70"/></clipPath></defs>
+<circle cx="110" cy="93" r="70" mask="url(#l10static0-left)" fill="var(--clr-tea)" fill-opacity=".28" id="l10static0-l"/><circle cx="110" cy="93" r="70" clip-path="url(#l10static0-clip)" fill="var(--clr-tea)" fill-opacity=".28" id="l10static0-c"/><circle cx="190" cy="93" r="70" mask="url(#l10static0-right)" fill="var(--clr-tea)" fill-opacity=".28" id="l10static0-r"/>
+<g fill="none" stroke="var(--text-secondary)" stroke-width="1.5"><circle cx="110" cy="93" r="70"/><circle cx="190" cy="93" r="70"/></g>
+<g fill="var(--text-primary)" font-family="inherit" text-anchor="middle" font-size="13"><text x="86" y="17" font-weight="700">A</text><text x="214" y="17" font-weight="700">B</text><text x="79" y="88">1</text><text x="79" y="108">2</text><text x="150" y="88">3</text><text x="150" y="108">4</text><text x="221" y="88">5</text><text x="221" y="108">6</text></g></svg><p><code>A | B</code> · <code>A.union(B)</code></p><p class="concept-text">In A or B or both.</p><p><strong>Result:</strong> <code>{1, 2, 3, 4, 5, 6}</code></p></div><div class="definition-item"><h4>Intersection</h4><svg viewBox="0 0 300 180" width="100%" role="img" aria-label="Venn diagram of sets A and B" xmlns="http://www.w3.org/2000/svg">
+<defs><mask id="l10static1-left"><rect width="300" height="180" fill="white"/><circle cx="190" cy="93" r="70" fill="black"/></mask><mask id="l10static1-right"><rect width="300" height="180" fill="white"/><circle cx="110" cy="93" r="70" fill="black"/></mask><clipPath id="l10static1-clip"><circle cx="190" cy="93" r="70"/></clipPath></defs>
+<circle cx="110" cy="93" r="70" mask="url(#l10static1-left)" fill="var(--bg-glass)" fill-opacity="1" id="l10static1-l"/><circle cx="110" cy="93" r="70" clip-path="url(#l10static1-clip)" fill="var(--clr-tea)" fill-opacity=".28" id="l10static1-c"/><circle cx="190" cy="93" r="70" mask="url(#l10static1-right)" fill="var(--bg-glass)" fill-opacity="1" id="l10static1-r"/>
+<g fill="none" stroke="var(--text-secondary)" stroke-width="1.5"><circle cx="110" cy="93" r="70"/><circle cx="190" cy="93" r="70"/></g>
+<g fill="var(--text-primary)" font-family="inherit" text-anchor="middle" font-size="13"><text x="86" y="17" font-weight="700">A</text><text x="214" y="17" font-weight="700">B</text><text x="79" y="88">1</text><text x="79" y="108">2</text><text x="150" y="88">3</text><text x="150" y="108">4</text><text x="221" y="88">5</text><text x="221" y="108">6</text></g></svg><p><code>A &amp; B</code> · <code>A.intersection(B)</code></p><p class="concept-text">In both A and B.</p><p><strong>Result:</strong> <code>{3, 4}</code></p></div><div class="definition-item"><h4>Difference</h4><svg viewBox="0 0 300 180" width="100%" role="img" aria-label="Venn diagram of sets A and B" xmlns="http://www.w3.org/2000/svg">
+<defs><mask id="l10static2-left"><rect width="300" height="180" fill="white"/><circle cx="190" cy="93" r="70" fill="black"/></mask><mask id="l10static2-right"><rect width="300" height="180" fill="white"/><circle cx="110" cy="93" r="70" fill="black"/></mask><clipPath id="l10static2-clip"><circle cx="190" cy="93" r="70"/></clipPath></defs>
+<circle cx="110" cy="93" r="70" mask="url(#l10static2-left)" fill="var(--clr-tea)" fill-opacity=".28" id="l10static2-l"/><circle cx="110" cy="93" r="70" clip-path="url(#l10static2-clip)" fill="var(--bg-glass)" fill-opacity="1" id="l10static2-c"/><circle cx="190" cy="93" r="70" mask="url(#l10static2-right)" fill="var(--bg-glass)" fill-opacity="1" id="l10static2-r"/>
+<g fill="none" stroke="var(--text-secondary)" stroke-width="1.5"><circle cx="110" cy="93" r="70"/><circle cx="190" cy="93" r="70"/></g>
+<g fill="var(--text-primary)" font-family="inherit" text-anchor="middle" font-size="13"><text x="86" y="17" font-weight="700">A</text><text x="214" y="17" font-weight="700">B</text><text x="79" y="88">1</text><text x="79" y="108">2</text><text x="150" y="88">3</text><text x="150" y="108">4</text><text x="221" y="88">5</text><text x="221" y="108">6</text></g></svg><p><code>A - B</code> · <code>A.difference(B)</code></p><p class="concept-text">In A but not B.</p><p><strong>Result:</strong> <code>{1, 2}</code></p></div><div class="definition-item"><h4>Symmetric difference</h4><svg viewBox="0 0 300 180" width="100%" role="img" aria-label="Venn diagram of sets A and B" xmlns="http://www.w3.org/2000/svg">
+<defs><mask id="l10static3-left"><rect width="300" height="180" fill="white"/><circle cx="190" cy="93" r="70" fill="black"/></mask><mask id="l10static3-right"><rect width="300" height="180" fill="white"/><circle cx="110" cy="93" r="70" fill="black"/></mask><clipPath id="l10static3-clip"><circle cx="190" cy="93" r="70"/></clipPath></defs>
+<circle cx="110" cy="93" r="70" mask="url(#l10static3-left)" fill="var(--clr-tea)" fill-opacity=".28" id="l10static3-l"/><circle cx="110" cy="93" r="70" clip-path="url(#l10static3-clip)" fill="var(--bg-glass)" fill-opacity="1" id="l10static3-c"/><circle cx="190" cy="93" r="70" mask="url(#l10static3-right)" fill="var(--clr-tea)" fill-opacity=".28" id="l10static3-r"/>
+<g fill="none" stroke="var(--text-secondary)" stroke-width="1.5"><circle cx="110" cy="93" r="70"/><circle cx="190" cy="93" r="70"/></g>
+<g fill="var(--text-primary)" font-family="inherit" text-anchor="middle" font-size="13"><text x="86" y="17" font-weight="700">A</text><text x="214" y="17" font-weight="700">B</text><text x="79" y="88">1</text><text x="79" y="108">2</text><text x="150" y="88">3</text><text x="150" y="108">4</text><text x="221" y="88">5</text><text x="221" y="108">6</text></g></svg><p><code>A ^ B</code> · <code>A.symmetric_difference(B)</code></p><p class="concept-text">In exactly one set.</p><p><strong>Result:</strong> <code>{1, 2, 5, 6}</code></p></div></div><div class="note-box"><h4><i class="fas fa-info-circle"></i> Direction matters</h4><p><code>B - A = {5, 6}</code>. Unlike union, intersection and symmetric difference, reversing the operands of a difference can change the result. All displayed sets use one possible order.</p></div>
             </section>
 
             <section class="lesson-section">
@@ -139,7 +156,7 @@
 B = {4, 5, 6, 7, 8}
 
 print(A | B)     # {1, 2, 3, 4, 5, 6, 7, 8}  — Union
-print(A & B)     # {4, 5}                      — Intersection
+print(A &amp; B)     # {4, 5}                      — Intersection
 print(A - B)     # {1, 2, 3}                   — Difference (A not B)
 print(B - A)     # {6, 7, 8}                   — Difference (B not A)
 print(A ^ B)     # {1, 2, 3, 6, 7, 8}          — Symmetric difference</code></div>
@@ -166,7 +183,7 @@ print(A ^ B)     # {1, 2, 3, 6, 7, 8}          — Symmetric difference</code></
                             <td><strong>Proper subset</strong></td>
                             <td>—</td>
                             <td><code>A &lt; B</code></td>
-                            <td>A ⊂ B and A ≠ B</td>
+                            <td>Every element of A is in B, and A ≠ B</td>
                         </tr>
                         <tr>
                             <td><strong>Superset</strong></td>
@@ -174,6 +191,8 @@ print(A ^ B)     # {1, 2, 3, 6, 7, 8}          — Symmetric difference</code></
                             <td><code>A &gt;= B</code></td>
                             <td>All elements of B are in A</td>
                         </tr>
+                        <tr><td><strong>Proper superset</strong></td><td>—</td><td><code>A &gt; B</code></td><td>A contains every element of B, and A ≠ B</td></tr>
+                        <tr><td><strong>Inequality</strong></td><td>—</td><td><code>A != B</code></td><td>At least one element belongs to only one set</td></tr>
                         <tr>
                             <td><strong>Disjoint</strong></td>
                             <td><code>A.isdisjoint(B)</code></td>
@@ -193,18 +212,31 @@ print(A ^ B)     # {1, 2, 3, 6, 7, 8}          — Symmetric difference</code></
 B = {1, 2, 3, 4, 5}
 C = {6, 7}
 
-print(A <= B)          # True — A is a subset of B
-print(A < B)           # True — A is a proper subset (A ≠ B)
-print(B >= A)          # True — B is a superset of A
+print(A &lt;= B)          # True — A is a subset of B
+print(A &lt; B)           # True — A is a proper subset (A ≠ B)
+print(B &gt;= A)          # True — B is a superset of A
 print(A.isdisjoint(C)) # True — no common elements
 print({3, 2, 1} == A)  # True — same elements, order doesn't matter</code></div>
 
                 <div class="note-box">
                     <h4><i class="fas fa-info-circle"></i> Update Operations</h4>
-                    <p>Add <code>_update</code> to modify the set in-place: <code>A.update(B)</code> is like
-                        <code>A = A | B</code>. Similarly: <code>intersection_update()</code>,
-                        <code>difference_update()</code>, <code>symmetric_difference_update()</code>.</p>
+                    <p>The four ordinary operations return a new set and leave the operands unchanged. <code>A.update(B)</code> modifies A in place and returns <code>None</code>. <code>A = A | B</code> instead assigns a new set to A. Other in-place methods are <code>intersection_update()</code>, <code>difference_update()</code> and <code>symmetric_difference_update()</code>.</p>
+                    <div class="code-block"><code>A = {1, 2}
+B = {2, 3}
+alias = A
+A.update(B)
+print(alias)  # {1, 2, 3}
+
+A = {1, 2}
+alias = A
+A = A | B
+print(alias)  # {1, 2}</code></div>
                 </div>
+            <h3 class="lesson-subheading">Visual Guide — Relationships</h3><div class="lesson-grid lesson-grid--2"><div class="definition-item"><h4>Subset / proper subset</h4><svg viewBox="0 0 300 155" width="100%" role="img" aria-label="Subset / proper subset"><g fill="var(--text-primary)" font-family="inherit" font-size="13" text-anchor="middle"><circle cx="150" cy="78" r="65" fill="var(--bg-glass)" stroke="var(--text-secondary)"/><circle cx="134" cy="86" r="35" fill="var(--clr-tea)" fill-opacity=".25" stroke="var(--clr-tea)"/><text x="185" y="47">B: 3</text><text x="134" y="90">A: 1, 2</text></g></svg><p><code>A &lt;= B · A &lt; B</code></p><p class="concept-text">A = {1, 2}, B = {1, 2, 3}. Both tests are True.</p></div><div class="definition-item"><h4>Superset / proper superset</h4><svg viewBox="0 0 300 155" width="100%" role="img" aria-label="Superset / proper superset"><g fill="var(--text-primary)" font-family="inherit" font-size="13" text-anchor="middle"><circle cx="150" cy="78" r="65" fill="var(--bg-glass)" stroke="var(--text-secondary)"/><circle cx="134" cy="86" r="35" fill="var(--clr-tea)" fill-opacity=".25" stroke="var(--clr-tea)"/><text x="185" y="47">A: 3</text><text x="134" y="90">B: 1, 2</text></g></svg><p><code>A &gt;= B · A &gt; B</code></p><p class="concept-text">A = {1, 2, 3}, B = {1, 2}. Both tests are True.</p></div><div class="definition-item"><h4>Equality</h4><svg viewBox="0 0 300 155" width="100%" role="img" aria-label="Equality"><g fill="var(--text-primary)" font-family="inherit" font-size="13" text-anchor="middle"><circle cx="150" cy="78" r="61" fill="var(--clr-tea)" fill-opacity=".25" stroke="var(--clr-tea)"/><text x="150" y="70">A = B</text><text x="150" y="93">1, 2</text></g></svg><p><code>A == B</code></p><p class="concept-text">A = B = {1, 2}. Both non-strict comparisons are True; both strict ones are False.</p></div><div class="definition-item"><h4>Disjoint</h4><svg viewBox="0 0 300 155" width="100%" role="img" aria-label="Disjoint"><g fill="var(--text-primary)" font-family="inherit" font-size="13" text-anchor="middle"><circle cx="85" cy="78" r="51" fill="var(--bg-glass)" stroke="var(--text-secondary)"/><circle cx="215" cy="78" r="51" fill="var(--bg-glass)" stroke="var(--text-secondary)"/><text x="85" y="70">A</text><text x="85" y="91">1, 2</text><text x="215" y="70">B</text><text x="215" y="91">3, 4</text></g></svg><p><code>A.isdisjoint(B)</code></p><p class="concept-text">A = {1, 2}, B = {3, 4}. No shared elements.</p></div></div><div class="note-box"><h4>Remember the empty set</h4><p><code>set() &lt;= A</code> is True for every set A. <code>set().isdisjoint(A)</code> is also True, even when A is empty. Sets are partially ordered by inclusion, not by size.</p></div><div class="learning-lab" id="l10-lab"><h3 class="lesson-subheading"><i class="fas fa-flask"></i> Interactive Venn Diagram &amp; Comparison Lab</h3><p class="concept-text">Enter up to 20 comma-separated integers per set (blank = empty set). Duplicates are removed. The diagram shows the count in each region; all elements are listed below. This is a JavaScript simulation of Python integer sets.</p><div class="lesson-grid lesson-grid--2"><label>Set A<input class="lesson-control" id="l10-a" value="1, 2, 3, 4" maxlength="200"></label><label>Set B<input class="lesson-control" id="l10-b" value="3, 4, 5, 6" maxlength="200"></label></div><div class="video-tabs" aria-label="Set operation"><button type="button" class="video-tab" data-l10-op="union" aria-pressed="false">Union |</button><button type="button" class="video-tab active" data-l10-op="intersection" aria-pressed="true">Intersection &amp;</button><button type="button" class="video-tab" data-l10-op="difference" aria-pressed="false">A − B</button><button type="button" class="video-tab" data-l10-op="reverse" aria-pressed="false">B − A</button><button type="button" class="video-tab" data-l10-op="xor" aria-pressed="false">Symmetric difference ^</button></div><div class="definition-item"><svg viewBox="0 0 300 180" width="100%" role="img" aria-label="Venn diagram of sets A and B" xmlns="http://www.w3.org/2000/svg">
+<defs><mask id="l10live-left"><rect width="300" height="180" fill="white"/><circle cx="190" cy="93" r="70" fill="black"/></mask><mask id="l10live-right"><rect width="300" height="180" fill="white"/><circle cx="110" cy="93" r="70" fill="black"/></mask><clipPath id="l10live-clip"><circle cx="190" cy="93" r="70"/></clipPath></defs>
+<circle cx="110" cy="93" r="70" mask="url(#l10live-left)" fill="var(--bg-glass)" fill-opacity="1" id="l10live-l"/><circle cx="110" cy="93" r="70" clip-path="url(#l10live-clip)" fill="var(--clr-tea)" fill-opacity=".28" id="l10live-c"/><circle cx="190" cy="93" r="70" mask="url(#l10live-right)" fill="var(--bg-glass)" fill-opacity="1" id="l10live-r"/>
+<g fill="none" stroke="var(--text-secondary)" stroke-width="1.5"><circle cx="110" cy="93" r="70"/><circle cx="190" cy="93" r="70"/></g>
+<g fill="var(--text-primary)" font-family="inherit" text-anchor="middle" font-size="13"><text x="86" y="17" font-weight="700">A</text><text x="214" y="17" font-weight="700">B</text><text x="79" y="96" id="l10live-tl">2</text><text x="150" y="96" id="l10live-tc">2</text><text x="221" y="96" id="l10live-tr">2</text></g></svg></div><div class="lesson-table-wrap"><table class="theory-table"><thead><tr><th>A only</th><th>Both</th><th>B only</th></tr></thead><tbody><tr><td id="l10-left"></td><td id="l10-both"></td><td id="l10-right"></td></tr></tbody></table></div><div class="code-block"><code id="l10-code"></code></div><div class="lab-feedback" id="l10-result" role="status" aria-live="polite"></div><h4 class="lesson-subheading">Set comparison — same inputs</h4><div class="lesson-table-wrap"><table class="theory-table"><thead><tr><th>Expression</th><th>Result</th></tr></thead><tbody id="l10-comparisons"></tbody></table></div><div class="video-tabs"><button type="button" class="video-tab" id="l10-equal">Equal sets</button><button type="button" class="video-tab" id="l10-subset">Proper subset</button><button type="button" class="video-tab" id="l10-disjoint">Disjoint</button><button type="button" class="video-tab" id="l10-empty">Empty A</button><button type="button" class="video-tab" id="l10-reset">Reset</button></div></div><div class="lesson-video-block"><div class="lesson-video-header"><div class="lesson-video-icon"><i class="fab fa-youtube"></i></div><div class="lesson-video-info"><h4>Video Tutorial — Python Set Operations</h4><p>CodeChef · Union, intersection, difference, subset and superset</p></div></div><div class="lesson-video-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/90XZYab7m-g" title="Python Set Operations — CodeChef" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="concept-text"><a href="https://www.youtube.com/watch?v=90XZYab7m-g" target="_blank" rel="noopener noreferrer">Watch on YouTube</a> · <a href="https://realpython.com/lessons/union-intersection-and-difference/" target="_blank" rel="noopener noreferrer">Additional explanation: Real Python</a></p></div>
             </section>
 
             <section class="lesson-section">
@@ -216,7 +248,7 @@ print({3, 2, 1} == A)  # True — same elements, order doesn't matter</code></di
 cs_class = {"Aisha", "Bolat", "Kamila", "Dias", "Ali"}
 
 # Who takes BOTH classes?
-both = math_class & cs_class
+both = math_class &amp; cs_class
 print("Both:", both)       # {'Ali', 'Aisha', 'Bolat'}
 
 # Who takes EITHER class?
@@ -233,7 +265,7 @@ print("Math only:", math_only)  # {'Dana', 'Marat'}</code></div>
                     <div class="code-block"><code>required = {"Math", "Science", "English"}
 student_courses = {"Math", "Science", "English", "Art", "PE"}
 
-if required <= student_courses:
+if required &lt;= student_courses:
     print("All required courses are taken ✓")
 else:
     missing = required - student_courses
@@ -245,10 +277,11 @@ else:
                     <div class="code-block"><code>s1 = set(input("Word 1: ").lower())  # e.g., "hello"
 s2 = set(input("Word 2: ").lower())  # e.g., "world"
 
-print("Common letters:", s1 & s2)         # {'l', 'o'}
+print("Common letters:", s1 &amp; s2)         # {'l', 'o'}
 print("Only in word 1:", s1 - s2)         # {'h', 'e'}
 print("In either (not both):", s1 ^ s2)   # {'h', 'e', 'w', 'r', 'd'}</code></div>
                 </div>
+            <div class="learning-lab" id="l10-trace"><h3 class="lesson-subheading">Step-by-Step Trace — Combining Operations</h3><p class="concept-text">Find elements in exactly one set using union minus intersection. Predict each value before moving to the next line.</p><div class="lesson-table-wrap"><table class="theory-table"><thead><tr><th>Python instruction</th><th>New value</th></tr></thead><tbody id="l10-trace-body"></tbody></table></div><div class="lab-feedback" id="l10-trace-note" role="status"></div><div class="video-tabs"><button class="video-tab" type="button" id="l10-prev">Previous</button><button class="video-tab" type="button" id="l10-next">Next step</button><button class="video-tab" type="button" id="l10-play">Play</button><button class="video-tab" type="button" id="l10-trace-reset">Reset</button></div></div>
             </section>
 
             <section class="lesson-section">
@@ -256,7 +289,7 @@ print("In either (not both):", s1 ^ s2)   # {'h', 'e', 'w', 'r', 'd'}</code></di
                     Errors</h2>
                 <div class="pitfall-box">
                     <h4><i class="fas fa-bug"></i> Difference is NOT Symmetric</h4>
-                    <p><code>A - B</code> ≠ <code>B - A</code>. <code>A - B</code> gives elements in A but not B.
+                    <p><code>A - B</code> may differ from <code>B - A</code>. <code>A - B</code> gives elements in A but not B.
                         <code>B - A</code> gives elements in B but not A. These are usually different!</p>
                 </div>
                 <div class="pitfall-box">
@@ -265,6 +298,7 @@ print("In either (not both):", s1 ^ s2)   # {'h', 'e', 'w', 'r', 'd'}</code></di
                         gives only <strong>common</strong> elements. Think: <code>|</code> = OR (inclusive),
                         <code>&amp;</code> = AND (restrictive).</p>
                 </div>
+            <div class="pitfall-box"><h4><i class="fas fa-bug"></i> Strict vs non-strict comparisons</h4><p><code>{1, 2} &lt;= {2, 1}</code> is True but <code>{1, 2} &lt; {2, 1}</code> is False. Equal sets are not proper subsets.</p></div><div class="pitfall-box"><h4><i class="fas fa-bug"></i> Methods versus operators</h4><p><code>{1, 2}.union([2, 3])</code> works, but <code>{1, 2} | [2, 3]</code> raises TypeError. Convert the list to a set before using the operator. Set methods accept iterables for these operations.</p></div>
             </section>
 
             <section class="lesson-section">
@@ -276,7 +310,7 @@ print("In either (not both):", s1 ^ s2)   # {'h', 'e', 'w', 'r', 'd'}</code></di
                         <li><code>A | B</code> always has <code>len(A | B) ≤ len(A) + len(B)</code></li>
                         <li><code>A &amp; B</code> always has <code>len(A &amp; B) ≤ min(len(A), len(B))</code></li>
                         <li><code>A ^ B</code> = <code>(A | B) - (A &amp; B)</code> — everything except the overlap</li>
-                        <li>Subset check <code>A <= B</code> is the fastest way to test "all of A is in B"</li>
+                        <li>Subset check <code>A &lt;= B</code> is a direct way to test "all of A is in B"</li>
                     </ul>
                 </div>
             </section>
@@ -295,14 +329,18 @@ print("In either (not both):", s1 ^ s2)   # {'h', 'e', 'w', 'r', 'd'}</code></di
                             unique to each person.</p>
                     </div>
                     <div class="task-item"><span class="task-level analyze">Analyze</span>
-                        <p>Is it true that <code>(A - B) | (B - A) == A ^ B</code> for any sets A, B? Prove with an
-                            example.</p>
+                        <p>Is it true that <code>(A - B) | (B - A) == A ^ B</code> for any sets A, B? Illustrate with an example and explain why the identity holds for every pair of sets.</p>
                     </div>
                     <div class="task-item"><span class="task-level create">Create</span>
                         <p>Build a "skill matcher" program: input required skills for a job and a candidate's skills.
                             Output matched, missing, and extra skills using set operations.</p>
                     </div>
                 </div>
+            <h3 class="lesson-subheading">Pair Challenge — Write Python expressions</h3><p class="concept-text">Work with a partner: predict the result, write the expression, then compare with the model answer. Swap roles after each task.</p><div class="worked-example"><h4>1. Sports clubs</h4><p>Given <code>A = {1, 2, 3, 4}</code> and <code>B = {3, 4, 5, 6}</code>, find members in both clubs and members in exactly one club.</p><details class="compact-details"><summary>Model answer</summary><div class="details-body"><div class="code-block"><code>print(A &amp; B)  # {3, 4}
+print(A ^ B)  # {1, 2, 5, 6}</code></div></div></details></div><div class="worked-example"><h4>2. Required skills</h4><p>Given <code>required = {"Python", "SQL"}</code> and <code>candidate = {"Python", "HTML"}</code>, check eligibility and find missing skills.</p><details class="compact-details"><summary>Model answer</summary><div class="details-body"><div class="code-block"><code>print(required &lt;= candidate)  # False
+print(required - candidate)   # {'SQL'}</code></div></div></details></div><div class="worked-example"><h4>3. Warehouse stock</h4><p>Given <code>A = {"pen", "book"}</code> and <code>B = {"book", "ruler"}</code>, update A in place to contain everything in both sets (their union). Predict the returned value.</p><details class="compact-details"><summary>Model answer</summary><div class="details-body"><div class="code-block"><code>result = A.update(B)
+print(A)       # {'pen', 'book', 'ruler'}
+print(result)  # None</code></div></div></details></div>
             </section>
 
             <section class="lesson-section">
@@ -313,12 +351,12 @@ print("In either (not both):", s1 ^ s2)   # {'h', 'e', 'w', 'r', 'd'}</code></di
                         reveal answer</div>
                 </div>
                 <div class="quiz-item">
-                    <div class="quiz-question">2. What does <code>{1,2,3} & {3,4,5}</code> give?</div>
+                    <div class="quiz-question">2. What does <code>{1,2,3} &amp; {3,4,5}</code> give?</div>
                     <div class="quiz-answer" data-answer="{3} — intersection returns only common elements">Click to
                         reveal answer</div>
                 </div>
                 <div class="quiz-item">
-                    <div class="quiz-question">3. Is <code>{1,2} <= {1,2,3}</code> True or False?</div>
+                    <div class="quiz-question">3. Is <code>{1,2} &lt;= {1,2,3}</code> True or False?</div>
                     <div class="quiz-answer"
                         data-answer="True — {1,2} is a subset of {1,2,3} (all elements of the left set are in the right)">
                         Click to reveal answer</div>
@@ -334,6 +372,7 @@ print("In either (not both):", s1 ^ s2)   # {'h', 'e', 'w', 'r', 'd'}</code></di
                         data-answer="Returns True if two sets have NO common elements (empty intersection)">Click to
                         reveal answer</div>
                 </div>
+            <div class="learning-lab" id="l10-quiz"><h3 class="lesson-subheading">Predict the Output — Interactive Check</h3><p class="quiz-progress" id="l10-qprogress"></p><div class="lab-prompt"><pre id="l10-question"></pre></div><div class="lab-options two" id="l10-options"></div><div class="lab-feedback" id="l10-qfeedback" role="status" aria-live="polite">Choose one answer.</div><div class="video-tabs"><button class="video-tab" type="button" id="l10-qnext" disabled>Next question</button><button class="video-tab" type="button" id="l10-qreset">Restart quiz</button></div></div>
             </section>
 
             <nav class="lesson-nav">
@@ -355,6 +394,51 @@ print("In either (not both):", s1 ^ s2)   # {'h', 'e', 'w', 'r', 'd'}</code></di
     <script src="/js/sidebar.js"></script>
     <script src="/js/app.js"></script>
     <script src="/js/lesson.js"></script>
+<script>
+(function () {
+'use strict';
+const $ = id => document.getElementById('l10-' + id);
+const fmt = a => a.length ? '{' + a.join(', ') + '}' : 'set()';
+function parse(text) {
+  if (!text.trim()) return [];
+  const parts = text.split(',').map(x => x.trim());
+  if (parts.length > 20 || parts.some(x => !/^[+-]?\d+$/.test(x) || !Number.isSafeInteger(Number(x)))) throw Error('Enter up to 20 comma-separated safe integers, without empty entries.');
+  return Array.from(new Set(parts.map(Number))).sort((a,b)=>a-b);
+}
+const operations = {union:['A | B',[1,1,1]],intersection:['A & B',[0,1,0]],difference:['A - B',[1,0,0]],reverse:['B - A',[0,0,1]],xor:['A ^ B',[1,0,1]]};
+let op='intersection';
+function render() {
+  let a,b;
+  try { a=parse($('a').value); b=parse($('b').value); }
+  catch(err) {
+    $('result').textContent=err.message; $('result').className='lab-feedback wrong'; $('code').textContent=''; $('comparisons').replaceChildren();
+    ['left','both','right'].forEach(x=>$(x).textContent='—'); ['l','c','r'].forEach(x=>{document.getElementById('l10live-t'+x).textContent='—'; const shape=document.getElementById('l10live-'+x);shape.setAttribute('fill','var(--bg-glass)');shape.setAttribute('fill-opacity','1');}); return;
+  }
+  const as=new Set(a),bs=new Set(b), regions=[a.filter(x=>!bs.has(x)),a.filter(x=>bs.has(x)),b.filter(x=>!as.has(x))];
+  const [expr,active]=operations[op];
+  ['l','c','r'].forEach((x,i)=>{const shape=document.getElementById('l10live-'+x);shape.setAttribute('fill',active[i]?'var(--clr-tea)':'var(--bg-glass)');shape.setAttribute('fill-opacity',active[i]?'.28':'1');document.getElementById('l10live-t'+x).textContent=regions[i].length;});
+  ['left','both','right'].forEach((x,i)=>$(x).textContent=fmt(regions[i]));
+  const result=regions.flatMap((r,i)=>active[i]?r:[]).sort((a,b)=>a-b);
+  $('code').textContent='A = '+fmt(a)+'\nB = '+fmt(b)+'\nprint('+expr+')'; $('result').className='lab-feedback'; $('result').textContent='Result: '+fmt(result)+'\nCardinality: '+result.length+' (one possible display order)';
+  const sub=regions[0].length===0,sup=regions[2].length===0,eq=sub&&sup;
+  $('comparisons').replaceChildren();
+  [['A <= B',sub],['A < B',sub&&!eq],['A >= B',sup],['A > B',sup&&!eq],['A == B',eq],['A != B',!eq],['A.isdisjoint(B)',regions[1].length===0]].forEach(([expr,value])=>{const tr=document.createElement('tr'),td=document.createElement('td'),code=document.createElement('code'),res=document.createElement('td');code.textContent=expr;td.append(code);res.textContent=value?'True':'False';tr.append(td,res);$('comparisons').append(tr);});
+}
+function select(next){op=next;document.querySelectorAll('#l10-lab [data-l10-op]').forEach(b=>{const on=b.dataset.l10Op===op;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});render();}
+['a','b'].forEach(x=>$(x).addEventListener('input',render));document.querySelectorAll('#l10-lab [data-l10-op]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.l10Op)));
+function preset(a,b){$('a').value=a;$('b').value=b;select('intersection');}
+$('equal').onclick=()=>preset('1, 2','2, 1');$('subset').onclick=()=>preset('1, 2','1, 2, 3');$('disjoint').onclick=()=>preset('1, 2','3, 4');$('empty').onclick=()=>preset('','3, 4');$('reset').onclick=()=>preset('1, 2, 3, 4','3, 4, 5, 6');render();
+const steps=[['A = {1, 2, 3}','{1, 2, 3}','Create the first set.'],['B = {3, 4, 5}','{3, 4, 5}','Create the second set.'],['U = A | B','{1, 2, 3, 4, 5}','Union contains every unique element.'],['I = A & B','{3}','Intersection contains only the shared value.'],['R = U - I','{1, 2, 4, 5}','Remove the common element from the union.'],['print(R == A ^ B)','True','The two expressions give the same set.']];
+let step=0,timer=null;
+function stop(){if(timer!==null){clearInterval(timer);timer=null;} $('play').textContent='Play';}
+function drawTrace(){ $('trace-body').replaceChildren();steps.forEach(([line,val],i)=>{const tr=document.createElement('tr');if(i===step)tr.className='lesson-highlight-primary';const a=document.createElement('td'),c=document.createElement('code'),b=document.createElement('td');c.textContent=line;a.append(c);b.textContent=i<=step?val:'—';tr.append(a,b);$('trace-body').append(tr);});$('trace-note').textContent='Step '+(step+1)+' / '+steps.length+' — '+steps[step][2];$('prev').disabled=step===0;$('next').disabled=step===steps.length-1;}
+$('prev').onclick=()=>{stop();step=Math.max(0,step-1);drawTrace();};$('next').onclick=()=>{stop();step=Math.min(steps.length-1,step+1);drawTrace();};$('trace-reset').onclick=()=>{stop();step=0;drawTrace();};$('play').onclick=()=>{if(timer!==null){stop();return;}if(step===steps.length-1)step=0;drawTrace();$('play').textContent='Pause';timer=setInterval(()=>{step++;drawTrace();if(step===steps.length-1)stop();},1300);};drawTrace();
+const qs=[['A = {1, 2, 3}\nB = {3, 4}\nprint(A | B)',['{3}','{1, 2, 3, 4}','{1, 2}','{1, 2, 4}'],1,'Union includes all unique elements.'],['A = {1, 2, 3}\nB = {3, 4}\nprint(B - A)',['{1, 2}','{3}','{4}','set()'],2,'B - A keeps only values in B, not in A.'],['print({1, 2} < {2, 1})',['True','False','TypeError','None'],1,'Equal sets are not proper subsets.'],['print(set().isdisjoint(set()))',['True','False','KeyError','None'],0,'Neither empty set contains any shared element.'],['A = {1, 2}\nB = {2, 3}\nprint(A.update(B))',['{1, 2, 3}','{2}','True','None'],3,'update() mutates A and returns None.'],['A = {1, 2, 3}\nB = {2, 3, 4}\nprint(len(A ^ B))',['0','2','3','4'],1,'Only 1 and 4 are in exactly one set.']];
+let qi=0,score=0,answered=false;
+function quiz(){answered=false;$('qnext').disabled=true;$('qnext').textContent=qi===qs.length-1?'Finish':'Next question';$('options').replaceChildren();$('qfeedback').className='lab-feedback';$('qfeedback').textContent='Choose one answer.';$('qprogress').textContent='Question '+(qi+1)+' / '+qs.length+' · Score: '+score;const [q,opts,right,why]=qs[qi];$('question').textContent=q;opts.forEach((opt,i)=>{const b=document.createElement('button');b.type='button';b.className='video-tab';b.textContent=opt;b.onclick=()=>{if(answered)return;answered=true;if(i===right)score++;Array.from($('options').children).forEach((node,j)=>{node.disabled=true;if(j===right)node.classList.add('active');});$('qfeedback').className='lab-feedback '+(i===right?'correct':'wrong');$('qfeedback').textContent=(i===right?'Correct! ':'Not quite. Correct answer: '+opts[right]+'. ')+why;$('qprogress').textContent='Question '+(qi+1)+' / '+qs.length+' · Score: '+score;$('qnext').disabled=false;};$('options').append(b);});}
+$('qnext').onclick=()=>{if(!answered)return;if(qi<qs.length-1){qi++;quiz();}else{$('question').textContent='Quiz complete';$('options').replaceChildren();$('qnext').disabled=true;$('qfeedback').className='lab-feedback '+(score===qs.length?'correct':'');$('qfeedback').textContent='Final score: '+score+' / '+qs.length+'. '+(score===qs.length?'Excellent!':'Review the explanations, then try again.');}};$('qreset').onclick=()=>{qi=0;score=0;quiz();};quiz();
+})();
+</script>
 </body>
 
 </html>
