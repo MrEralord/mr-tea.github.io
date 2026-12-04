@@ -7,13 +7,13 @@
     <title>String Methods — mr. TEA</title>
     <link rel="icon" type="image/png" href="/assets/images/mr-tea.png">
     <meta name="description"
-        content="Python string methods: upper, lower, find, replace, count, strip, startswith, endswith. NIS Grade 11 Programming 11.2.2.3.">
+        content="Python string methods: upper, lower, find, replace, count, strip, startswith, endswith. Split, join and data structures. NIS Grade 11 Programming 11.2.2.3, 11.2.3.2, 11.2.3.6.">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="mr. TEA — CS Knowledge Base">
     <meta property="og:title" content="String Methods — mr. TEA">
-    <meta property="og:description" content="Python string methods: upper, lower, find, replace, count, strip, startswith, endswith. NIS Grade 11 Programming 11.2.2.3.">
+    <meta property="og:description" content="Python string methods: upper, lower, find, replace, count, strip, startswith, endswith. Split, join and data structures. NIS Grade 11 Programming 11.2.2.3, 11.2.3.2, 11.2.3.6.">
     <meta property="og:url" content="https://mr-tea.net/pages/11-programming/term2/lesson-13-string-methods.html">
     <meta property="og:image" content="https://mr-tea.net/assets/images/OG_mr-tea.net.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -64,7 +64,9 @@
             <div class="lesson-lo-card">
                 <h3><i class="fas fa-bullseye"></i> Learning Objectives</h3>
                 <ul class="lesson-lo-list">
-                    <li><span class="lo-code">11.2.2.3</span> Apply string methods</li>
+                    <li><span class="lo-code">11.2.2.3</span> Apply functions and string processing methods</li>
+                    <li><span class="lo-code">11.2.3.2</span> Arrange the output of a string using the split() and join() methods</li>
+                    <li><span class="lo-code">11.2.3.6</span> Define the difference between different data structures</li>
                 </ul>
             </div>
 
@@ -87,16 +89,17 @@
                     <h4><i class="fas fa-toolbox"></i> The Swiss Army Knife</h4>
                     <p>String methods are like a <strong>Swiss Army knife</strong> for text. Each blade (method) serves
                         a specific purpose: one for converting case, another for searching, another for trimming spaces.
-                        Since strings are <strong>immutable</strong>, every method returns a <strong>new</strong> string
-                        — the original stays unchanged.</p>
+                        Since strings are <strong>immutable</strong>, methods do not change the original string. Depending on the method, the result may be a string, integer, Boolean or list.</p>
                 </div>
+            
+<h3 class="lesson-subheading">Visual Guide — String Methods Map</h3><div class="lesson-grid lesson-grid--2"><div class="worked-example"><h4>Change case</h4><p class="concept-text">upper(), lower(), title(), capitalize(), swapcase()</p><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 320 76" role="img" aria-label="&quot;hello&quot; to &quot;HELLO&quot;, returns str"><rect x="2" y="10" width="130" height="38" rx="6" fill="var(--bg-code)" stroke="var(--clr-tea)" stroke-opacity=".5"/><rect x="188" y="10" width="130" height="38" rx="6" fill="var(--clr-tea)" fill-opacity=".12" stroke="var(--clr-tea)"/><path d="M140 29 H180 M172 23 L180 29 L172 35" fill="none" stroke="var(--clr-tea)" stroke-width="2"/><g font-size="15" font-family="monospace" text-anchor="middle" fill="currentColor"><text x="67" y="34">&quot;hello&quot;</text><text x="253" y="34">&quot;HELLO&quot;</text></g><text x="253" y="66" font-size="12" text-anchor="middle" fill="currentColor">str</text></svg></div><div class="worked-example"><h4>Search &amp; count</h4><p class="concept-text">find(), index(), count()</p><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 320 76" role="img" aria-label="&quot;banana&quot; to 3, returns int"><rect x="2" y="10" width="130" height="38" rx="6" fill="var(--bg-code)" stroke="var(--clr-tea)" stroke-opacity=".5"/><rect x="188" y="10" width="130" height="38" rx="6" fill="var(--clr-tea)" fill-opacity=".12" stroke="var(--clr-tea)"/><path d="M140 29 H180 M172 23 L180 29 L172 35" fill="none" stroke="var(--clr-tea)" stroke-width="2"/><g font-size="15" font-family="monospace" text-anchor="middle" fill="currentColor"><text x="67" y="34">&quot;banana&quot;</text><text x="253" y="34">3</text></g><text x="253" y="66" font-size="12" text-anchor="middle" fill="currentColor">int</text></svg></div><div class="worked-example"><h4>Transform</h4><p class="concept-text">replace(), strip(), lstrip(), rstrip()</p><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 320 76" role="img" aria-label="&quot;  hi  &quot; to &quot;hi&quot;, returns str"><rect x="2" y="10" width="130" height="38" rx="6" fill="var(--bg-code)" stroke="var(--clr-tea)" stroke-opacity=".5"/><rect x="188" y="10" width="130" height="38" rx="6" fill="var(--clr-tea)" fill-opacity=".12" stroke="var(--clr-tea)"/><path d="M140 29 H180 M172 23 L180 29 L172 35" fill="none" stroke="var(--clr-tea)" stroke-width="2"/><g font-size="15" font-family="monospace" text-anchor="middle" fill="currentColor"><text x="67" y="34">&quot;  hi  &quot;</text><text x="253" y="34">&quot;hi&quot;</text></g><text x="253" y="66" font-size="12" text-anchor="middle" fill="currentColor">str</text></svg></div><div class="worked-example"><h4>Validate</h4><p class="concept-text">isdigit(), isalpha(), isalnum(), isupper(), islower(), startswith(), endswith()</p><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 320 76" role="img" aria-label="&quot;123&quot; to True, returns bool"><rect x="2" y="10" width="130" height="38" rx="6" fill="var(--bg-code)" stroke="var(--clr-tea)" stroke-opacity=".5"/><rect x="188" y="10" width="130" height="38" rx="6" fill="var(--clr-tea)" fill-opacity=".12" stroke="var(--clr-tea)"/><path d="M140 29 H180 M172 23 L180 29 L172 35" fill="none" stroke="var(--clr-tea)" stroke-width="2"/><g font-size="15" font-family="monospace" text-anchor="middle" fill="currentColor"><text x="67" y="34">&quot;123&quot;</text><text x="253" y="34">True</text></g><text x="253" y="66" font-size="12" text-anchor="middle" fill="currentColor">bool</text></svg></div><div class="worked-example"><h4>Split</h4><p class="concept-text">split()</p><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 320 76" role="img" aria-label="&quot;A,B&quot; to [&quot;A&quot;, &quot;B&quot;], returns list"><rect x="2" y="10" width="130" height="38" rx="6" fill="var(--bg-code)" stroke="var(--clr-tea)" stroke-opacity=".5"/><rect x="188" y="10" width="130" height="38" rx="6" fill="var(--clr-tea)" fill-opacity=".12" stroke="var(--clr-tea)"/><path d="M140 29 H180 M172 23 L180 29 L172 35" fill="none" stroke="var(--clr-tea)" stroke-width="2"/><g font-size="15" font-family="monospace" text-anchor="middle" fill="currentColor"><text x="67" y="34">&quot;A,B&quot;</text><text x="253" y="34">[&quot;A&quot;, &quot;B&quot;]</text></g><text x="253" y="66" font-size="12" text-anchor="middle" fill="currentColor">list</text></svg></div><div class="worked-example"><h4>Combine</h4><p class="concept-text">join()</p><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 320 76" role="img" aria-label="[&quot;A&quot;, &quot;B&quot;] to &quot;A-B&quot;, returns str"><rect x="2" y="10" width="130" height="38" rx="6" fill="var(--bg-code)" stroke="var(--clr-tea)" stroke-opacity=".5"/><rect x="188" y="10" width="130" height="38" rx="6" fill="var(--clr-tea)" fill-opacity=".12" stroke="var(--clr-tea)"/><path d="M140 29 H180 M172 23 L180 29 L172 35" fill="none" stroke="var(--clr-tea)" stroke-width="2"/><g font-size="15" font-family="monospace" text-anchor="middle" fill="currentColor"><text x="67" y="34">[&quot;A&quot;, &quot;B&quot;]</text><text x="253" y="34">&quot;A-B&quot;</text></g><text x="253" y="66" font-size="12" text-anchor="middle" fill="currentColor">str</text></svg></div></div>
             </section>
 
             <section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-book"></i> Rules &amp; Theory</h2>
 
                 <h3 style="font-size:1rem;margin-bottom:var(--space-sm);color:var(--text-primary);">Case Methods</h3>
-                <table class="theory-table">
+                <div class="lesson-table-wrap"><table class="theory-table">
                     <thead>
                         <tr>
                             <th>Method</th>
@@ -126,7 +129,7 @@
                         </tr>
                         <tr>
                             <td><code>.capitalize()</code></td>
-                            <td>First char upper</td>
+                            <td>First character titlecased, remaining characters lowercase</td>
                             <td><code>"hello world".capitalize()</code></td>
                             <td><code>"Hello world"</code></td>
                         </tr>
@@ -137,11 +140,11 @@
                             <td><code>"hELLO"</code></td>
                         </tr>
                     </tbody>
-                </table>
+                </table></div>
 
                 <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">Search
                     &amp; Replace Methods</h3>
-                <table class="theory-table">
+                <div class="lesson-table-wrap"><table class="theory-table">
                     <thead>
                         <tr>
                             <th>Method</th>
@@ -165,7 +168,7 @@
                         </tr>
                         <tr>
                             <td><code>.count(sub)</code></td>
-                            <td>Count occurrences</td>
+                            <td>Count non-overlapping occurrences</td>
                             <td><code>"banana".count("a")</code></td>
                             <td><code>3</code></td>
                         </tr>
@@ -188,11 +191,11 @@
                             <td><code>True</code></td>
                         </tr>
                     </tbody>
-                </table>
+                </table></div>
 
                 <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">
                     Whitespace &amp; Checking Methods</h3>
-                <table class="theory-table">
+                <div class="lesson-table-wrap"><table class="theory-table">
                     <thead>
                         <tr>
                             <th>Method</th>
@@ -240,24 +243,31 @@
                         </tr>
                         <tr>
                             <td><code>.isupper()</code></td>
-                            <td>All uppercase?</td>
+                            <td>At least one cased character, all cased characters uppercase?</td>
                             <td><code>"ABC".isupper()</code></td>
                             <td><code>True</code></td>
                         </tr>
                         <tr>
                             <td><code>.islower()</code></td>
-                            <td>All lowercase?</td>
+                            <td>At least one cased character, all cased characters lowercase?</td>
                             <td><code>"abc".islower()</code></td>
                             <td><code>True</code></td>
                         </tr>
                     </tbody>
-                </table>
+                </table></div>
 
                 <div class="note-box">
-                    <h4><i class="fas fa-info-circle"></i> Methods Return NEW Strings!</h4>
+                    <h4><i class="fas fa-info-circle"></i> Strings are Immutable — Return Values Matter</h4>
                     <p><code>s.upper()</code> does NOT change <code>s</code>. You must assign the result:
-                        <code>s = s.upper()</code>. This is because strings are immutable.</p>
+                        <code>s = s.upper()</code>. This is because strings are immutable. Transformations return a string value; <code>find()</code> returns an integer, <code>isdigit()</code> a Boolean and <code>split()</code> a list.</p>
                 </div>
+            
+<div class="learning-lab"><h3 class="lesson-subheading">Interactive Lab 1 — String Methods Playground</h3><p class="concept-text">Experiment with all 19 methods and len(). This local teaching simulator uses ASCII text (English letters, digits, punctuation and whitespace); Python also supports Unicode. Spaces are visible inside quoted results. Search matches are highlighted in the original string.</p><label for="sm-text">Original string<input class="lesson-control" id="sm-text" type="text" value="  Hello Python World  " maxlength="120"></label><div class="lesson-grid lesson-grid--2"><label for="sm-method">Method<select class="lesson-control" id="sm-method"><option value="upper">upper()</option><option value="lower">lower()</option><option value="title">title()</option><option value="capitalize">capitalize()</option><option value="swapcase">swapcase()</option><option value="find">find()</option><option value="index">index()</option><option value="count">count()</option><option value="replace">replace()</option><option value="startswith">startswith()</option><option value="endswith">endswith()</option><option value="strip">strip()</option><option value="lstrip">lstrip()</option><option value="rstrip">rstrip()</option><option value="isdigit">isdigit()</option><option value="isalpha">isalpha()</option><option value="isalnum">isalnum()</option><option value="isupper">isupper()</option><option value="islower">islower()</option><option value="len">len()</option></select></label><label for="sm-arg">Substring / prefix / suffix<input class="lesson-control" id="sm-arg" type="text" value="Python" maxlength="60"></label></div><div class="lesson-grid lesson-grid--2"><label for="sm-repl">Replacement<input class="lesson-control" id="sm-repl" type="text" value="Computer Science" maxlength="60"></label><label for="sm-limit">Replacement limit (blank = all)<input class="lesson-control" id="sm-limit" type="text" value="" maxlength="8"></label></div><div class="lab-options two"><button type="button" class="lab-btn" id="sm-run">Run</button><button type="button" class="lab-btn" id="sm-reset">Reset</button></div><div id="sm-matches" class="note-box" hidden></div><div class="code-block"><code id="sm-code"></code></div><div class="lab-feedback" id="sm-result" aria-live="polite"></div></div><div class="lesson-video-block"><div class="lesson-video-header"><div class="lesson-video-icon"><i class="fab fa-youtube"></i></div><div class="lesson-video-info"><h4>Python Tutorial for Beginners 2: Strings — Working with Textual Data</h4><p>Corey Schafer · English · Case, search, count and replacement</p></div></div><div class="lesson-video-wrapper"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/k9TUPpGqYTo" title="Python Tutorial for Beginners 2: Strings — Working with Textual Data" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="concept-text"><a href="https://www.youtube.com/watch?v=k9TUPpGqYTo" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p></div><h3 class="lesson-subheading">Split &amp; Join — From String to List and Back</h3><p class="concept-text"><code>split()</code> returns a list of strings. <code>separator.join(items)</code> combines an iterable of strings into one string, placing the separator between items.</p><div class="lesson-table-wrap"><table class="theory-table"><thead><tr><th>Expression</th><th>Result</th><th>Explanation</th></tr></thead><tbody><tr><td><code>&quot;a  b&quot;.split()</code></td><td><code>[&#x27;a&#x27;, &#x27;b&#x27;]</code></td><td>Runs of whitespace are grouped; leading and trailing whitespace is ignored.</td></tr><tr><td><code>&quot;a  b&quot;.split(&quot; &quot;)</code></td><td><code>[&#x27;a&#x27;, &#x27;&#x27;, &#x27;b&#x27;]</code></td><td>Explicit separators preserve empty fields.</td></tr><tr><td><code>&quot;A,,B,&quot;.split(&quot;,&quot;)</code></td><td><code>[&#x27;A&#x27;, &#x27;&#x27;, &#x27;B&#x27;, &#x27;&#x27;]</code></td><td>Consecutive and trailing separators create empty strings.</td></tr><tr><td><code>&quot;a,b,c&quot;.split(&quot;,&quot;, 1)</code></td><td><code>[&#x27;a&#x27;, &#x27;b,c&#x27;]</code></td><td>maxsplit limits the number of splits.</td></tr><tr><td><code>&quot;-&quot;.join([&quot;a&quot;, &quot;b&quot;])</code></td><td><code>&quot;a-b&quot;</code></td><td>Separator goes between elements, not at the ends.</td></tr><tr><td><code>&quot;&quot;.join([&quot;a&quot;, &quot;b&quot;])</code></td><td><code>&quot;ab&quot;</code></td><td>An empty join separator is valid.</td></tr><tr><td><code>&quot;-&quot;.join([1, 2])</code></td><td><code>TypeError</code></td><td>Convert numbers to strings first.</td></tr><tr><td><code>&quot;abc&quot;.split(&quot;&quot;)</code></td><td><code>ValueError</code></td><td>An explicit split separator must not be empty.</td></tr></tbody></table></div><div class="note-box"><h4><i class="fas fa-info-circle"></i> Are split() and join() inverses?</h4><p>For a non-empty explicit separator <code>sep</code>, <code>sep.join(text.split(sep)) == text</code>. Default <code>split()</code> discards original whitespace spacing, so <code>" ".join(text.split())</code> normalises it. For a single-character separator, splitting a joined list recovers the original non-empty list if no item contains that separator. Multi-character separators may also overlap item boundaries. An empty list joins to an empty string, which splits into a one-item list with an explicit separator.</p></div><div class="learning-lab"><h3 class="lesson-subheading">Interactive Lab 2 — Split &amp; Join Visualizer</h3><p class="concept-text">Change the input and separators. Leave maxsplit blank for unlimited splits. Choose explicit mode with an empty separator to see the Python error.</p><label for="sj-text">Original string<input class="lesson-control" id="sj-text" type="text" value="apple,banana,orange" maxlength="120"></label><div class="lesson-grid lesson-grid--2"><label for="sj-mode">Split mode<select class="lesson-control" id="sj-mode"><option value="explicit">Explicit separator</option><option value="space">Whitespace (no argument)</option></select></label><label for="sj-sep">Split separator<input class="lesson-control" id="sj-sep" type="text" value="," maxlength="20"></label><label for="sj-max">maxsplit<input class="lesson-control" id="sj-max" type="text" value="" maxlength="8"></label><label for="sj-join">Join separator<input class="lesson-control" id="sj-join" type="text" value=" - " maxlength="20"></label></div><div class="lab-options four"><button type="button" class="lab-btn" id="sj-products">Products</button><button type="button" class="lab-btn" id="sj-date">Date</button><button type="button" class="lab-btn" id="sj-spaces">Extra spaces</button><button type="button" class="lab-btn" id="sj-empty">Empty fields</button></div><div id="sj-parts" class="lesson-grid lesson-grid--3"></div><div class="code-block"><code id="sj-code"></code></div><div class="lab-feedback" id="sj-result" aria-live="polite"></div></div><div class="lesson-video-block"><div class="lesson-video-header"><div class="lesson-video-icon"><i class="fab fa-youtube"></i></div><div class="lesson-video-info"><h4>Python for non-programmers, lesson 8: Lists to strings (and back!)</h4><p>English · Splitting text and joining lists of strings</p></div></div><div class="lesson-video-wrapper"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/puA9pf9rhrI" title="Python for non-programmers, lesson 8: Lists to strings (and back!)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="concept-text"><a href="https://www.youtube.com/watch?v=puA9pf9rhrI" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p></div><h3 class="lesson-subheading">Data Structures Comparison</h3><p class="concept-text">The same values can be stored in different structures. An ordered sequence supports positional indexing; a set does not. Lists and sets can be changed in place, while strings and tuples do not support item assignment.</p><div class="lesson-grid lesson-grid--2"><div class="worked-example"><h4>String</h4><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 320 76" role="img" aria-label="A, B, A to &quot;ABA&quot;, returns String"><rect x="2" y="10" width="130" height="38" rx="6" fill="var(--bg-code)" stroke="var(--clr-tea)" stroke-opacity=".5"/><rect x="188" y="10" width="130" height="38" rx="6" fill="var(--clr-tea)" fill-opacity=".12" stroke="var(--clr-tea)"/><path d="M140 29 H180 M172 23 L180 29 L172 35" fill="none" stroke="var(--clr-tea)" stroke-width="2"/><g font-size="15" font-family="monospace" text-anchor="middle" fill="currentColor"><text x="67" y="34">A, B, A</text><text x="253" y="34">&quot;ABA&quot;</text></g><text x="253" y="66" font-size="12" text-anchor="middle" fill="currentColor">String</text></svg><p class="concept-text">Ordered characters; duplicates allowed.</p></div><div class="worked-example"><h4>List</h4><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 320 76" role="img" aria-label="A, B, A to [A, B, A], returns List"><rect x="2" y="10" width="130" height="38" rx="6" fill="var(--bg-code)" stroke="var(--clr-tea)" stroke-opacity=".5"/><rect x="188" y="10" width="130" height="38" rx="6" fill="var(--clr-tea)" fill-opacity=".12" stroke="var(--clr-tea)"/><path d="M140 29 H180 M172 23 L180 29 L172 35" fill="none" stroke="var(--clr-tea)" stroke-width="2"/><g font-size="15" font-family="monospace" text-anchor="middle" fill="currentColor"><text x="67" y="34">A, B, A</text><text x="253" y="34">[A, B, A]</text></g><text x="253" y="66" font-size="12" text-anchor="middle" fill="currentColor">List</text></svg><p class="concept-text">Ordered items; mutable.</p></div><div class="worked-example"><h4>Tuple</h4><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 320 76" role="img" aria-label="A, B, A to (A, B, A), returns Tuple"><rect x="2" y="10" width="130" height="38" rx="6" fill="var(--bg-code)" stroke="var(--clr-tea)" stroke-opacity=".5"/><rect x="188" y="10" width="130" height="38" rx="6" fill="var(--clr-tea)" fill-opacity=".12" stroke="var(--clr-tea)"/><path d="M140 29 H180 M172 23 L180 29 L172 35" fill="none" stroke="var(--clr-tea)" stroke-width="2"/><g font-size="15" font-family="monospace" text-anchor="middle" fill="currentColor"><text x="67" y="34">A, B, A</text><text x="253" y="34">(A, B, A)</text></g><text x="253" y="66" font-size="12" text-anchor="middle" fill="currentColor">Tuple</text></svg><p class="concept-text">Ordered items; immutable.</p></div><div class="worked-example"><h4>Set</h4><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 320 76" role="img" aria-label="A, B, A to {A, B}, returns Set"><rect x="2" y="10" width="130" height="38" rx="6" fill="var(--bg-code)" stroke="var(--clr-tea)" stroke-opacity=".5"/><rect x="188" y="10" width="130" height="38" rx="6" fill="var(--clr-tea)" fill-opacity=".12" stroke="var(--clr-tea)"/><path d="M140 29 H180 M172 23 L180 29 L172 35" fill="none" stroke="var(--clr-tea)" stroke-width="2"/><g font-size="15" font-family="monospace" text-anchor="middle" fill="currentColor"><text x="67" y="34">A, B, A</text><text x="253" y="34">{A, B}</text></g><text x="253" y="66" font-size="12" text-anchor="middle" fill="currentColor">Set</text></svg><p class="concept-text">Unique items; unordered.</p></div></div><div class="lesson-table-wrap"><table class="theory-table"><thead><tr><th>Property</th><th>str</th><th>list</th><th>tuple</th><th>set</th></tr></thead><tbody><tr><td>Ordered</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>Mutable</td><td>No</td><td>Yes</td><td>No</td><td>Yes</td></tr><tr><td>Duplicates</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>Index / slice</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>Example</td><td><code>"ABA"</code></td><td><code>["A", "B", "A"]</code></td><td><code>("A", "B", "A")</code></td><td><code>{"A", "B"}</code></td></tr></tbody></table></div><div class="code-block"><code>text = "ABA"
+print(list(text))   # ['A', 'B', 'A']
+print(tuple(text))  # ('A', 'B', 'A')
+print(set(text))    # {'A', 'B'} (order may vary)
+print("-".join(list(text)))  # A-B-A
+print("-".join(map(str, [1, 2, 3])))  # 1-2-3</code></div>
             </section>
 
             <section class="lesson-section">
@@ -269,18 +279,19 @@
 name = input("Enter your name: ").strip().title()
 age = input("Enter your age: ").strip()
 
-if not age.isdigit():
-    print("Error: age must be a number!")
+if not (age.isascii() and age.isdigit()):
+    print("Error: age must contain ASCII digits only!")
 else:
     print(f"Hello, {name}! You are {age} years old.")</code></div>
                 </div>
+<div class="learning-lab"><h3 class="lesson-subheading">Mini Lab — Input Validation</h3><div class="lesson-grid lesson-grid--2"><label for="v-name">Name<input class="lesson-control" id="v-name" type="text" value="  aida karim  " ></label><label for="v-age">Age<input class="lesson-control" id="v-age" type="text" value="16" ></label><label for="v-user">Username (3–15 ASCII letters or digits)<input class="lesson-control" id="v-user" type="text" value="aida2026" ></label></div><div class="lab-feedback" id="v-result" aria-live="polite"></div><div class="code-block"><code id="v-code"></code></div></div>
 
                 <div class="worked-example">
-                    <h4><span class="step-num">2</span> Word Counter</h4>
+                    <h4><span class="step-num">2</span> Word Counter — Substring Search</h4>
                     <div class="code-block"><code>sentence = input("Enter a sentence: ")
-word = input("Search for word: ").lower()
+word = input("Search for substring: ").lower()
 
-# Case-insensitive count
+# Case-insensitive count of non-overlapping substrings (not whole words)
 count = sentence.lower().count(word)
 print(f"'{word}' appears {count} time(s)")
 
@@ -291,6 +302,7 @@ if pos != -1:
 else:
     print("Word not found")</code></div>
                 </div>
+<div class="learning-lab"><h3 class="lesson-subheading">Mini Lab — Substring or Whole Word?</h3><p class="concept-text">For the whole-word model, words are runs of ASCII letters and digits; punctuation separates words. The position is measured in the lowercased text.</p><label for="wc-text">Sentence<input class="lesson-control" id="wc-text" type="text" value="Python pythonic Python, PYTHON." maxlength="180"></label><label for="wc-word">Search term<input class="lesson-control" id="wc-word" type="text" value="Python" maxlength="40"></label><div class="code-block"><code id="wc-code"></code></div><div class="lab-feedback" id="wc-result" aria-live="polite"></div></div>
 
                 <div class="worked-example">
                     <h4><span class="step-num">3</span> Censoring Words</h4>
@@ -304,10 +316,11 @@ censored2 = text.replace("Python", "***", 1)
 print(censored2)
 # "*** is awesome and Python is fun"</code></div>
                 </div>
+<div class="learning-lab"><h3 class="lesson-subheading">Mini Lab — Replacement Limit</h3><label for="r-text">Text<input class="lesson-control" id="r-text" type="text" value="Python is awesome and Python is fun" maxlength="120"></label><div class="lesson-grid lesson-grid--2"><label for="r-old">Old substring<input class="lesson-control" id="r-old" type="text" value="Python" ></label><label for="r-new">Replacement<input class="lesson-control" id="r-new" type="text" value="***" ></label><label for="r-count">Maximum replacements (blank = all)<input class="lesson-control" id="r-count" type="text" value="1" maxlength="8"></label></div><div class="code-block"><code id="r-code"></code></div><div class="lab-feedback" id="r-result" aria-live="polite"></div></div>
 
                 <div class="worked-example">
                     <h4><span class="step-num">4</span> File Extension Checker</h4>
-                    <div class="code-block"><code>filename = input("Enter filename: ")
+                    <div class="code-block"><code>filename = input("Enter filename: ").lower()
 
 if filename.endswith(".py"):
     print("Python file")
@@ -318,6 +331,23 @@ elif filename.endswith(".txt"):
 else:
     print("Unknown file type")</code></div>
                 </div>
+<div class="learning-lab"><h3 class="lesson-subheading">Mini Lab — File Extension Checker</h3><p class="concept-text">Classifies by filename suffix only; this does not inspect actual file contents.</p><label for="f-name">Filename<input class="lesson-control" id="f-name" type="text" value="PHOTO.JPG" ></label><div class="code-block"><code id="f-code"></code></div><div class="lab-feedback" id="f-result" aria-live="polite"></div></div>
+            
+<div class="worked-example"><h4><span class="step-num">5</span> Reformatting Delimited Data</h4><p class="concept-text">For simple comma-separated fields without quoted commas, split the record, clean each field and join using a new separator. Real CSV with quoted fields requires the csv module.</p><div class="code-block"><code>record = " Aida , 11 , CS "
+fields = record.split(",")
+clean = [field.strip() for field in fields]
+print(" | ".join(clean))  # Aida | 11 | CS</code></div></div><div class="worked-example"><h4><span class="step-num">6</span> Text Statistics</h4><div class="code-block"><code>text = "Python 3 is fun"
+letters = digits = spaces = 0
+for ch in text:
+    if ch.isalpha():
+        letters += 1
+    elif ch.isdigit():
+        digits += 1
+    elif ch.isspace():
+        spaces += 1
+unique_words = set(text.lower().split())
+print(letters, digits, spaces)  # 11 1 3
+print(len(unique_words))        # 4</code></div></div>
             </section>
 
             <section class="lesson-section">
@@ -339,6 +369,8 @@ else:
                     <p><code>"Hello".find("hello")</code> returns <code>-1</code> because searches are case-sensitive.
                         Convert both to lowercase first for case-insensitive search.</p>
                 </div>
+            
+<div class="pitfall-box"><h4><i class="fas fa-bug"></i> Counting Substrings vs Words</h4><p><code>"cat cats".count("cat")</code> is 2, not 1. The count method counts non-overlapping substrings, not whole words.</p></div><div class="pitfall-box"><h4><i class="fas fa-bug"></i> Joining Numbers</h4><p><code>"-".join([1, 2])</code> raises TypeError. Use <code>"-".join(map(str, [1, 2]))</code>.</p></div><div class="pitfall-box"><h4><i class="fas fa-bug"></i> isdigit() is Not Numeric Parsing</h4><p>Empty strings, signed numbers and decimals return False. Some Unicode digits such as <code>"²"</code> return True but cannot be parsed by int(). For ASCII non-negative integers, use <code>s.isascii() and s.isdigit()</code>.</p></div>
             </section>
 
             <section class="lesson-section">
@@ -350,9 +382,11 @@ else:
                         <li><code>find()</code> returns -1 (not False), so always compare with <code>!= -1</code></li>
                         <li><code>replace()</code> replaces ALL occurrences by default. Add 3rd argument to limit.</li>
                         <li><code>isdigit()</code> returns False for empty strings and negative numbers</li>
-                        <li>Always clean input with <code>.strip()</code> — users often add accidental spaces</li>
+                        <li>Use <code>.strip()</code> when leading/trailing whitespace is not meaningful; do not silently strip passwords or exact data</li>
                     </ul>
                 </div>
+            
+<div class="learning-lab"><h3 class="lesson-subheading">Interactive Lab 3 — Method Chaining</h3><label for="ch-text">Input text<input class="lesson-control" id="ch-text" type="text" value="  Hello World  " maxlength="120"></label><div id="ch-steps"></div><div class="lab-options four"><button type="button" class="lab-btn" id="ch-prev">Previous</button><button type="button" class="lab-btn" id="ch-next">Next</button><button type="button" class="lab-btn" id="ch-play">Play</button><button type="button" class="lab-btn" id="ch-reset">Reset</button></div><div class="code-block"><code id="ch-code"></code></div><div class="lab-feedback" id="ch-result" aria-live="polite"></div></div>
             </section>
 
             <section class="lesson-section">
@@ -381,6 +415,11 @@ else:
                             <code>ord()</code> and <code>chr()</code>.</p>
                     </div>
                 </div>
+            
+<h3 class="lesson-subheading">Additional Practice — Split, Join &amp; Data Structures</h3><div class="assessment-tasks"><div class="task-item"><span class="task-level apply">Apply</span><p>Reformat &quot;2026-12-04&quot; as &quot;04/12/2026&quot; using split() and join().</p><details class="compact-details"><summary>Show solution</summary><div class="code-block"><code>y, m, d = &quot;2026-12-04&quot;.split(&quot;-&quot;)
+print(&quot;/&quot;.join([d, m, y]))</code></div></details></div><div class="task-item"><span class="task-level analyze">Analyze</span><p>Predict the difference between &quot; A  B &quot;.split() and &quot; A  B &quot;.split(&quot; &quot;).</p><details class="compact-details"><summary>Show solution</summary><div class="code-block"><code>[&quot;A&quot;, &quot;B&quot;]
+[&quot;&quot;, &quot;A&quot;, &quot;&quot;, &quot;B&quot;, &quot;&quot;]</code></div></details></div><div class="task-item"><span class="task-level apply">Apply</span><p>Convert [10, 20, 30] to &quot;10:20:30&quot; without manually writing the values.</p><details class="compact-details"><summary>Show solution</summary><div class="code-block"><code>print(&quot;:&quot;.join(map(str, [10, 20, 30])))</code></div></details></div><div class="task-item"><span class="task-level understand">Understand</span><p>Choose a structure for unique product codes and one for an ordered shopping list with duplicates. Explain.</p><details class="compact-details"><summary>Show solution</summary><div class="code-block"><code>Set: unique, no positional order.
+List: ordered, allows duplicates.</code></div></details></div></div>
             </section>
 
             <section class="lesson-section">
@@ -398,7 +437,7 @@ else:
                 <div class="quiz-item">
                     <div class="quiz-question">3. Does <code>"hello".upper()</code> change the original string?</div>
                     <div class="quiz-answer"
-                        data-answer="No — it returns a NEW string 'HELLO'. The original 'hello' is unchanged (strings are immutable).">
+                        data-answer="No — it returns the string value 'HELLO'. The original 'hello' is unchanged (strings are immutable).">
                         Click to reveal answer</div>
                 </div>
                 <div class="quiz-item">
@@ -411,6 +450,8 @@ else:
                     <div class="quiz-answer" data-answer="False — not ALL characters are digits (it contains 'abc')">
                         Click to reveal answer</div>
                 </div>
+            
+<div class="learning-lab"><h3 class="lesson-subheading">Interactive Review — 10 Questions</h3><p class="concept-text">Choose an answer for each question. Receive immediate feedback and a final score.</p><div class="quiz-progress" id="q-progress"></div><div class="lab-prompt"><code id="q-question"></code></div><div class="lab-options" id="q-options"></div><div class="lab-feedback" id="q-result" aria-live="polite"></div><div class="lab-options two"><button type="button" class="lab-btn" id="q-next">Next question</button><button type="button" class="lab-btn" id="q-reset">Restart</button></div></div>
             </section>
 
             <nav class="lesson-nav">
@@ -432,6 +473,32 @@ else:
     <script src="/js/sidebar.js"></script>
     <script src="/js/app.js"></script>
     <script src="/js/lesson.js"></script>
+<script>
+
+(function(){'use strict';
+const $=id=>document.getElementById(id), val=id=>$(id).value, put=(id,v)=>{$(id).textContent=v;}, on=(id,event,fn)=>$(id).addEventListener(event,fn), watch=(ids,fn)=>ids.forEach(id=>on(id,'input',fn));
+const repr=v=>typeof v==='boolean'?(v?'True':'False'):JSON.stringify(v), ascii=s=>/^[\x00-\x7f]*$/.test(s), ws='[\\x09-\\x0d\\x1c-\\x20]', wsRe=new RegExp(ws+'+','g');
+const trim=(s,side='both')=>s.replace(new RegExp(side==='left'?'^'+ws+'+':side==='right'?ws+'+$':'^'+ws+'+|'+ws+'+$','g'),'');
+const upper=s=>s.toUpperCase(), lower=s=>s.toLowerCase();
+function title(s){let prev=false;return Array.from(s,c=>{const letter=/[A-Za-z]/.test(c);const r=letter?(prev?lower(c):upper(c)):c;prev=letter;return r;}).join('');}
+function limit(s){if(s.trim()==='')return -1;if(!/^[+-]?\d+$/.test(s.trim())||!Number.isSafeInteger(Number(s)))throw Error('Enter a valid integer limit.');return Number(s);}
+function hits(s,sub,max=-1){const out=[];if(sub===''){for(let i=0;i<=s.length&&(max<0||out.length<max);i++)out.push(i);return out;}let start=0;while(max<0||out.length<max){const i=s.indexOf(sub,start);if(i<0)break;out.push(i);start=i+sub.length;}return out;}
+function replacePy(s,old,nw,n=-1){let p=0,o='';for(const i of hits(s,old,n)){o+=s.slice(p,i)+nw;p=i+old.length;}return o+s.slice(p);}
+function splitPy(s,sep,n=-1){if(sep==='')throw Error('ValueError: empty separator');if(sep!==null){let p=0,parts=[];for(const i of hits(s,sep,n)){parts.push(s.slice(p,i));p=i+sep.length;}parts.push(s.slice(p));return parts;}const left=trim(s,'left');if(!left)return [];if(n===0)return [left];const parts=[];let p=0;wsRe.lastIndex=0;let m;while((m=wsRe.exec(left))){if(n>=0&&parts.length>=n)break;parts.push(left.slice(p,m.index));p=m.index+m[0].length;if(p===left.length)return parts;if(n>=0&&parts.length===n){parts.push(left.slice(p));return parts;}}if(p<left.length)parts.push(left.slice(p));return parts;}
+function methodPy(s,m,a,b,n){if(!ascii(s+a+b))throw Error('This methods simulator supports ASCII text only. Try the example in Python for Unicode.');switch(m){case 'upper':return upper(s);case 'lower':return lower(s);case 'title':return title(s);case 'capitalize':return upper(s.slice(0,1))+lower(s.slice(1));case 'swapcase':return Array.from(s,c=>/[A-Z]/.test(c)?lower(c):upper(c)).join('');case 'strip':return trim(s);case 'lstrip':return trim(s,'left');case 'rstrip':return trim(s,'right');case 'find':return s.indexOf(a);case 'index':{const i=s.indexOf(a);if(i===-1)throw Error('ValueError: substring not found');return i;}case 'count':return hits(s,a).length;case 'replace':return replacePy(s,a,b,n);case 'startswith':return s.startsWith(a);case 'endswith':return s.endsWith(a);case 'isdigit':return /^[0-9]+$/.test(s);case 'isalpha':return /^[a-zA-Z]+$/.test(s);case 'isalnum':return /^[a-zA-Z0-9]+$/.test(s);case 'isupper':return /[A-Z]/.test(s)&&!/[a-z]/.test(s);case 'islower':return /[a-z]/.test(s)&&!/[A-Z]/.test(s);case 'len':return s.length;}}
+function sm(){const s=val('sm-text'),m=val('sm-method'),a=val('sm-arg'),b=val('sm-repl'),uses=['find','index','count','replace','startswith','endswith'].includes(m);$('sm-arg').disabled=!uses;$('sm-repl').disabled=m!=='replace';$('sm-limit').disabled=m!=='replace';const arg=uses?repr(a):'',nraw=val('sm-limit').trim(),ncode=/^[+-]?\d+$/.test(nraw)&&Number.isSafeInteger(Number(nraw))?String(Number(nraw)):nraw;put('sm-code','text = '+repr(s)+'\nprint('+(m==='len'?'len(text)':'text.'+m+'('+arg+(m==='replace'?', '+repr(b)+(nraw?', '+ncode:''):'')+')')+')');const box=$('sm-matches');box.hidden=true;box.replaceChildren();try{const n=m==='replace'?limit(nraw):-1,r=methodPy(s,m,uses?a:'',m==='replace'?b:'',n);put('sm-result','Result: '+repr(r)+'\nReturn type: '+(typeof r==='string'?'str':typeof r==='number'?'int':'bool')+'\nOriginal string: '+repr(s));if(['find','index','count','replace'].includes(m)&&a){let indexes=hits(s,a,m==='replace'?n:m==='find'||m==='index'?1:-1);box.hidden=false;box.append('Matching characters: ');Array.from(s).forEach((c,i)=>{const span=document.createElement('span');span.textContent=c===' '?'␣':c;if(indexes.some(k=>i>=k&&i<k+a.length))span.className='lesson-highlight-primary';box.append(span);});}}catch(err){put('sm-result',err.message);}}
+watch(['sm-text','sm-method','sm-arg','sm-repl','sm-limit'],sm);on('sm-run','click',sm);on('sm-reset','click',()=>{for(const [k,v] of Object.entries({'sm-text':'  Hello Python World  ','sm-method':'strip','sm-arg':'Python','sm-repl':'Computer Science','sm-limit':''}))$(k).value=v;sm();});$('sm-method').value='strip';sm();
+function sj(){const s=val('sj-text'),sep=val('sj-mode')==='space'?null:val('sj-sep'),j=val('sj-join'),raw=val('sj-max').trim();$('sj-sep').disabled=sep===null;const parts=$('sj-parts');parts.replaceChildren();const ncode=/^[+-]?\d+$/.test(raw)&&Number.isSafeInteger(Number(raw))?String(Number(raw)):raw;let args=sep===null?(raw?'None, '+ncode:''):repr(sep)+(raw?', '+ncode:'');put('sj-code','text = '+repr(s)+'\nitems = text.split('+args+')\nresult = '+repr(j)+'.join(items)\nprint(result)');try{if(!ascii(s+(sep||'')+j))throw Error('This local simulator uses ASCII examples. Try Unicode input in Python.');let a=splitPy(s,sep,limit(raw));a.forEach((x,i)=>{const d=document.createElement('div');d.className='worked-example';const h=document.createElement('h4');h.textContent='Index '+i;const c=document.createElement('code');c.textContent=repr(x);d.append(h,c);parts.append(d);});put('sj-result','List: '+repr(a)+'\nNumber of items: '+a.length+'\nJoined string: '+repr(a.join(j))+'\nReturn types: list → str');}catch(err){put('sj-result',err.message);}}
+watch(['sj-text','sj-mode','sj-sep','sj-max','sj-join'],sj);for(const [id,s,sep,j,mode] of [['sj-products','apple,banana,orange',',',' - ','explicit'],['sj-date','2026-12-04','-','/','explicit'],['sj-spaces','  Hello   Python  ',' ',' ','space'],['sj-empty','A,,B,C,',',','|','explicit']])on(id,'click',()=>{$('sj-text').value=s;$('sj-sep').value=sep;$('sj-join').value=j;$('sj-mode').value=mode;$('sj-max').value='';sj();});sj();
+function validation(){const n=title(trim(val('v-name'))),a=trim(val('v-age')),u=val('v-user');if(!ascii(val('v-name')+a+u)){put('v-result','Use ASCII input for this simulator.');return;}put('v-code','name = '+repr(val('v-name'))+'.strip().title()\nage = '+repr(val('v-age'))+'.strip()\nusername = '+repr(u)+'\nprint(age.isascii() and age.isdigit())\nprint(3 <= len(username) <= 15 and username.isascii() and username.isalnum())');put('v-result','Clean name: '+repr(n)+'\nAge contains ASCII digits: '+repr(/^[0-9]+$/.test(a))+'\nUsername valid: '+repr(/^[A-Za-z0-9]{3,15}$/.test(u)));}watch(['v-name','v-age','v-user'],validation);validation();
+function wc(){const t=val('wc-text'),w=val('wc-word');if(!ascii(t+w)){put('wc-result','Use ASCII text for this simulator.');return;}const a=lower(t),b=lower(w);put('wc-code','import re\ntext = '+repr(t)+'.lower()\nterm = '+repr(w)+'.lower()\nprint(text.count(term))\nprint(text.find(term))\nwords = re.findall(r"[a-z0-9]+", text)\nprint(words.count(term))');put('wc-result','Non-overlapping substring matches: '+hits(a,b).length+'\nFirst position: '+a.indexOf(b)+'\nWhole-word matches: '+(a.match(/[a-z0-9]+/g)||[]).filter(x=>x===b).length+(b===''?'\nAn empty substring matches at each boundary; it is not a word.':''));}watch(['wc-text','wc-word'],wc);wc();
+function rl(){const t=val('r-text'),a=val('r-old'),b=val('r-new'),n=val('r-count').trim(),ncode=/^[+-]?\d+$/.test(n)&&Number.isSafeInteger(Number(n))?String(Number(n)):n;put('r-code','text = '+repr(t)+'\nprint(text.replace('+repr(a)+', '+repr(b)+(n?', '+ncode:'')+'))');try{if(!ascii(t+a+b))throw Error('Use ASCII text in this simulator.');const k=limit(n);put('r-result','Replacements: '+hits(t,a,k).length+'\nResult: '+repr(replacePy(t,a,b,k)));}catch(e){put('r-result',e.message);}}watch(['r-text','r-old','r-new','r-count'],rl);rl();
+function file(){const s=val('f-name');if(!ascii(s)){put('f-result','Use ASCII text for this simulator.');return;}const t=lower(s),r=t.endsWith('.py')?'Python file':['.jpg','.png','.gif'].some(x=>t.endsWith(x))?'Image file':t.endsWith('.txt')?'Text file':'Unknown file type';put('f-code','filename = '+repr(s)+'.lower()\n# Test filename.endswith(".py"), etc.');put('f-result','Normalised name: '+repr(t)+'\n'+r);}watch(['f-name'],file);file();
+let stage=0,timer=null;function stop(){if(timer!==null)clearInterval(timer);timer=null;put('ch-play','Play');}function chain(){const s=val('ch-text'),a=trim(s),b=replacePy(a,'World','Python'),values=[s,a,b,lower(b)],labels=['Original string','strip()','replace("World", "Python")','lower()'];const box=$('ch-steps');box.replaceChildren();put('ch-code','text = '+repr(s)+'\nprint(text.strip().replace("World", "Python").lower())');if(!ascii(s)){stop();put('ch-result','Use ASCII text for this simulator.');return;}labels.forEach((l,i)=>{const d=document.createElement('div');d.className='lesson-list-row'+(i===stage?' lesson-highlight-primary':'');const x=document.createElement('span'),y=document.createElement('code');x.textContent=l;y.textContent=i<=stage?repr(values[i]):'Waiting…';d.append(x,y);box.append(d);});put('ch-result','Step '+stage+' / 3\nCurrent result: '+repr(values[stage]));$('ch-prev').disabled=stage===0;$('ch-next').disabled=stage===3;}on('ch-text','input',()=>{stop();stage=0;chain();});on('ch-prev','click',()=>{stop();stage=Math.max(0,stage-1);chain();});on('ch-next','click',()=>{stop();stage=Math.min(3,stage+1);chain();});on('ch-reset','click',()=>{stop();stage=0;chain();});on('ch-play','click',()=>{if(timer!==null){stop();return;}if(stage===3)stage=0;chain();put('ch-play','Pause');timer=setInterval(()=>{stage++;chain();if(stage===3)stop();},850);});chain();
+const questions=[["What does \"  hi  \".strip() return?", ["\"hi\"", "\"  hi\"", "\"hi  \""], 0, "strip removes whitespace from both ends."], ["What does \"aaaa\".count(\"aa\") return?", ["3", "2", "4"], 1, "count uses non-overlapping matches."], ["What happens when \"abc\".index(\"z\") runs?", ["-1", "False", "ValueError"], 2, "index raises ValueError; find returns -1."], ["What is the result of \"a  b\".split()?", ["[\"a\", \"\", \"b\"]", "[\"a\", \"b\"]", "\"ab\""], 1, "Default split groups whitespace."], ["What is \"a,,b\".split(\",\")?", ["[\"a\", \"\", \"b\"]", "[\"a\", \"b\"]", "ValueError"], 0, "An explicit separator preserves empty fields."], ["What is \"-\".join([\"A\", \"B\"])?", ["\"-A-B-\"", "\"AB\"", "\"A-B\""], 2, "join inserts separators between strings."], ["What is the result type of \"abc\".startswith(\"a\")?", ["str", "bool", "int"], 1, "The method returns True or False."], ["Which structure does not allow positional indexing?", ["tuple", "list", "set"], 2, "A set has no defined positional order."], ["What does \"a,b,c\".split(\",\", 1) return?", ["[\"a\", \"b,c\"]", "[\"a\", \"b\", \"c\"]", "[\"a,b\", \"c\"]"], 0, "maxsplit=1 allows one split."], ["What does \"-\".join([1, 2]) do?", ["\"1-2\"", "TypeError", "\"12\""], 1, "join requires string elements."]];let qi=0,score=0,answered=false;function quiz(){const box=$('q-options');box.replaceChildren();put('q-progress','Question '+Math.min(qi+1,questions.length)+' / '+questions.length+' · Score '+score);if(qi===questions.length){put('q-question','Review complete');put('q-result','Final score: '+score+' / '+questions.length);$('q-next').disabled=true;return;}answered=false;const [q,opts,answer,why]=questions[qi];put('q-question',q);put('q-result','Choose one answer.');$('q-next').disabled=true;opts.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.className='lab-btn';b.textContent=x;b.addEventListener('click',()=>{if(answered)return;answered=true;if(i===answer)score++;Array.from(box.children).forEach((el,j)=>{el.disabled=true;if(j===answer)el.classList.add('lesson-highlight-success');});put('q-result',(i===answer?'Correct! ':'Not quite. Correct answer: '+opts[answer]+'. ')+why);put('q-progress','Question '+(qi+1)+' / '+questions.length+' · Score '+score);$('q-next').disabled=false;});box.append(b);});}on('q-next','click',()=>{if(answered&&qi<questions.length){qi++;quiz();}});on('q-reset','click',()=>{qi=score=0;quiz();});quiz();
+})();
+
+</script>
 </body>
 
 </html>
