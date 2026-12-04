@@ -26,6 +26,40 @@
   gtag('js', new Date());
   gtag('config', 'G-P4C0Y8SW2K');
 </script>
+
+<style>
+/* Lesson 09 additions only. Existing site styles and layout are unchanged. */
+.set09 { margin: var(--space-lg, 1.5rem) 0; min-width: 0; }
+.set09 *, .set09 *::before, .set09 *::after { box-sizing: border-box; }
+.set09 p { margin: .55rem 0; }
+.set09 .s09-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:1rem; }
+.set09 .s09-panel { border:1px solid var(--border-color, currentColor); border-radius:var(--radius-md,8px); padding:1rem; min-width:0; }
+.set09 .s09-row { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin:.65rem 0; }
+.set09 .s09-row > label { flex:1 1 170px; min-width:0; }
+.set09 label { display:block; font-weight:600; }
+.set09 input,.set09 select { display:block; width:100%; margin:.35rem 0; padding:.65rem; font:inherit; color:inherit; background:var(--bg-secondary,transparent); border:1px solid var(--border-color,currentColor); border-radius:var(--radius-md,6px); }
+.set09 button { font:inherit; cursor:pointer; min-height:42px; padding:.55rem .85rem; border:1px solid var(--border-color,currentColor); border-radius:var(--radius-md,6px); background:var(--bg-secondary,transparent); color:inherit; }
+.set09 button.s09-primary { background:var(--accent-color,var(--primary-color,#2563eb)); color:#fff; border-color:transparent; }
+.set09 button:disabled { opacity:.45; cursor:default; }
+.set09 button:focus-visible,.set09 input:focus-visible,.set09 select:focus-visible { outline:2px solid var(--accent-color,#2563eb); outline-offset:3px; }
+.set09 .s09-tokens { display:flex; flex-wrap:wrap; gap:.45rem; min-height:2rem; align-items:center; }
+.set09 .s09-token { display:inline-block; padding:.35rem .65rem; border:1px solid var(--border-color,currentColor); border-radius:999px; font-family:monospace; overflow-wrap:anywhere; max-width:100%; }
+.set09 .s09-duplicate { text-decoration:line-through; opacity:.65; border-style:dashed; }
+.set09 .s09-new { border:2px solid #16835b; font-weight:700; }
+.set09 .s09-note { font-size:.9em; }
+.set09 .s09-arrow { text-align:center; font-weight:700; padding:.6rem; }
+.set09 .s09-code { white-space:pre-wrap; overflow-wrap:anywhere; }
+.set09 .s09-feedback { padding:.6rem 0; min-height:2rem; overflow-wrap:anywhere; }
+.set09 .s09-good { color:var(--success-color,#16835b); font-weight:600; }
+.set09 .s09-bad { color:var(--error-color,#c04740); font-weight:600; }
+.set09 .s09-active { outline:2px solid var(--accent-color,#2563eb); border-radius:4px; }
+.set09 .s09-line { display:block; padding:.25rem .4rem; white-space:pre-wrap; }
+.set09 .s09-video { width:100%; aspect-ratio:16/9; border:0; display:block; border-radius:var(--radius-md,8px); }
+.set09 .s09-scroll { overflow-x:auto; }
+.set09 table { min-width:0; }
+.set09 details { margin:.65rem 0; } .set09 summary { cursor:pointer; font-weight:600; }
+@media (prefers-reduced-motion:no-preference) { .set09 .s09-new { animation:s09appear .3s ease; } @keyframes s09appear { from { opacity:.4; transform:scale(.94); } to {opacity:1;transform:scale(1);} } }
+</style>
 </head>
 
 <body>
@@ -64,8 +98,8 @@
             <div class="lesson-lo-card">
                 <h3><i class="fas fa-bullseye"></i> Learning Objectives</h3>
                 <ul class="lesson-lo-list">
-                    <li><span class="lo-code">11.2.1.1</span> Determine the elements of the set</li>
-                    <li><span class="lo-code">11.2.1.2</span> Apply methods of creating sets</li>
+                    <li><span class="lo-code">11.2.1.1</span> Create sets</li>
+                    <li><span class="lo-code">11.2.1.2</span> Use operations of adding, deleting, counting the number of elements</li>
                 </ul>
             </div>
 
@@ -91,6 +125,34 @@
                         check who's <strong>in both</strong> clubs (intersection), who's in <strong>either</strong> club
                         (union), or who's in one but <strong>not the other</strong> (difference).</p>
                 </div>
+            
+                <div class="worked-example set09">
+                    <h4><i class="fas fa-project-diagram"></i> Visual Guide: One Member, One Entry</h4>
+                    <div class="s09-panel">
+                        <strong>Original registration list — 6 entries</strong>
+                        <div class="s09-tokens" aria-label="Aida, Dan, Aida duplicate, Ali, Dan duplicate, Mira">
+                            <span class="s09-token">Aida</span><span class="s09-token">Dan</span><span class="s09-token s09-duplicate">Aida</span><span class="s09-token">Ali</span><span class="s09-token s09-duplicate">Dan</span><span class="s09-token">Mira</span>
+                        </div>
+                        <div class="s09-arrow"><i class="fas fa-arrow-down" aria-hidden="true"></i> <code>set(names)</code> — keep unique values</div>
+                        <strong>Resulting set — 4 unique members</strong>
+                        <div class="s09-tokens"><span class="s09-token">Aida</span><span class="s09-token">Dan</span><span class="s09-token">Ali</span><span class="s09-token">Mira</span></div>
+                        <p class="s09-note">Crossed-out tokens are repeated entries. The arrangement of the result is illustrative: Python does not guarantee set order.</p>
+                    </div>
+                    <div class="s09-grid" style="margin-top:1rem">
+                        <div class="s09-panel"><i class="fas fa-fingerprint"></i> <strong>Unique</strong><p>Repeated equal values appear only once.</p></div>
+                        <div class="s09-panel"><i class="fas fa-random"></i> <strong>Unordered</strong><p>No position or index is assigned to an element.</p></div>
+                        <div class="s09-panel"><i class="fas fa-edit"></i> <strong>Mutable</strong><p>Members can be added and removed.</p></div>
+                        <div class="s09-panel"><i class="fas fa-key"></i> <strong>Hashable elements</strong><p>Numbers, strings and suitable tuples are allowed; lists are not.</p></div>
+                    </div>
+                </div>
+                <div class="worked-example set09" id="s09-warm">
+                    <h4><i class="fas fa-question-circle"></i> Warm-up: True or False?</h4>
+                    <p>Predict first, then check your reasoning.</p>
+                    <p id="s09-warm-progress" class="s09-note"></p><p id="s09-warm-question" style="font-weight:600"></p>
+                    <div class="s09-row"><button type="button" data-warm="true">True</button><button type="button" data-warm="false">False</button><button type="button" id="s09-warm-next" disabled>Next statement <i class="fas fa-arrow-right"></i></button></div>
+                    <p id="s09-warm-feedback" class="s09-feedback" aria-live="polite"></p>
+                </div>
+
             </section>
 
             <section class="lesson-section">
@@ -108,7 +170,7 @@
                     <tbody>
                         <tr>
                             <td><strong>Unordered</strong></td>
-                            <td>No index, no defined order</td>
+                            <td>No index; iteration order is not guaranteed</td>
                             <td>Cannot do <code>my_set[0]</code></td>
                         </tr>
                         <tr>
@@ -122,9 +184,9 @@
                             <td><code>my_set.add(4)</code></td>
                         </tr>
                         <tr>
-                            <td><strong>Immutable elements</strong></td>
+                            <td><strong>Hashable elements</strong></td>
                             <td>Elements must be hashable</td>
-                            <td>Strings, ints, tuples ✓ Lists ✗</td>
+                            <td>Strings, ints, tuples of hashable values ✓ Lists ✗</td>
                         </tr>
                     </tbody>
                 </table>
@@ -140,7 +202,7 @@ colors = set(["red", "green", "blue"])
 
 # Method 3: set() from a string (each character becomes an element)
 letters = set("hello")
-print(letters)   # {'h', 'e', 'l', 'o'} — note: only one 'l'!
+print(letters)   # Example: {'h', 'e', 'l', 'o'} — order may vary
 
 # Method 4: Empty set — MUST use set(), NOT {}
 empty_set = set()     # ✓ Empty set
@@ -148,11 +210,11 @@ empty_dict = {}       # ✗ This is an empty DICTIONARY!
 
 # Method 5: set() from range
 even = set(range(0, 11, 2))
-print(even)   # {0, 2, 4, 6, 8, 10}
+print(even)   # Example: {0, 2, 4, 6, 8, 10}; order may vary
 
 # Duplicates are automatically removed
 nums = {1, 2, 2, 3, 3, 3, 4}
-print(nums)   # {1, 2, 3, 4}</code></div>
+print(nums)   # Example: {1, 2, 3, 4}; order may vary</code></div>
 
                 <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">Set
                     Methods</h3>
@@ -202,6 +264,40 @@ print(nums)   # {1, 2, 3, 4}</code></div>
                         </tr>
                     </tbody>
                 </table>
+            
+                <div class="pro-tip-box set09">
+                    <h4><i class="fas fa-info-circle"></i> Methods, functions and return values</h4>
+                    <p><code>add()</code>, <code>remove()</code>, <code>discard()</code> and <code>clear()</code> change the set in place and return <code>None</code> on success. <code>pop()</code> changes the set and returns the removed item. <code>len(s)</code> returns an integer; <code>x in s</code> returns a Boolean. Neither changes the set.</p>
+                    <p><code>set()</code> accepts an iterable, such as a string, list or range, provided its elements are hashable. <code>set(5)</code> is invalid because an integer is not iterable.</p>
+                    <p><code>{1, True, 1.0}</code> contains one element because these values compare equal. Strings such as <code>"1"</code> are different from the integer <code>1</code>.</p>
+                </div>
+                <div class="worked-example set09" id="s09-builder">
+                    <h4><i class="fas fa-flask"></i> Interactive Lab 1 — Set Builder <small>(11.2.1.1)</small></h4>
+                    <p>Choose a source and discover how <code>set()</code> keeps only distinct elements. Predict the number of unique values before building.</p>
+                    <div class="s09-row"><label>Source type<select id="s09-source"><option value="strings">List of strings (comma-separated)</option><option value="chars">Characters of a string</option><option value="ints">List of integers (comma-separated)</option></select></label><label>Source values<input id="s09-source-input" value="apple, banana, apple, orange, banana" maxlength="200"></label></div>
+                    <div class="s09-row"><button type="button" class="s09-primary" id="s09-build">Build set</button><button type="button" id="s09-build-reset">Reset</button></div>
+                    <div class="s09-panel"><strong>Source elements</strong><div id="s09-before" class="s09-tokens"></div><div class="s09-arrow"><i class="fas fa-arrow-down"></i> <code>set()</code></div><strong>Unique elements</strong><div id="s09-after" class="s09-tokens"></div><p id="s09-build-count" aria-live="polite"></p></div>
+                    <div class="code-block"><code class="s09-code" id="s09-build-code"></code></div><p id="s09-build-feedback" aria-live="polite" class="s09-feedback"></p>
+                    <p class="s09-note">This visual simulator displays values in a convenient order, not Python's iteration order. Comma-separated entries are trimmed; the string mode preserves spaces and case.</p>
+                </div>
+                <div class="worked-example set09" id="s09-methods">
+                    <h4><i class="fas fa-flask"></i> Interactive Lab 2 — Club Membership Manager <small>(11.2.1.2)</small></h4>
+                    <p>Manage the membership set. Try adding an existing member, removing an absent member, counting and checking membership.</p>
+                    <div class="s09-panel"><strong>Current set</strong><div id="s09-members" class="s09-tokens"></div><p id="s09-size" aria-live="polite"></p></div>
+                    <div class="s09-row"><label>Operation<select id="s09-method"><option>add</option><option>remove</option><option>discard</option><option>pop</option><option>clear</option><option>len</option><option>in</option></select></label><label>Member (string)<input id="s09-member" value="Aida" maxlength="60"></label></div>
+                    <div class="s09-row"><button class="s09-primary" type="button" id="s09-run">Run operation</button><button type="button" id="s09-reset">Reset set</button></div>
+                    <div class="code-block"><code class="s09-code" id="s09-method-code"></code></div><div id="s09-method-feedback" class="s09-feedback" aria-live="polite"></div>
+                    <div class="s09-scroll"><table class="theory-table"><thead><tr><th>Operation</th><th>Return value / error</th><th>Size after</th></tr></thead><tbody id="s09-history"></tbody></table></div>
+                    <p class="s09-note">The simulator models these operations for strings. For pop(), it chooses an arbitrary member; Python does not guarantee which one is removed. Return values are shown separately from the set state; a bare method call in a script does not print anything.</p>
+                </div>
+                <div class="worked-example set09">
+                    <h4><i class="fab fa-youtube"></i> Video Tutorial — Python Sets</h4>
+                    <p>Corey Schafer: <strong>Sets — Set Methods and Operations to Solve Common Problems.</strong> Focus on creating sets, unique values, adding and deleting elements. Union and intersection are a preview of Lesson 10.</p>
+                    <iframe class="s09-video" src="https://www.youtube-nocookie.com/embed/r3R3h5ly_8g" title="Corey Schafer — Python sets tutorial" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <p><a href="https://www.youtube.com/watch?v=r3R3h5ly_8g" target="_blank" rel="noopener noreferrer">Watch directly on YouTube <i class="fas fa-external-link-alt"></i></a> · <a href="https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset" target="_blank" rel="noopener noreferrer">Python documentation</a></p>
+                    <p class="s09-note">While watching, write down why <code>set()</code> is needed for an empty set and what happens when adding a duplicate.</p>
+                </div>
+
             </section>
 
             <section class="lesson-section">
@@ -232,7 +328,7 @@ print("Vowels found:", vowels)
 print("Number of unique vowels:", len(vowels))
 
 # Input: "programming"
-# Output: Vowels found: {'a', 'i', 'o'}
+# Possible output: Vowels found: {'a', 'i', 'o'}
 # Number of unique vowels: 3</code></div>
                 </div>
 
@@ -247,6 +343,14 @@ for subject in subjects:
 # You CANNOT access by index
 # print(subjects[0])  ← TypeError!</code></div>
                 </div>
+            
+                <div class="worked-example set09" id="s09-trace">
+                    <h4><span class="step-num">4</span> Step-by-Step Trace — Updating a Set</h4>
+                    <p>Read the code and predict the next state. Use Next to execute a single line or Back to revisit a previous step.</p>
+                    <div class="s09-grid"><div class="code-block"><code id="s09-trace-code"></code></div><div class="s09-panel"><strong>Set state</strong><div id="s09-trace-set" class="s09-tokens"></div><p id="s09-trace-count"></p><strong>Printed output</strong><div class="code-block"><code id="s09-trace-output" class="s09-code"></code></div></div></div>
+                    <p id="s09-trace-note" aria-live="polite" class="s09-feedback"></p><div class="s09-row"><button type="button" id="s09-back">Back</button><button type="button" id="s09-next" class="s09-primary">Next step</button><button type="button" id="s09-play">Play</button><button type="button" id="s09-trace-reset">Reset</button></div>
+                </div>
+
             </section>
 
             <section class="lesson-section">
@@ -268,6 +372,11 @@ for subject in subjects:
                         <code>s.discard(99)</code> silently does nothing. Use <code>discard()</code> when you're not
                         sure if the element exists.</p>
                 </div>
+            
+                <div class="pitfall-box"><h4><i class="fas fa-bug"></i> Assigning a method result</h4><div class="code-block"><code>s = {1, 2}
+s = s.add(3)  # Wrong: s becomes None</code></div><p>Use <code>s.add(3)</code> without assigning its return value to the set.</p></div>
+                <div class="pitfall-box"><h4><i class="fas fa-bug"></i> Unhashable members and empty pop()</h4><p><code>{[1, 2]}</code> and <code>{(1, [2])}</code> raise <code>TypeError</code>. <code>{(1, 2)}</code> is valid. Calling <code>set().pop()</code> raises <code>KeyError</code>.</p></div>
+
             </section>
 
             <section class="lesson-section">
@@ -276,9 +385,9 @@ for subject in subjects:
                     <h4><i class="fas fa-graduation-cap"></i> Set Tips</h4>
                     <ul>
                         <li>Sets automatically eliminate duplicates — great for "find unique values" questions</li>
-                        <li><code>in</code> membership testing is very fast for sets (O(1) vs O(n) for lists)</li>
+                        <li><code>in</code> membership testing is very fast for sets (average O(1) vs O(n) for lists; worst-case set lookup can be O(n))</li>
                         <li>Remember: <code>{}</code> = dict, <code>set()</code> = empty set</li>
-                        <li>Set elements must be immutable (strings, numbers, tuples — NOT lists)</li>
+                        <li>Set elements must be hashable (strings, numbers, and tuples whose elements are hashable — NOT lists)</li>
                     </ul>
                 </div>
             </section>
@@ -297,13 +406,29 @@ for subject in subjects:
                             set.</p>
                     </div>
                     <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Create a set of all consonants in a user-input sentence.</p>
+                        <p>Create a set of all unique English consonants in a user-input sentence, ignoring case, spaces, digits and punctuation.</p>
                     </div>
                     <div class="task-item"><span class="task-level create">Create</span>
                         <p>Write a lottery number generator: generate a set of 6 unique random numbers between 1 and 49.
                         </p>
                     </div>
                 </div>
+            
+                <div class="worked-example set09">
+                    <h4><i class="fas fa-users"></i> Pair Challenge — Membership Desk</h4>
+                    <p>Work in pairs: one student predicts the state, the other writes the Python code. Swap roles after each task. Check only after both agree.</p>
+                    <div class="s09-grid">
+                        <div class="s09-panel"><strong>Task A · 11.2.1.1</strong><p>Create a set named <code>clubs</code> with CS, Music and Chess. Then create an empty set named <code>visitors</code>.</p><details><summary>Show sample answer</summary><div class="code-block"><code>clubs = {"CS", "Music", "Chess"}
+visitors = set()</code></div></details></div>
+                        <div class="s09-panel"><strong>Task B · 11.2.1.2</strong><p>Start with <code>clubs = {"CS", "Music"}</code>. Add Chess, remove Music and print the number of clubs.</p><details><summary>Show sample answer</summary><div class="code-block"><code>clubs.add("Chess")
+clubs.remove("Music")
+print(len(clubs))  # 2</code></div></details></div>
+                        <div class="s09-panel"><strong>Task C · 11.2.1.2</strong><p>Start with <code>clubs = {"CS"}</code>. Safely remove Art, check if CS is present, then empty the set.</p><details><summary>Show sample answer</summary><div class="code-block"><code>clubs.discard("Art")
+print("CS" in clubs)  # True
+clubs.clear()</code></div></details></div>
+                    </div>
+                </div>
+
             </section>
 
             <section class="lesson-section">
@@ -321,7 +446,7 @@ for subject in subjects:
                 <div class="quiz-item">
                     <div class="quiz-question">3. Can a set contain a list?</div>
                     <div class="quiz-answer"
-                        data-answer="No — lists are mutable (unhashable), so they cannot be set elements. Use tuples instead.">
+                        data-answer="No — lists are mutable (unhashable), so they cannot be set elements. A tuple is allowed only if all its elements are hashable.">
                         Click to reveal answer</div>
                 </div>
                 <div class="quiz-item">
@@ -336,6 +461,15 @@ for subject in subjects:
                     <div class="quiz-answer" data-answer="No — sets are unordered, so indexing (s[0]) raises TypeError">
                         Click to reveal answer</div>
                 </div>
+            
+                <div class="worked-example set09" id="s09-quiz">
+                    <h4><i class="fas fa-key"></i> Secret Code Challenge — Predict the Output</h4>
+                    <p>Find each printed value without running the Python code. Each correct answer unlocks one digit. Solve all four to complete the challenge.</p>
+                    <p id="s09-quiz-progress" aria-live="polite"></p>
+                    <div id="s09-quiz-cards" class="s09-grid"></div>
+                    <p id="s09-secret" class="s09-feedback" aria-live="polite"></p><button type="button" id="s09-quiz-reset">Try again</button>
+                </div>
+
             </section>
 
             <nav class="lesson-nav">
@@ -357,6 +491,56 @@ for subject in subjects:
     <script src="/js/sidebar.js"></script>
     <script src="/js/app.js"></script>
     <script src="/js/lesson.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById('s09-' + id);
+const text = (id, value) => { $(id).textContent = value; };
+const q = x => JSON.stringify(x);
+const literal = xs => xs.length ? '{' + xs.map(q).join(', ') + '}' : 'set()';
+const tokens = (id, xs, duplicates = false, highlight) => {
+  const el = $(id); el.replaceChildren(); const seen = new Set();
+  if (!xs.length) { el.textContent = '∅ (empty)'; return; }
+  xs.forEach(x => { const t = document.createElement('span'); t.className = 's09-token'; t.textContent = q(x); if (duplicates && seen.has(x)) { t.classList.add('s09-duplicate'); t.title = 'Duplicate'; } if (highlight !== undefined && x === highlight) t.classList.add('s09-new'); seen.add(x); el.append(t); });
+};
+const warm = [ ['A set can store duplicate equal values.',false,'Equal values occur only once.'], ['{} creates an empty set.',false,'{} creates a dictionary. Use set().'], ['A set can be changed after it is created.',true,'add() and remove() change a set.'], ['A set has an element at index 0.',false,'Sets do not support indexing.'], ['len(s) counts distinct elements.',true,'Every member of a set is unique.'] ];
+let wi=0,answered=false,score=0;
+const wb=[...$('warm').querySelectorAll('[data-warm]')];
+function warmRender(){ text('warm-progress',`Statement ${wi+1} / ${warm.length}`); text('warm-question',warm[wi][0]); text('warm-feedback',''); answered=false; wb.forEach(b=>b.disabled=false); $('warm-next').disabled=true; $('warm-next').textContent=wi===warm.length-1?'Finish':'Next statement →'; }
+wb.forEach(b=>b.addEventListener('click',()=>{ if(answered)return; answered=true; const right=(b.dataset.warm==='true')===warm[wi][1]; if(right)score++; text('warm-feedback',(right?'Correct. ':'Not quite. ')+warm[wi][2]); $('warm-feedback').className='s09-feedback '+(right?'s09-good':'s09-bad'); wb.forEach(x=>x.disabled=true); $('warm-next').disabled=false; }));
+$('warm-next').addEventListener('click',()=>{ if(wi===warm.length){wi=0;score=0;warmRender();return;} if(wi===warm.length-1){wi++;text('warm-progress','Warm-up complete');text('warm-question',`Score: ${score} / ${warm.length}`);text('warm-feedback','Review the rules below.');$('warm-next').textContent='Restart';}else{wi++;warmRender();} }); warmRender();
+const defaults={strings:'apple, banana, apple, orange, banana',chars:'programming',ints:'1, 2, 2, 3, 3, 4'};
+function build(){const kind=$('source').value, raw=$('source-input').value; let xs,src;
+try{ if(kind==='chars'){xs=Array.from(raw);src=q(raw);}else {xs=raw.trim()===''?[]:raw.split(',').map(x=>x.trim()); if(kind==='ints'){if(xs.some(x=>!/^[-+]?\d+$/.test(x)||!Number.isSafeInteger(Number(x))))throw Error('Enter valid integers within the safe integer range, separated by commas.');xs=xs.map(Number);}src='['+xs.map(q).join(', ')+']';} if(xs.length>200)throw Error('Use at most 200 elements.'); const uniq=[...new Set(xs)];tokens('before',xs,true);tokens('after',uniq);text('build-count',`Input: ${xs.length} · Unique: ${uniq.length} · Duplicates removed: ${xs.length-uniq.length}`);text('build-code',`source = ${src}\ns = set(source)\nprint(len(s))  # ${uniq.length}\n# Possible set representation: ${literal(uniq)}`);text('build-feedback','Set created successfully.');$('build-feedback').className='s09-feedback s09-good'; }catch(e){tokens('before',[]);tokens('after',[]);text('build-count','');text('build-code','');text('build-feedback',e.message);$('build-feedback').className='s09-feedback s09-bad';}}
+$('source').addEventListener('change',()=>{$('source-input').value=defaults[$('source').value];build();});$('build').addEventListener('click',build);$('build-reset').addEventListener('click',()=>{$('source').value='strings';$('source-input').value=defaults.strings;build();});build();
+const starting=['Aida','Dan','Ali'];let members=new Set(starting);
+function memberRender(highlight){tokens('members',[...members],false,highlight);text('size',`len(members) = ${members.size}`);}
+function memberControls(){$('member').disabled=!['add','remove','discard','in'].includes($('method').value);}
+function memberReset(){members=new Set(starting);$('member').value='Aida';$('method').value='add';memberControls();memberRender();text('method-code',`members = ${literal([...members])}`);text('method-feedback','Ready.');$('method-feedback').className='s09-feedback';$('history').replaceChildren();}
+$('method').addEventListener('change',memberControls);$('reset').addEventListener('click',memberReset);
+$('run').addEventListener('click',()=>{const m=$('method').value,x=$('member').value,has=members.has(x);let cmd=`members.${m}(${['add','remove','discard'].includes(m)?q(x):''})`, ret='None',note='',err=false,highlight;
+if(m==='add'){if(!has&&members.size>=100){text('method-feedback','Lab limit: 100 members. Remove a member first.');return;}members.add(x);note=has?'Already present; no change.':'New member added.';highlight=x;}
+if(m==='remove'||m==='discard'){if(has){members.delete(x);note='Member removed.';}else if(m==='remove'){ret='KeyError: '+q(x);note='Member absent; set unchanged.';err=true;}else{note='Member absent; no error.';}}
+if(m==='pop'){if(!members.size){ret='KeyError: pop from an empty set';err=true;note='No member to remove.';}else{const a=[...members];const item=a[Math.floor(Math.random()*a.length)];members.delete(item);ret=q(item);note='An arbitrary member was removed.';}}
+if(m==='clear'){members.clear();note='All members removed.';}
+if(m==='len'){cmd='len(members)';ret=String(members.size);note='Counting does not change the set.';}
+if(m==='in'){cmd=`${q(x)} in members`;ret=has?'True':'False';note='Membership test does not change the set.';}
+memberRender(highlight);text('method-code',`${cmd}\n# Current state: ${literal([...members])}`);text('method-feedback',`${err?'Error':'Return value'}: ${ret}. ${note}`);$('method-feedback').className='s09-feedback '+(err?'s09-bad':'s09-good');const tr=document.createElement('tr');[cmd,ret,String(members.size)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});$('history').prepend(tr);if($('history').children.length>8)$('history').lastElementChild.remove();});memberReset();
+const lines=['stock = {"pen", "book"}','stock.add("ruler")','stock.add("pen")','stock.remove("book")','stock.discard("eraser")','print(len(stock))','print("book" in stock)'];
+const snapshots=[[],['pen','book'],['pen','book','ruler'],['pen','book','ruler'],['pen','ruler'],['pen','ruler'],['pen','ruler'],['pen','ruler']];
+const notes=['Ready — no statement has executed.','Two unique strings are stored.','ruler is new, so the size increases.','pen is already present. The size stays the same.','book exists and is removed.','eraser is absent; discard() does nothing.','len() returns 2, which print() displays.','book is absent, so the membership test prints False.'];
+let step=0,timer=null;
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='Play';}
+function traceRender(){const code=$('trace-code');code.replaceChildren();lines.forEach((l,i)=>{const span=document.createElement('span');span.className='s09-line'+(i===step-1?' s09-active':'');span.textContent=l;code.append(span);});if(!step){$('trace-set').textContent='Not defined yet';text('trace-count','');}else{tokens('trace-set',snapshots[step]);text('trace-count',`len(stock) = ${snapshots[step].length}`);}text('trace-output',step<6?'—':step===6?'2':'2\nFalse');text('trace-note',`Step ${step} / ${lines.length} · ${notes[step]}`);$('back').disabled=step===0;$('next').disabled=step===lines.length;if(step===lines.length)stop();$('play').disabled=step===lines.length;}
+$('back').addEventListener('click',()=>{stop();step=Math.max(0,step-1);traceRender();});$('next').addEventListener('click',()=>{stop();step=Math.min(lines.length,step+1);traceRender();});$('trace-reset').addEventListener('click',()=>{stop();step=0;traceRender();});$('play').addEventListener('click',()=>{if(timer!==null){stop();return;}if(step===lines.length)return;$('play').textContent='Pause';timer=setInterval(()=>{step++;traceRender();},1400);});traceRender();
+const tasks=[['print(len({"red", "blue", "red", "green"}))','3','Repeated red is counted once.'],['s = {1, 2}\ns.add(3)\ns.add(2)\ns.remove(1)\nprint(len(s))','2','The set contains 2 and 3.'],['s = set("banana")\ns.discard("z")\nprint(len(s))','3','Only b, a and n remain; discard does not raise an error.'],['s = {5, 6}\ns.clear()\nprint(len(s))','0','clear() removes every member.']];
+let solved=[];
+function quizStatus(){text('quiz-progress',`${solved.filter(Boolean).length} / ${tasks.length} digits unlocked`);text('secret',solved.every(Boolean)?'✓ Challenge complete! Secret code: '+tasks.map(t=>t[1]).join(''):'Code: '+tasks.map((t,i)=>solved[i]?t[1]:'_').join(' '));$('secret').className='s09-feedback '+(solved.every(Boolean)?'s09-good':'');}
+function quizReset(){solved=tasks.map(()=>false);const root=$('quiz-cards');root.replaceChildren();tasks.forEach((t,i)=>{const panel=document.createElement('div');panel.className='s09-panel';const title=document.createElement('strong');title.textContent=`Digit ${i+1}`;const box=document.createElement('div');box.className='code-block';const code=document.createElement('code');code.className='s09-code';code.textContent=t[0];box.append(code);const label=document.createElement('label');label.textContent='Printed number';const input=document.createElement('input');input.type='text';input.inputMode='numeric';input.maxLength=5;label.append(input);const button=document.createElement('button');button.type='button';button.textContent='Check';const feedback=document.createElement('p');feedback.setAttribute('aria-live','polite');const check=()=>{if(solved[i])return;if(input.value.trim()===t[1]){solved[i]=true;feedback.textContent='Correct. '+t[2];feedback.className='s09-good';button.disabled=true;input.disabled=true;quizStatus();}else{feedback.textContent='Try again. Trace the set after each line.';feedback.className='s09-bad';}};button.addEventListener('click',check);input.addEventListener('keydown',e=>{if(e.key==='Enter')check();});panel.append(title,box,label,button,feedback);root.append(panel);});quizStatus();}
+$('quiz-reset').addEventListener('click',quizReset);quizReset();
+})();
+
+</script>
 </body>
 
 </html>
