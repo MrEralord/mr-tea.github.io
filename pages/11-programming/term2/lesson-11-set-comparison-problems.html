@@ -56,7 +56,7 @@
             <div class="lesson-header">
                 <div class="lesson-unit-badge"><i class="fab fa-python"></i> Unit 11.2A · Term 2</div>
                 <h1 class="lesson-title">Set Comparison &amp; Applied Problems</h1>
-                <p class="lesson-intro">Beyond basic unions and intersections, Python sets offer powerful comparison operators to test relationships like <strong>subsets</strong>, <strong>supersets</strong>, and <strong>disjoint sets</strong>. These operations solve real-world verification and filtering challenges in O(1) time complexity.</p>
+                <p class="lesson-intro">Beyond basic unions and intersections, Python sets offer powerful comparison operators to test relationships like <strong>subsets</strong>, <strong>supersets</strong>, and <strong>disjoint sets</strong>. These operations solve real-world verification and filtering challenges. Membership testing in a set is O(1) on average, but comparing whole sets can require examining many elements.</p>
             </div>
 
             <div class="lesson-lo-card">
@@ -85,13 +85,14 @@
                     <h4><i class="fas fa-id-badge"></i> The Security Clearance Checker</h4>
                     <p>Imagine a high-security lab requiring clearances: <code>{"biometrics", "badge", "escort"}</code>. A visitor presents their clearances: <code>{"badge", "escort"}</code>. To check if they can enter, we test if required clearances are a <strong>subset</strong> of visitor clearances. If two groups have zero common members, they are <strong>disjoint</strong>.</p>
                 </div>
+            <h3 class="lesson-subheading">Visual Guide — Choosing the Right Operation</h3><div class="definition-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" role="img" aria-labelledby="l11guide-title"><title id="l11guide-title">Choosing a Python set operation</title><rect x="100" y="6" width="400" height="44" rx="8" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"/><text x="300" y="33" text-anchor="middle" font-size="19" font-weight="bold" fill="currentColor">What do you need to find or check?</text><path d="M300 50 V60 H15 V330" stroke="currentColor" stroke-opacity=".5" fill="none"/><path d="M15 85 H30 M340 85 H365" stroke="currentColor" stroke-opacity=".6" fill="none"/><path d="M359 80 L365 85 L359 90" stroke="currentColor" fill="none"/><rect x="30" y="65" width="310" height="40" rx="6" fill="currentColor" fill-opacity=".035" stroke="currentColor" stroke-opacity=".3"/><text x="185" y="90" font-size="17" text-anchor="middle" fill="currentColor">All unique items</text><rect x="365" y="65" width="230" height="40" rx="6" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"/><text x="480" y="90" font-size="17" font-family="monospace" text-anchor="middle" fill="currentColor">A | B</text><path d="M15 133 H30 M340 133 H365" stroke="currentColor" stroke-opacity=".6" fill="none"/><path d="M359 128 L365 133 L359 138" stroke="currentColor" fill="none"/><rect x="30" y="113" width="310" height="40" rx="6" fill="currentColor" fill-opacity=".035" stroke="currentColor" stroke-opacity=".3"/><text x="185" y="138" font-size="17" text-anchor="middle" fill="currentColor">Common items</text><rect x="365" y="113" width="230" height="40" rx="6" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"/><text x="480" y="138" font-size="17" font-family="monospace" text-anchor="middle" fill="currentColor">A &amp; B</text><path d="M15 181 H30 M340 181 H365" stroke="currentColor" stroke-opacity=".6" fill="none"/><path d="M359 176 L365 181 L359 186" stroke="currentColor" fill="none"/><rect x="30" y="161" width="310" height="40" rx="6" fill="currentColor" fill-opacity=".035" stroke="currentColor" stroke-opacity=".3"/><text x="185" y="186" font-size="17" text-anchor="middle" fill="currentColor">Items missing from B</text><rect x="365" y="161" width="230" height="40" rx="6" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"/><text x="480" y="186" font-size="17" font-family="monospace" text-anchor="middle" fill="currentColor">A - B</text><path d="M15 229 H30 M340 229 H365" stroke="currentColor" stroke-opacity=".6" fill="none"/><path d="M359 224 L365 229 L359 234" stroke="currentColor" fill="none"/><rect x="30" y="209" width="310" height="40" rx="6" fill="currentColor" fill-opacity=".035" stroke="currentColor" stroke-opacity=".3"/><text x="185" y="234" font-size="17" text-anchor="middle" fill="currentColor">Items in exactly one set</text><rect x="365" y="209" width="230" height="40" rx="6" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"/><text x="480" y="234" font-size="17" font-family="monospace" text-anchor="middle" fill="currentColor">A ^ B</text><path d="M15 277 H30 M340 277 H365" stroke="currentColor" stroke-opacity=".6" fill="none"/><path d="M359 272 L365 277 L359 282" stroke="currentColor" fill="none"/><rect x="30" y="257" width="310" height="40" rx="6" fill="currentColor" fill-opacity=".035" stroke="currentColor" stroke-opacity=".3"/><text x="185" y="282" font-size="17" text-anchor="middle" fill="currentColor">All requirements met?</text><rect x="365" y="257" width="230" height="40" rx="6" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"/><text x="480" y="282" font-size="17" font-family="monospace" text-anchor="middle" fill="currentColor">A &lt;= B</text><path d="M15 325 H30 M340 325 H365" stroke="currentColor" stroke-opacity=".6" fill="none"/><path d="M359 320 L365 325 L359 330" stroke="currentColor" fill="none"/><rect x="30" y="305" width="310" height="40" rx="6" fill="currentColor" fill-opacity=".035" stroke="currentColor" stroke-opacity=".3"/><text x="185" y="330" font-size="17" text-anchor="middle" fill="currentColor">No shared items?</text><rect x="365" y="305" width="230" height="40" rx="6" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"/><text x="480" y="330" font-size="17" font-family="monospace" text-anchor="middle" fill="currentColor">A.isdisjoint(B)</text></svg></div><p class="concept-text">In a difference, the first set is the source: <code>A - B</code> finds items in A that are absent from B.</p><h3 class="lesson-subheading">From Problem to Python Solution</h3><div class="lesson-grid lesson-grid--3"><div class="definition-item"><strong>1. Model</strong><p class="concept-text">Identify the groups and choose meaningful set names.</p></div><div class="definition-item"><strong>2. Select</strong><p class="concept-text">Translate the requirement into a set operation or comparison.</p></div><div class="definition-item"><strong>3. Verify</strong><p class="concept-text">Test normal, equal, disjoint and empty-set cases.</p></div></div>
             </section>
 
             <section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-book"></i> Rules &amp; Theory</h2>
 
                 <h3 style="font-size:1rem;margin-bottom:var(--space-sm);color:var(--text-primary);">Set Comparison Methods &amp; Operators</h3>
-                <table class="theory-table">
+                <div class="lesson-table-wrap"><table class="theory-table">
                     <thead>
                         <tr>
                             <th>Relationship</th>
@@ -129,7 +130,7 @@
                             <td><strong>Disjoint</strong></td>
                             <td><code>A.isdisjoint(B)</code></td>
                             <td><em>None</em></td>
-                            <td>True if A and B have <strong>no common elements</strong> (<code>A &amp; B == set()</code>)</td>
+                            <td>True if A and B have <strong>no common elements</strong> (<code>(A &amp; B) == set()</code>)</td>
                         </tr>
                         <tr>
                             <td><strong>Equality</strong></td>
@@ -138,7 +139,17 @@
                             <td>True if both sets contain exactly the same elements</td>
                         </tr>
                     </tbody>
-                </table>
+                </table></div>
+            <h3 class="lesson-subheading">Comparison Edge Cases</h3><div class="code-block"><code>A = {1, 2}
+B = {1, 2}
+C = {3, 4, 5}
+
+print(A &lt;= B)          # True: equal sets are subsets
+print(A &lt; B)           # False: not a proper subset
+print(A &lt; C)           # False: fewer elements is not enough
+print(set() &lt;= A)      # True: empty set is a subset of any set
+print(set().isdisjoint(A))  # True
+print(A != C)          # True</code></div><div class="note-box"><h4><i class="fas fa-info-circle"></i> Efficiency</h4><p>For typical hashable elements, membership in a set is O(1) on average (worst case O(n)); a list search is O(n) in the worst case. Subset and disjointness checks may need multiple membership tests. In CPython, for two ordinary sets, intersection and disjointness generally examine at most the smaller set under average-case hashing assumptions. Building a set from a list also costs time and memory.</p></div><div class="lesson-video-block"><div class="lesson-video-header"><div class="lesson-video-icon"><i class="fab fa-youtube"></i></div><div class="lesson-video-info"><h4>Video Tutorial — Python Sets</h4><p>Engineering Digest · Review of set operations and methods; frozensets are optional extension material.</p></div></div><div class="lesson-video-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/JMVL__owZkg" title="Python Sets: Operations, Methods, Frozensets and More — Engineering Digest" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="concept-text"><a href="https://www.youtube.com/watch?v=JMVL__owZkg" target="_blank" rel="noopener noreferrer">Watch on YouTube</a> · <a href="https://realpython.com/courses/sets-python/" target="_blank" rel="noopener noreferrer">Further practice: Real Python (some lessons may require a subscription)</a></p></div>
             </section>
 
             <section class="lesson-section">
@@ -166,9 +177,10 @@ check_access("Admin User", admin_perms, required_perms)
 # ✓ Admin User: Access Granted</code></div>
                 </div>
 
+                <div class="learning-lab" id="l11access"><h3 class="lesson-subheading">Interactive Lab 1 — Security Clearance Checker</h3><p class="concept-text">Select the required permissions and the permissions held by a user. Predict the outcome before changing the checkboxes. This is a simplified model of permission checking.</p><div class="lesson-grid lesson-grid--2"><div><strong>Required permissions</strong><div class="lab-options two"><label class="definition-item"><input type="checkbox" name="l11req" value="read" checked> read</label><label class="definition-item"><input type="checkbox" name="l11req" value="write" checked> write</label><label class="definition-item"><input type="checkbox" name="l11req" value="delete" checked> delete</label><label class="definition-item"><input type="checkbox" name="l11req" value="comment" > comment</label><label class="definition-item"><input type="checkbox" name="l11req" value="share" > share</label><label class="definition-item"><input type="checkbox" name="l11req" value="export" > export</label><label class="definition-item"><input type="checkbox" name="l11req" value="manage_users" > manage_users</label></div></div><div><strong>User permissions</strong><div class="lab-options two"><label class="definition-item"><input type="checkbox" name="l11usr" value="read" checked> read</label><label class="definition-item"><input type="checkbox" name="l11usr" value="write" checked> write</label><label class="definition-item"><input type="checkbox" name="l11usr" value="delete" > delete</label><label class="definition-item"><input type="checkbox" name="l11usr" value="comment" checked> comment</label><label class="definition-item"><input type="checkbox" name="l11usr" value="share" checked> share</label><label class="definition-item"><input type="checkbox" name="l11usr" value="export" > export</label><label class="definition-item"><input type="checkbox" name="l11usr" value="manage_users" > manage_users</label></div></div></div><div class="video-tabs"><button type="button" class="video-tab" id="l11standard">Standard user</button><button type="button" class="video-tab" id="l11admin">Admin user</button><button type="button" class="video-tab" id="l11accessreset">Reset</button></div><div class="code-block"><code id="l11accesscode"></code></div><div class="lab-feedback" role="status" id="l11accessout"></div></div>
                 <div class="worked-example">
                     <h4><span class="step-num">2</span> Disjoint Schedules (Exam Clash Detector)</h4>
-                    <p>Detect whether two students or teachers have scheduling conflicts:</p>
+                    <p>Compare schedules for shared time slots. Assume that each slot is a fixed, non-overlapping period; a shared slot may indicate a conflict if a resource or person is needed by both schedules.</p>
                     <div class="code-block"><code>slots_student_a = {"Mon-09:00", "Tue-11:00", "Wed-14:00"}
 slots_student_b = {"Tue-09:00", "Wed-10:00", "Thu-14:00"}
 slots_student_c = {"Mon-09:00", "Fri-12:00"}
@@ -178,19 +190,30 @@ print("A & B clash?", not slots_student_a.isdisjoint(slots_student_b))  # False 
 print("A & C clash?", not slots_student_a.isdisjoint(slots_student_c))  # True (Clash on Mon-09:00)</code></div>
                 </div>
 
+                <div class="learning-lab" id="l11sched"><h3 class="lesson-subheading">Interactive Lab 2 — Shared Resource Clash Detector</h3><p class="concept-text">Two schedules use the same exam room. Each slot has a fixed duration and does not overlap another slot. A conflict occurs if both schedules reserve the room in the same slot.</p><div class="lesson-table-wrap"><table class="theory-table"><thead><tr><th>Time slot</th><th>Schedule A</th><th>Schedule B</th></tr></thead><tbody><tr><td>Mon-09:00</td><td><label><input type="checkbox" name="l11schedA" value="Mon-09:00" aria-label="Schedule A Mon-09:00" checked></label></td><td><label><input type="checkbox" name="l11schedB" value="Mon-09:00" aria-label="Schedule B Mon-09:00" ></label></td></tr><tr><td>Mon-14:00</td><td><label><input type="checkbox" name="l11schedA" value="Mon-14:00" aria-label="Schedule A Mon-14:00" ></label></td><td><label><input type="checkbox" name="l11schedB" value="Mon-14:00" aria-label="Schedule B Mon-14:00" ></label></td></tr><tr><td>Tue-09:00</td><td><label><input type="checkbox" name="l11schedA" value="Tue-09:00" aria-label="Schedule A Tue-09:00" ></label></td><td><label><input type="checkbox" name="l11schedB" value="Tue-09:00" aria-label="Schedule B Tue-09:00" checked></label></td></tr><tr><td>Tue-14:00</td><td><label><input type="checkbox" name="l11schedA" value="Tue-14:00" aria-label="Schedule A Tue-14:00" checked></label></td><td><label><input type="checkbox" name="l11schedB" value="Tue-14:00" aria-label="Schedule B Tue-14:00" checked></label></td></tr><tr><td>Wed-09:00</td><td><label><input type="checkbox" name="l11schedA" value="Wed-09:00" aria-label="Schedule A Wed-09:00" ></label></td><td><label><input type="checkbox" name="l11schedB" value="Wed-09:00" aria-label="Schedule B Wed-09:00" ></label></td></tr><tr><td>Wed-14:00</td><td><label><input type="checkbox" name="l11schedA" value="Wed-14:00" aria-label="Schedule A Wed-14:00" checked></label></td><td><label><input type="checkbox" name="l11schedB" value="Wed-14:00" aria-label="Schedule B Wed-14:00" ></label></td></tr><tr><td>Thu-14:00</td><td><label><input type="checkbox" name="l11schedA" value="Thu-14:00" aria-label="Schedule A Thu-14:00" ></label></td><td><label><input type="checkbox" name="l11schedB" value="Thu-14:00" aria-label="Schedule B Thu-14:00" ></label></td></tr><tr><td>Fri-12:00</td><td><label><input type="checkbox" name="l11schedA" value="Fri-12:00" aria-label="Schedule A Fri-12:00" ></label></td><td><label><input type="checkbox" name="l11schedB" value="Fri-12:00" aria-label="Schedule B Fri-12:00" checked></label></td></tr></tbody></table></div><div class="video-tabs"><button type="button" class="video-tab" id="l11schedreset">Reset</button></div><div class="code-block"><code id="l11schedcode"></code></div><div class="lab-feedback" role="status" id="l11schedout"></div></div>
                 <div class="worked-example">
                     <h4><span class="step-num">3</span> Vocabulary Richness &amp; Unique Word Analysis</h4>
                     <p>Analyze unique vocabulary overlap between two essays:</p>
                     <div class="code-block"><code>text1 = "algorithm complexity efficiency runtime memory space"
 text2 = "runtime latency throughput memory bandwidth"
 
-words1 = set(text1.split())
-words2 = set(text2.split())
+words1 = set(text1.lower().split())
+words2 = set(text2.lower().split())
 
-jaccard_similarity = len(words1 & words2) / len(words1 | words2)
-print(f"Common terms: {words1 & words2}")
-print(f"Similarity index: {jaccard_similarity:.2f}")</code></div>
+common = words1 & words2
+all_words = words1 | words2
+print(f"Common terms: {common}")
+if all_words:
+    jaccard_similarity = len(common) / len(all_words)
+    print(f"Similarity index: {jaccard_similarity:.2f}")
+else:
+    print("Similarity undefined: both texts are empty")</code></div>
                 </div>
+            <div class="learning-lab" id="l11text"><h3 class="lesson-subheading">Interactive Lab 3 — Text Similarity Analyzer</h3><p class="concept-text">Edit two texts to compare their unique lowercase, whitespace-separated tokens. Repeated tokens count once; punctuation is kept. This measures token overlap, not meaning or plagiarism.</p><div class="lesson-grid lesson-grid--2"><div><label for="l11textA"><strong>Text A</strong></label><textarea class="lesson-control" id="l11textA" rows="3" maxlength="1500">algorithm complexity efficiency runtime memory space</textarea></div><div><label for="l11textB"><strong>Text B</strong></label><textarea class="lesson-control" id="l11textB" rows="3" maxlength="1500">runtime latency throughput memory bandwidth</textarea></div></div>
+<div class="video-tabs"><button type="button" class="video-tab" id="l11identical">Identical texts</button><button type="button" class="video-tab" id="l11disjoint">No shared tokens</button><button type="button" class="video-tab" id="l11empty">Both empty</button><button type="button" class="video-tab" id="l11textreset">Reset</button></div>
+<div class="lesson-table-wrap"><table class="theory-table"><thead><tr><th>Set / region</th><th>Elements (sorted for display)</th><th>Count</th></tr></thead><tbody><tr><td>A only</td><td id="l11onlyA"></td><td id="l11countA"></td></tr><tr class="lesson-highlight-primary"><td>Common</td><td id="l11common"></td><td id="l11countCommon"></td></tr><tr><td>B only</td><td id="l11onlyB"></td><td id="l11countB"></td></tr></tbody></table></div>
+<div class="definition-item"><svg viewBox="0 0 320 165" width="100%" role="img" aria-labelledby="l11jac-title"><title id="l11jac-title">Venn diagram of unique words, showing region counts</title><defs><clipPath id="l11jclip"><circle cx="205" cy="82" r="68"/></clipPath></defs><circle cx="115" cy="82" r="68" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"/><circle cx="205" cy="82" r="68" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"/><circle cx="115" cy="82" r="68" clip-path="url(#l11jclip)" fill="#0d9488" fill-opacity=".4"/><text x="85" y="35" font-size="14" fill="currentColor">A</text><text x="227" y="35" font-size="14" fill="currentColor">B</text><g fill="currentColor" font-size="22" font-weight="bold" text-anchor="middle"><text x="88" y="88" id="l11svgA">0</text><text x="160" y="88" id="l11svgC">0</text><text x="232" y="88" id="l11svgB">0</text></g></svg><label for="l11meter">Jaccard similarity (0 to 1)</label><br><meter id="l11meter" min="0" max="1" value="0"></meter></div>
+<div class="code-block"><code id="l11textcode"></code></div><div class="lab-feedback" role="status" id="l11textout"></div></div>
             </section>
 
             <section class="lesson-section">
@@ -207,6 +230,7 @@ print(f"Similarity index: {jaccard_similarity:.2f}")</code></div>
                     <h4><i class="fas fa-bug"></i> Operator vs Method Argument Types</h4>
                     <p>Methods like <code>A.issubset([1, 2, 3])</code> accept any iterable (lists, tuples, strings). Operators like <code>A &lt;= [1, 2, 3]</code> raise a <code>TypeError</code> because both sides must be sets.</p>
                 </div>
+            <div class="pitfall-box"><h4><i class="fas fa-bug"></i> Smaller Size Does Not Mean Subset</h4><p><code>{1} &lt; {2, 3}</code> is False. All elements of the smaller set must also belong to the larger set.</p></div><div class="pitfall-box"><h4><i class="fas fa-bug"></i> Empty Union in Similarity</h4><p>When both texts contain no tokens, the union has size zero. Check for this case before dividing. Punctuation and tokenization can change the similarity score.</p></div>
             </section>
 
             <section class="lesson-section">
@@ -215,8 +239,8 @@ print(f"Similarity index: {jaccard_similarity:.2f}")</code></div>
                     <h4><i class="fas fa-graduation-cap"></i> Exam Checklist</h4>
                     <ul>
                         <li>To verify if an array has duplicates: <code>has_duplicates = len(data) != len(set(data))</code></li>
-                        <li><code>A.isdisjoint(B)</code> is significantly faster than <code>len(A &amp; B) == 0</code> because it stops at the first common element without computing the full intersection.</li>
-                        <li>For checking if string contains all vowels: <code>set("aeiou").issubset(set(user_input.lower()))</code>.</li>
+                        <li><code>A.isdisjoint(B)</code> can stop at the first common element and avoids constructing the full intersection, so it is a useful choice when only a Boolean answer is needed.</li>
+                        <li>For checking if string contains all vowels: <code>set("aeiou").<wbr>issubset(set(<wbr>user_input.lower()))</code>.</li>
                     </ul>
                 </div>
             </section>
@@ -240,6 +264,18 @@ print(f"Similarity index: {jaccard_similarity:.2f}")</code></div>
                         <p>Build an automated "Course Prerequisite Validator": define course prerequisite sets, prompt the student for completed courses, and output which courses they are eligible to enroll in.</p>
                     </div>
                 </div>
+            <h3 class="lesson-subheading">Applied Practice — Across Subject Areas</h3><div class="assessment-tasks"><div class="task-item"><span class="task-level apply">Apply</span><h4>Mathematics — Common multiples</h4><p>Create sets of positive multiples of 3 and 5 up to 30 inclusive. Print their intersection.</p><details class="compact-details"><summary>Show sample solution</summary><div class="code-block"><code>A = set(range(3, 31, 3))
+B = set(range(5, 31, 5))
+print(A &amp; B)  # {15, 30}</code></div></details></div><div class="task-item"><span class="task-level apply">Apply</span><h4>Biology — Species survey</h4><p>Two habitats contain {&quot;fox&quot;, &quot;hare&quot;, &quot;owl&quot;} and {&quot;hare&quot;, &quot;owl&quot;, &quot;deer&quot;}. Find species in both habitats and species in exactly one.</p><details class="compact-details"><summary>Show sample solution</summary><div class="code-block"><code>A = {&quot;fox&quot;, &quot;hare&quot;, &quot;owl&quot;}
+B = {&quot;hare&quot;, &quot;owl&quot;, &quot;deer&quot;}
+print(A &amp; B)  # {&quot;hare&quot;, &quot;owl&quot;}
+print(A ^ B)  # {&quot;fox&quot;, &quot;deer&quot;}</code></div></details></div><div class="task-item"><span class="task-level apply">Apply</span><h4>Education — Course prerequisites</h4><p>A course requires Math and Python. A student has completed Math and English. Check eligibility and report missing courses.</p><details class="compact-details"><summary>Show sample solution</summary><div class="code-block"><code>required = {&quot;Math&quot;, &quot;Python&quot;}
+completed = {&quot;Math&quot;, &quot;English&quot;}
+print(required &lt;= completed)  # False
+print(required - completed)   # {&quot;Python&quot;}</code></div></details></div><div class="task-item"><span class="task-level apply">Apply</span><h4>Business — Customer groups</h4><p>Store A has customers with IDs {10, 20, 30}; Store B has {20, 40}. Count all distinct customers and find IDs exclusive to Store A.</p><details class="compact-details"><summary>Show sample solution</summary><div class="code-block"><code>A = {10, 20, 30}
+B = {20, 40}
+print(len(A | B))  # 4
+print(A - B)       # {10, 30}</code></div></details></div></div><h3 class="lesson-subheading">Final Challenge — Crack the Shop Safe</h3><div class="learning-lab" id="l11quest"><p class="concept-text">Complete six missions covering Lessons 09–11. Each correct output unlocks one digit. Record the digits in mission order and open the virtual safe. Work individually or in pairs: one student traces the code, the other explains the result; swap roles after each mission.</p><div class="definition-item"><svg viewBox="0 0 340 190" width="100%" role="img" aria-labelledby="l11safe-title"><title id="l11safe-title">Virtual shop safe</title><rect x="80" y="8" width="180" height="170" rx="12" fill="#64748b"/><rect x="91" y="19" width="158" height="148" rx="7" fill="#1a1f2e"/><g id="l11safeDoor"><rect x="91" y="19" width="158" height="148" rx="7" fill="#475569" stroke="#94a3b8" stroke-width="2"/><circle cx="170" cy="70" r="28" fill="#334155" stroke="#cbd5e1" stroke-width="3"/><path d="M170 49 V91 M149 70 H191" stroke="#cbd5e1" stroke-width="3"/><circle cx="170" cy="70" r="7" fill="#94a3b8"/></g><g id="l11safeInside" visibility="hidden"><path d="M140 72 l20 20 40 -42" stroke="#5eead4" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="170" y="109" font-size="14" text-anchor="middle" fill="#5eead4" font-weight="bold">UNLOCKED</text></g><rect x="101" y="125" width="20" height="28" rx="3" fill="#0c1017" stroke="#64748b"/><text x="111" y="144" fill="#5eead4" text-anchor="middle" font-size="16" font-family="monospace" id="l11digit0">?</text><rect x="124" y="125" width="20" height="28" rx="3" fill="#0c1017" stroke="#64748b"/><text x="134" y="144" fill="#5eead4" text-anchor="middle" font-size="16" font-family="monospace" id="l11digit1">?</text><rect x="147" y="125" width="20" height="28" rx="3" fill="#0c1017" stroke="#64748b"/><text x="157" y="144" fill="#5eead4" text-anchor="middle" font-size="16" font-family="monospace" id="l11digit2">?</text><rect x="170" y="125" width="20" height="28" rx="3" fill="#0c1017" stroke="#64748b"/><text x="180" y="144" fill="#5eead4" text-anchor="middle" font-size="16" font-family="monospace" id="l11digit3">?</text><rect x="193" y="125" width="20" height="28" rx="3" fill="#0c1017" stroke="#64748b"/><text x="203" y="144" fill="#5eead4" text-anchor="middle" font-size="16" font-family="monospace" id="l11digit4">?</text><rect x="216" y="125" width="20" height="28" rx="3" fill="#0c1017" stroke="#64748b"/><text x="226" y="144" fill="#5eead4" text-anchor="middle" font-size="16" font-family="monospace" id="l11digit5">?</text></svg><p class="concept-text" id="l11progress" aria-live="polite">0 / 6 missions completed</p></div><div class="worked-example"><h4 id="l11missiontitle"></h4><p class="concept-text" id="l11missiondesc"></p><div class="code-block"><code id="l11missioncode"></code></div><label for="l11answer">Predicted output (one digit)</label><input class="lesson-control" id="l11answer" type="text" inputmode="numeric" maxlength="1" autocomplete="off"><div class="lab-options three"><button type="button" class="video-tab" id="l11check">Check answer</button><button type="button" class="video-tab" id="l11hint">Hint</button><button type="button" class="video-tab" id="l11next">Next mission</button></div><div class="lab-feedback" id="l11missionfeedback" role="status">Trace the program before checking your answer.</div><div class="video-tabs"><button type="button" class="video-tab" id="l11prev">Previous mission</button><button type="button" class="video-tab" id="l11restart">Restart challenge</button></div></div><div class="definition-item"><label for="l11safecode"><strong>Enter the six-digit safe code</strong></label><input class="lesson-control" id="l11safecode" type="text" inputmode="numeric" maxlength="6" autocomplete="off"><div class="video-tabs"><button type="button" class="video-tab" id="l11unlock">Unlock safe</button></div><div class="lab-feedback" id="l11safefeedback" role="status">Complete all six missions first.</div></div></div>
             </section>
 
             <section class="lesson-section">
@@ -250,7 +286,7 @@ print(f"Similarity index: {jaccard_similarity:.2f}")</code></div>
                 </div>
                 <div class="quiz-item">
                     <div class="quiz-question">2. What does <code>{1, 2} &lt; {1, 2}</code> evaluate to?</div>
-                    <div class="quiz-answer" data-answer="False — strictly smaller (proper subset) requires len(A) < len(B).">Click to reveal answer</div>
+                    <div class="quiz-answer" data-answer="False — a proper subset requires every element of A to belong to B and A to differ from B.">Click to reveal answer</div>
                 </div>
                 <div class="quiz-item">
                     <div class="quiz-question">3. What will <code>{10, 20}.isdisjoint({30, 40})</code> return?</div>
@@ -285,7 +321,139 @@ print(f"Similarity index: {jaccard_similarity:.2f}")</code></div>
     <script src="/js/sidebar.js"></script>
     <script src="/js/app.js"></script>
     <script src="/js/lesson.js"></script>
+    <script>
+
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const text = (id, value) => { $(id).textContent = value; };
+  const listen = (id, event, fn) => $(id).addEventListener(event, fn);
+  const selected = name => Array.from(document.querySelectorAll('input[name="' + name + '"]:checked'), el => el.value);
+  const setSelected = (name, values) => document.querySelectorAll('input[name="' + name + '"]').forEach(el => { el.checked = values.includes(el.value); });
+  const difference = (a,b) => a.filter(x => !b.includes(x));
+  const intersection = (a,b) => a.filter(x => b.includes(x));
+  const unique = a => [...new Set(a)];
+  const union = (a,b) => unique([...a,...b]);
+  const pyString = s => JSON.stringify(s);
+  const pySet = a => a.length ? '{' + a.map(pyString).join(', ') + '}' : 'set()';
+  const bool = b => b ? 'True' : 'False';
+  const feedback = (id,msg,status) => {
+    const el = $(id); el.textContent = msg;
+    el.classList.toggle('correct', status === true);
+    el.classList.toggle('wrong', status === false);
+  };
+
+  // Lab 1: subset, difference and superset
+  const access = () => {
+    const req = selected('l11req'), usr = selected('l11usr'), missing = difference(req,usr), granted = !missing.length;
+    text('l11accesscode', 'required = ' + pySet(req) + '\nuser = ' + pySet(usr) +
+      '\n\nprint(required <= user)\nprint(required - user)\nprint(user.issuperset(required))');
+    feedback('l11accessout', 'Output:\n' + bool(granted) + '\n' + pySet(missing) + '\n' + bool(granted) + '\n\n' +
+      (granted ? 'ACCESS GRANTED — all required permissions are present.' : 'ACCESS DENIED — missing: ' + missing.join(', ')) +
+      (!req.length ? '\nAn empty set is a subset of every set.' : ''), granted);
+  };
+  document.querySelectorAll('#l11access input').forEach(el => el.addEventListener('change', access));
+  const standard = () => { setSelected('l11usr',['read','write','comment','share']); access(); };
+  listen('l11standard','click',standard);
+  listen('l11admin','click',() => {setSelected('l11usr',['read','write','delete','export','manage_users']); access();});
+  listen('l11accessreset','click',() => {setSelected('l11req',['read','write','delete']); standard();});
+  access();
+
+  // Lab 2: fixed shared resource scheduling
+  const schedule = () => {
+    const a = selected('l11schedA'), b = selected('l11schedB'), common = intersection(a,b);
+    text('l11schedcode','A = ' + pySet(a) + '\nB = ' + pySet(b) + '\n\nprint(A.isdisjoint(B))\nprint(A & B)');
+    feedback('l11schedout','Output:\n' + bool(!common.length) + '\n' + pySet(common) + '\n\n' +
+      (common.length ? common.length + ' conflicting slot(s): ' + common.join(', ') : 'No shared room booking slots.'), !common.length);
+    document.querySelectorAll('#l11sched tbody tr').forEach(row => {
+      const inputs = row.querySelectorAll('input'); row.classList.toggle('lesson-highlight-primary',inputs[0].checked && inputs[1].checked);
+    });
+  };
+  document.querySelectorAll('#l11sched input').forEach(el => el.addEventListener('change', schedule));
+  listen('l11schedreset','click',() => {setSelected('l11schedA',['Mon-09:00','Tue-14:00','Wed-14:00']);setSelected('l11schedB',['Tue-09:00','Tue-14:00','Fri-12:00']);schedule();});
+  schedule();
+
+  // Lab 3: lowercase whitespace-separated tokens. No arbitrary code execution.
+  // Python str.split() whitespace set, including ASCII control separators.
+  const whitespace = /[\u0009-\u000d\u001c-\u0020\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+/u;
+  const tokens = str => unique(str.toLowerCase().split(whitespace).filter(Boolean)).sort();
+  const similarity = () => {
+    const ta = $('l11textA').value, tb = $('l11textB').value;
+    const a = tokens(ta), b = tokens(tb), common = intersection(a,b), all = union(a,b);
+    const aOnly = difference(a,b), bOnly = difference(b,a);
+    [['l11onlyA',aOnly],['l11common',common],['l11onlyB',bOnly]].forEach(([id,arr]) => text(id, arr.length ? arr.join(', ') : '∅'));
+    [['l11countA','l11svgA',aOnly],['l11countCommon','l11svgC',common],['l11countB','l11svgB',bOnly]].forEach(([id,svg,arr]) => {text(id,arr.length);text(svg,arr.length);});
+    const ratio = all.length ? common.length / all.length : null;
+    $('l11meter').hidden = ratio === null; $('l11meter').value = ratio ?? 0;
+    text('l11textcode','text_a = ' + pyString(ta) + '\ntext_b = ' + pyString(tb) +
+      '\nA = set(text_a.lower().split())\nB = set(text_b.lower().split())\nU = A | B\nif U:\n    print(len(A & B) / len(U))\nelse:\n    print("Undefined")');
+    feedback('l11textout','Intersection size = ' + common.length + '\nUnion size = ' + all.length + '\n' +
+      (ratio === null ? 'Similarity undefined: division by zero would occur.' :
+       'J(A, B) = ' + common.length + ' / ' + all.length + ' = ' + ratio.toFixed(3) + ' (' + (100*ratio).toFixed(1) + '%)') +
+      '\n\nA word-overlap score is not a plagiarism verdict.', null);
+  };
+  const setTexts = (a,b) => { $('l11textA').value = a; $('l11textB').value = b; similarity(); };
+  ['l11textA','l11textB'].forEach(id => listen(id,'input',similarity));
+  listen('l11identical','click',() => setTexts('python set python','set python'));
+  listen('l11disjoint','click',() => setTexts('math science','art music'));
+  listen('l11empty','click',() => setTexts('',''));
+  listen('l11textreset','click',() => setTexts('algorithm complexity efficiency runtime memory space','runtime latency throughput memory bandwidth'));
+  similarity();
+
+  const missions = [["Unique inventory", "A delivery contains repeated product IDs. Count the unique IDs.", "stock = set([\"P1\", \"P2\", \"P1\", \"P3\", \"P4\"])\nprint(len(stock))", 4, "Duplicates are removed, so P1, P2, P3 and P4 remain.", "A set contains each distinct element once."], ["Stock update", "Update the stock before counting the remaining products.", "stock = {\"pen\", \"book\", \"ruler\"}\nstock.add(\"pen\")\nstock.add(\"bag\")\nstock.remove(\"book\")\nstock.discard(\"pencil\")\nprint(len(stock))", 3, "Adding pen changes nothing; bag is added; book is removed; discarding a missing element changes nothing.", "Trace the number of elements after each line."], ["Merge suppliers", "Find how many different products the two suppliers offer together.", "A = {\"A\", \"B\", \"C\", \"D\"}\nB = {\"C\", \"D\", \"E\", \"F\"}\nprint(len(A | B))", 6, "Union includes A, B, C, D, E and F.", "Union includes all unique elements from both sets."], ["Common products", "Count products available from both suppliers.", "A = {\"tea\", \"milk\", \"bread\"}\nB = {\"milk\", \"bread\", \"rice\"}\nprint(len(A & B))", 2, "Only milk and bread are in both sets.", "Intersection selects common elements."], ["Exclusive products", "Count products offered by exactly one supplier.", "A = {1, 2, 3, 4}\nB = {3, 4, 5}\nprint(len(A - B) + len(B - A))", 3, "A - B is {1, 2}; B - A is {5}. Their sizes sum to 3, the size of A ^ B.", "Find A - B and B - A separately."], ["Security check", "The safe grants access only if all required permissions are present. Determine the printed digit.", "required = {\"read\", \"write\", \"delete\"}\nuser = {\"read\", \"delete\", \"share\"}\nif required <= user:\n    print(8)\nelse:\n    print(len(required - user))", 1, "The user lacks write, so the condition is False and one missing permission is counted.", "Check whether required is a subset of user."]];
+  let current = 0, solved = new Set(), opened = false, anim = null;
+  const updateProgress = () => {
+    missions.forEach((m,i) => text('l11digit'+i, solved.has(i) ? m[3] : '?'));
+    text('l11progress', solved.size + ' / ' + missions.length + ' missions completed');
+    $('l11unlock').disabled = solved.size !== missions.length || opened;
+    $('l11safecode').disabled = opened;
+  };
+  const showMission = () => {
+    const m = missions[current];
+    text('l11missiontitle','Mission ' + (current+1) + ' / ' + missions.length + ' — ' + m[0]);
+    text('l11missiondesc',m[1]); text('l11missioncode',m[2]);
+    $('l11answer').value = solved.has(current) ? String(m[3]) : '';
+    $('l11answer').disabled = solved.has(current);
+    $('l11check').disabled = solved.has(current);
+    $('l11prev').disabled = current === 0;
+    $('l11next').disabled = current === missions.length-1 || !solved.has(current);
+    feedback('l11missionfeedback',solved.has(current) ? 'Correct! Digit unlocked: '+m[3]+'.\n'+m[4] : 'Trace the program and enter its output.',solved.has(current)?true:null);
+    updateProgress();
+  };
+  const check = () => {
+    if(solved.has(current)) return;
+    const answer = $('l11answer').value.trim(), m = missions[current];
+    if(!/^[0-9]$/.test(answer)) {feedback('l11missionfeedback','Enter one digit (0–9).',false); return;}
+    if(answer !== String(m[3])) {feedback('l11missionfeedback','Not quite. Recheck each operation or use the hint.',false);return;}
+    solved.add(current);showMission();
+    if(solved.size === missions.length) feedback('l11safefeedback','All digits unlocked. Enter the six-digit code in mission order.',null);
+  };
+  listen('l11check','click',check);
+  listen('l11answer','keydown',event=>{if(event.key==='Enter'){event.preventDefault();check();}});
+  listen('l11hint','click',()=>{const m=missions[current];feedback('l11missionfeedback',solved.has(current)?m[4]:'Hint: '+m[5],null);});
+  listen('l11prev','click',()=>{if(current>0){current--;showMission();}});
+  listen('l11next','click',()=>{if(solved.has(current)&&current<missions.length-1){current++;showMission();}});
+  const unlock = () => {
+    if(opened || solved.size !== missions.length) return;
+    if($('l11safecode').value.trim() !== missions.map(m=>m[3]).join('')) {
+      feedback('l11safefeedback','Incorrect code. Read the unlocked digits from left to right.',false);return;
+    }
+    opened=true;
+    $('l11safeDoor').setAttribute('visibility','hidden');
+    $('l11safeInside').setAttribute('visibility','visible');
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && typeof $('l11safeInside').animate==='function'){
+      anim=$('l11safeInside').animate([{opacity:0},{opacity:1}],{duration:650});
+    }
+    feedback('l11safefeedback','SAFE UNLOCKED! All six missions completed. You have practised set creation, methods, operations and comparison.',true);
+    updateProgress();
+  };
+  listen('l11unlock','click',unlock);
+  listen('l11safecode','keydown',event=>{if(event.key==='Enter'){event.preventDefault();unlock();}});
+  listen('l11restart','click',()=>{if(anim)anim.cancel();current=0;solved=new Set();opened=false;$('l11safeDoor').setAttribute('visibility','visible');$('l11safeInside').setAttribute('visibility','hidden');$('l11safecode').value='';feedback('l11safefeedback','Complete all six missions first.',null);showMission();});
+  showMission();
+})();
+
+    </script>
 </body>
 
 </html>
-
