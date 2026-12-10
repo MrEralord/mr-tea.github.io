@@ -1482,11 +1482,12 @@
 
 
 
-.quiz-answer {
+.quiz-answer,
+.lesson-self-check > summary {
 
     font-size: 0.88rem;
 
-    color: transparent;
+
 
     cursor: pointer;
 
@@ -1505,6 +1506,8 @@
 }
 
 
+
+.quiz-answer { color: transparent; }
 
 .quiz-answer::before {
 
@@ -1532,7 +1535,8 @@
 
 
 
-.quiz-answer:hover {
+.quiz-answer:hover,
+.lesson-self-check > summary:hover {
 
     background: var(--bg-code);
 
@@ -2355,24 +2359,50 @@ details.compact-details>summary:focus-visible {
         grid-template-columns: 1fr;
     }
 }
-/* Native disclosure controls used by the relational databases lesson. */
-.lesson-self-check,
+/* Native self-check disclosure uses the same compact surface as .quiz-answer. */
+.lesson-self-check > summary {
+    display: block;
+    list-style: none;
+    color: var(--text-muted);
+}
+.lesson-self-check > summary::-webkit-details-marker { display: none; }
+.quiz-reveal-label {
+    font-size: 0.82rem;
+    font-style: italic;
+}
+.quiz-hide-label,
+.lesson-self-check[open] .quiz-reveal-icon,
+.lesson-self-check[open] .quiz-reveal-label { display: none; }
+.lesson-self-check[open] .quiz-hide-label { display: inline; }
+.lesson-self-check[open] {
+    background: rgba(13, 148, 136, 0.08);
+    border-radius: var(--radius-sm);
+}
+.lesson-self-check[open] > summary {
+    background: transparent;
+    color: var(--clr-tea);
+}
+.quiz-reveal-content {
+    padding: 0 var(--space-sm) var(--space-sm);
+    font-size: 0.88rem;
+    color: var(--text-primary);
+}
+.quiz-reveal-content > :last-child { margin-bottom: 0; }
+
+/* Standalone optional content is not a self-check answer. */
 .lesson-optional {
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     background: var(--bg-card);
     padding: var(--space-md);
 }
-.lesson-self-check > summary,
 .lesson-optional > summary {
     cursor: pointer;
     color: var(--clr-tea);
     font-weight: 600;
+    font-size: 1.1rem;
 }
-.lesson-optional > summary { font-size: 1.1rem; }
-.lesson-self-check[open] > summary,
 .lesson-optional[open] > summary { margin-bottom: var(--space-md); }
-.lesson-self-check p { color: var(--text-primary); }
 .lesson-exam-marking ul { padding-left: 1.4rem; }
 .lesson-exam-marking li + li { margin-top: var(--space-xs); }
 .lesson-self-check > summary:focus-visible,
