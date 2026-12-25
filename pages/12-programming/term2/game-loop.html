@@ -1651,7 +1651,31 @@ screen.blit(fps_text, (10, 10))</code></div>
                     <!-- =========================================================
      GRADED TASKS
      ========================================================= -->
-                    <section class="lesson-section" id="practice">
+                    
+<section class="lesson-section" id="skill-check"><h2 class="lesson-section-title"><i class="fas fa-puzzle-piece"></i> Predict, Complete and Debug</h2>
+<div class="lesson-lab"><h4>1 · Which values are printed?</h4><div class="code-block"><code>count = 0
+running = True
+while running:
+    count += 1
+    if count == 3:
+        running = False
+    print(count)</code></div>
+ <div class="lesson-lab-options three"><button class="lesson-lab-btn" type="button" data-pick="0">1, 2</button><button class="lesson-lab-btn" type="button" data-pick="1">1, 2, 3, 4</button><button class="lesson-lab-btn" type="button" data-pick="2">1, 2, 3</button></div><div class="lesson-lab-feedback" aria-live="polite">Choose one answer.</div>
+ <h4>2 · Complete the code</h4><div class="code-block"><code>for event in pygame.event.____():</code></div><form><label>Missing token <input required autocomplete="off" spellcheck="false" style="max-width:100%;padding:.5rem;font:inherit" aria-label="Missing token"></label> <button class="lesson-lab-btn">Check</button></form><div class="lesson-lab-feedback" aria-live="polite">Enter only the missing part. Python is case-sensitive.</div>
+ <details class="lesson-exam-marking"><summary>Show completed line</summary><div><div class="code-block"><code>for event in pygame.event.get():</code></div></div></details><h4>3 · Find the fault</h4><p>Why does rendering depend on input?</p><div class="code-block"><code>while running:
+    for event in pygame.event.get():
+        screen.fill(&quot;navy&quot;)
+        pygame.display.flip()</code></div><details class="lesson-exam-marking"><summary>Explain and repair</summary><div>With an empty queue the display never refreshes. Move fill and flip one indentation level left and handle QUIT in the event loop.</div></details></div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('skill-check'), boxes=root.querySelectorAll('.lesson-lab-feedback');
+ function feedback(n,ok,msg){boxes[n].className='lesson-lab-feedback '+(ok?'correct':'wrong');boxes[n].textContent=msg}
+ root.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+ const ok=Number(b.dataset.pick)===2;feedback(0,ok,ok?"Correct. The loop condition is tested at the start of the next iteration. The final print still runs.":"Try again. Trace each statement in order.")});
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();const ok=root.querySelector('input').value.trim()==="get";feedback(1,ok,ok?"Correct. Retrieve the queued events.":"Try again. Retrieve the queued events.")};
+})();
+</script><section class="lesson-section" id="practice">
                         <h2 class="lesson-section-title">
                             <i class="fas fa-tasks"></i> Graded Tasks
                         </h2>
@@ -1728,33 +1752,72 @@ screen.blit(fps_text, (10, 10))</code></div>
                     <!-- =========================================================
      EXAM PRACTICE
      ========================================================= -->
-                    <section class="lesson-section">
+                    
+<section class="lesson-section" id="mission"><h2 class="lesson-section-title"><i class="fas fa-rocket"></i> Mars Research Mission · 2/5</h2>
+<div class="worked-example"><h4>Mission loop · 10 marks</h4><p>Replace the waiting loop with a continuous loop. Clear the screen to RGB (16, 27, 48), present the frame and cap the rate at 60 FPS.</p><p><strong>Test your program.</strong> Leave the mouse still. The background should appear immediately and the close button should work.</p><p>Use Python 3 with PyGame 2. The starter includes the previous stage where needed.</p>
+<button type="button" class="lesson-lab-btn" data-py="starter">Download starter .py</button>
+<details class="lesson-exam-marking"><summary>Hint</summary><div>Process the event queue even if the scene is static.</div></details><details class="lesson-exam-marking"><summary>Assessment criteria · 2 marks each</summary><div><ol><li>Create a clock and running flag</li><li>Process queued events</li><li>Handle QUIT and clean up</li><li>Clear and present every frame</li><li>Limit the frame rate once per iteration</li></ol><p>For each criterion award 2 for correct behaviour, 1 for a partially working implementation and 0 if absent or incorrect throughout.</p></div></details>
+<details class="lesson-exam-marking"><summary>View starter code</summary><div><div id="mars-starter"><div class="code-block"><code># Replace the waiting loop with a continuous loop. Clear the screen to RGB (16, 27, 48), present the frame and cap the rate at 60 FPS.
+import pygame
+
+pygame.init()
+WIDTH, HEIGHT = 640, 360
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption(&quot;Mars Research Mission&quot;)
+
+# This supplied loop keeps the window open for inspection.
+while pygame.event.wait().type != pygame.QUIT:
+    pass
+pygame.quit()
+</code></div></div></div></details>
+<details class="lesson-exam-marking"><summary>Compare with a working solution</summary><div><div id="mars-solution"><div class="code-block"><code>import pygame
+
+pygame.init()
+WIDTH, HEIGHT = 640, 360
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption(&quot;Mars Research Mission&quot;)
+clock = pygame.time.Clock()
+
+running = True
+while running:
+    dt = clock.tick(60) / 1000
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+    screen.fill((16, 27, 48))
+    pygame.display.flip()
+
+pygame.quit()
+</code></div></div><button class="lesson-lab-btn" type="button" data-py="solution">Download solution .py</button></div></details></div>
+</section>
+<script>
+document.querySelectorAll('#mission [data-py]').forEach(b=>b.onclick=()=>{
+ const name=b.dataset.py,src=document.querySelector('#mission #mars-'+name+' code').textContent;
+ const url=URL.createObjectURL(new Blob([src],{type:'text/plain'}));
+ const a=document.createElement('a');a.href=url;a.download='mars-02-'+name+'.py';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+});
+</script><section class="lesson-section">
                         <h2 class="lesson-section-title">
-                            <i class="fas fa-graduation-cap"></i> Exam Practice
-                        </h2>
+                            <i class="fas fa-graduation-cap"></i> Exam Practice · 10 marks</h2>
 
                         <div class="quiz-item">
                             <p class="quiz-question">
-                                Q1: Complete the missing code. [5]
+                                Q1: Complete the three blanks. [3]
                             </p>
 
                             <div class="code-block"><code>running = True
 
-while ______:
+while running:
     for event in pygame.event._____():
         if event.type == pygame._____:
             running = False
 
     pygame.display._____()
-    clock._____(60)</code></div>
+    clock.tick(60)</code></div>
 
                             <details class="lesson-exam-marking">
                                 <summary>Reveal marking points</summary>
-                                <div>while running:
-                                    pygame.event.get()
-                                    pygame.QUIT
-                                    pygame.display.flip()
-                                    clock.tick(60)</div>
+                                <div>One mark each for <code>get</code>, <code>QUIT</code> and <code>flip</code>. Accept <code>update</code> for a software display.</div>
                             </details>
                         </div>
 
@@ -2588,6 +2651,12 @@ pygame.display.flip()`,
     <script src="/js/app.js"></script>
     <script src="/js/lesson.js"></script>
 
-</body>
+<script>
+document.querySelectorAll('.quiz-answer').forEach(el=>{
+ el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-expanded','false');
+ el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};
+ el.addEventListener('click',()=>queueMicrotask(()=>{const open=el.classList.contains('revealed');el.setAttribute('aria-expanded',open);if(!open)el.textContent='Click to reveal answer'}));
+});
+</script></body>
 
 </html>

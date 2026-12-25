@@ -891,7 +891,7 @@ pygame.init()</code></div>
                                     class="lesson-choice-btn setup-error-choice" data-error="call"
                                     type="button">Function not called</button><button
                                     class="lesson-choice-btn setup-error-choice" data-error="type" type="button">Wrong
-                                    value/type</button></div>
+                                    value, order or type</button></div>
                             <div id="setupErrorFeedback" class="lesson-lab-feedback">Identify the main setup mistake.
                             </div>
                             <div class="lesson-lab-footer"><span id="setupErrorProgress"></span><button
@@ -965,7 +965,24 @@ pygame.quit()</code></div>
                                 processing events; that is the focus of the next lesson.</p>
                         </div>
                     </section>
-                    <section class="lesson-section" id="practice">
+                    
+<section class="lesson-section" id="skill-check"><h2 class="lesson-section-title"><i class="fas fa-puzzle-piece"></i> Predict, Complete and Debug</h2>
+<div class="lesson-lab"><h4>1 · Which window opens?</h4><div class="code-block"><code>screen = pygame.display.set_mode((360, 640))
+pygame.display.set_caption(&quot;Station 7&quot;)</code></div>
+ <div class="lesson-lab-options three"><button class="lesson-lab-btn" type="button" data-pick="0">Landscape, 640 × 360</button><button class="lesson-lab-btn" type="button" data-pick="1">Portrait, 360 × 640</button><button class="lesson-lab-btn" type="button" data-pick="2">Square, 360 × 360</button></div><div class="lesson-lab-feedback" aria-live="polite">Choose one answer.</div>
+ <h4>2 · Complete the code</h4><div class="code-block"><code>screen = pygame.display.____((640, 360))</code></div><form><label>Missing token <input required autocomplete="off" spellcheck="false" style="max-width:100%;padding:.5rem;font:inherit" aria-label="Missing token"></label> <button class="lesson-lab-btn">Check</button></form><div class="lesson-lab-feedback" aria-live="polite">Enter only the missing part. Python is case-sensitive.</div>
+ <details class="lesson-exam-marking"><summary>Show completed line</summary><div><div class="code-block"><code>screen = pygame.display.set_mode((640, 360))</code></div></div></details><h4>3 · Find the fault</h4><p>Which line fails to initialise the modules?</p><div class="code-block"><code>pygame.init
+screen = pygame.display.set_mode((640, 360))</code></div><details class="lesson-exam-marking"><summary>Explain and repair</summary><div>The first line only references a function. Call pygame.init() to initialise the imported modules.</div></details></div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('skill-check'), boxes=root.querySelectorAll('.lesson-lab-feedback');
+ function feedback(n,ok,msg){boxes[n].className='lesson-lab-feedback '+(ok?'correct':'wrong');boxes[n].textContent=msg}
+ root.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+ const ok=Number(b.dataset.pick)===1;feedback(0,ok,ok?"Correct. The first value is width. The larger height gives a portrait window.":"Try again. Trace each statement in order.")});
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();const ok=root.querySelector('input').value.trim()==="set_mode";feedback(1,ok,ok?"Correct. Use the display function that returns a Surface.":"Try again. Use the display function that returns a Surface.")};
+})();
+</script><section class="lesson-section" id="practice">
                         <h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Graded Tasks</h2>
                         <div class="assessment-tasks">
                             <div class="task-item"><span class="task-level remember">Remember</span>
@@ -1002,8 +1019,41 @@ pygame.quit()</code></div>
                             </div>
                         </div>
                     </section>
-                    <section class="lesson-section">
-                        <h2 class="lesson-section-title"><i class="fas fa-graduation-cap"></i> Exam Practice</h2>
+                    
+<section class="lesson-section" id="mission"><h2 class="lesson-section-title"><i class="fas fa-rocket"></i> Mars Research Mission · 1/5</h2>
+<div class="worked-example"><h4>Mission window · 10 marks</h4><p>Create a 640 × 360 window titled Mars Research Mission. Use the supplied event loop to keep it open.</p><p><strong>Test your program.</strong> Verify a landscape window, then close it with the window controls.</p><p>Use Python 3 with PyGame 2. The starter includes the previous stage where needed.</p>
+<button type="button" class="lesson-lab-btn" data-py="starter">Download starter .py</button>
+<details class="lesson-exam-marking"><summary>Hint</summary><div>Check the order of width and height.</div></details><details class="lesson-exam-marking"><summary>Assessment criteria · 2 marks each</summary><div><ol><li>Import and initialise PyGame</li><li>Store width and height as named integers</li><li>Create the display Surface with the correct dimensions</li><li>Set the exact caption</li><li>Keep the window open and allow it to close</li></ol><p>For each criterion award 2 for correct behaviour, 1 for a partially working implementation and 0 if absent or incorrect throughout.</p></div></details>
+<details class="lesson-exam-marking"><summary>View starter code</summary><div><div id="mars-starter"><div class="code-block"><code># Create a 640 × 360 window titled Mars Research Mission. Use the supplied event loop to keep it open.
+import pygame
+
+# TODO: initialise pygame, create the window and set its caption.
+# Paste your setup above this supplied loop.
+while pygame.event.wait().type != pygame.QUIT:
+    pass
+pygame.quit()
+</code></div></div></div></details>
+<details class="lesson-exam-marking"><summary>Compare with a working solution</summary><div><div id="mars-solution"><div class="code-block"><code>import pygame
+
+pygame.init()
+WIDTH, HEIGHT = 640, 360
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption(&quot;Mars Research Mission&quot;)
+
+# This supplied loop keeps the window open for inspection.
+while pygame.event.wait().type != pygame.QUIT:
+    pass
+pygame.quit()
+</code></div></div><button class="lesson-lab-btn" type="button" data-py="solution">Download solution .py</button></div></details></div>
+</section>
+<script>
+document.querySelectorAll('#mission [data-py]').forEach(b=>b.onclick=()=>{
+ const name=b.dataset.py,src=document.querySelector('#mission #mars-'+name+' code').textContent;
+ const url=URL.createObjectURL(new Blob([src],{type:'text/plain'}));
+ const a=document.createElement('a');a.href=url;a.download='mars-01-'+name+'.py';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+});
+</script><section class="lesson-section">
+                        <h2 class="lesson-section-title"><i class="fas fa-graduation-cap"></i> Exam Practice · 10 marks</h2>
                         <div class="quiz-item">
                             <p class="quiz-question">Q1: Complete the statement to create an 800 × 600 display Surface.
                                 [2]</p>
@@ -1039,7 +1089,7 @@ pygame.quit()</code></div>
                                 <div>pygame.display.set_caption("Robot Arena")</div>
                             </details>
                         </div>
-                    </section>
+                    <div class="quiz-item"><p class="quiz-question">Q5. A classmate writes pygame.init and uses (360, 640) for a landscape 640 × 360 window. Correct both lines and explain the size order. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Call pygame.init().</li><li>Use screen = pygame.display.set_mode((640, 360)).</li><li>The first number is width and the second is height.</li></ol></div></details></div></section>
                     <section class="lesson-section">
                         <h2 class="lesson-section-title"><i class="fas fa-check-circle"></i> Self-Check Quiz</h2>
                         <div class="lesson-quiz-progress"><span>Eight quick checks</span><span>Click each answer to
@@ -1106,7 +1156,7 @@ pygame.quit()</code></div>
     </footer>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            const bw = document.getElementById("builderWidth"), bh = document.getElementById("builderHeight"), bt = document.getElementById("builderTitle"), win = document.getElementById("builderWindow"), tp = document.getElementById("builderTitlePreview"), sp = document.getElementById("builderSizePreview"), bc = document.getElementById("builderCode"); function clamp(v, min, max) { return Math.min(max, Math.max(min, v)) } function renderBuilder() { const w = clamp(Number(bw.value) || 800, 200, 1600), h = clamp(Number(bh.value) || 600, 150, 1000), title = bt.value.trim() || "PyGame Window"; bw.value = w; bh.value = h; win.style.width = clamp(48 + (w / h - 1) * 22, 48, 94) + "%"; win.style.aspectRatio = `${w} / ${h}`; tp.textContent = title; sp.textContent = `${w} × ${h}`; const safe = title.replace(/\\/g, "\\\\").replace(/\"/g, '\\\"'); bc.textContent = `import pygame\n\npygame.init()\n\nWIDTH = ${w}\nHEIGHT = ${h}\n\nscreen = pygame.display.set_mode((WIDTH, HEIGHT))\npygame.display.set_caption("${safe}")` } [bw, bh, bt].forEach(i => i.addEventListener("input", renderBuilder)); document.querySelectorAll(".builder-preset").forEach(b => b.addEventListener("click", () => { bw.value = b.dataset.width; bh.value = b.dataset.height; bt.value = b.dataset.title; renderBuilder() })); renderBuilder();
+            const bw = document.getElementById("builderWidth"), bh = document.getElementById("builderHeight"), bt = document.getElementById("builderTitle"), win = document.getElementById("builderWindow"), tp = document.getElementById("builderTitlePreview"), sp = document.getElementById("builderSizePreview"), bc = document.getElementById("builderCode"); function clamp(v, min, max) { return Math.min(max, Math.max(min, v)) } function renderBuilder(ev) { const w = Math.round(clamp(Number(bw.value) || 800, 200, 1600)), h = Math.round(clamp(Number(bh.value) || 600, 150, 1000)), title = bt.value.trim() || "PyGame Window";  if(!ev || ev.type!=="input"){bw.value=w;bh.value=h} win.style.width = clamp(48 + (w / h - 1) * 22, 48, 94) + "%"; win.style.aspectRatio = `${w} / ${h}`; tp.textContent = title; sp.textContent = `${w} × ${h}`; const safe = title.replace(/\\/g, "\\\\").replace(/\"/g, '\\\"'); bc.textContent = `import pygame\n\npygame.init()\n\nWIDTH = ${w}\nHEIGHT = ${h}\n\nscreen = pygame.display.set_mode((WIDTH, HEIGHT))\npygame.display.set_caption("${safe}")` } [bw,bh].forEach(el=>el.addEventListener("change",renderBuilder)); [bw, bh, bt].forEach(i => i.addEventListener("input", renderBuilder)); document.querySelectorAll(".builder-preset").forEach(b => b.addEventListener("click", () => { bw.value = b.dataset.width; bh.value = b.dataset.height; bt.value = b.dataset.title; renderBuilder() })); renderBuilder();
             const info = { 1: ["Line 1 — Import PyGame", "<code>import pygame</code> connects the package to this program. After importing it, modules can be accessed with dot notation such as <code>pygame.display</code>."], 2: ["Line 2 — Initialise", "<code>pygame.init()</code> initialises the imported PyGame modules. It is the standard high-level beginner setup call."], 3: ["Line 3 — Width", "<code>WIDTH = 800</code> stores the horizontal size in pixels."], 4: ["Line 4 — Height", "<code>HEIGHT = 600</code> stores the vertical size in pixels. The final size uses <code>(width, height)</code>."], 5: ["Line 5 — Create the Display Surface", "<code>pygame.display.set_mode((WIDTH, HEIGHT))</code> creates the window/display mode and returns the main <code>Surface</code>, stored in <code>screen</code>."], 6: ["Line 6 — Set the Caption", "<code>pygame.display.set_caption(...)</code> changes the title shown in the window title bar."] }; const lines = document.querySelectorAll(".clickable-line"), ct = document.getElementById("codeExplanationTitle"), cx = document.getElementById("codeExplanationText"); lines.forEach(l => l.addEventListener("click", () => { lines.forEach(x => x.classList.remove("active")); l.classList.add("active"); const d = info[l.dataset.codeLine]; ct.textContent = d[0]; cx.innerHTML = d[1] }));
             const errors = [{ code: 'screen = pygame.display.set_mode(800, 600)', answer: 'parentheses', why: 'set_mode() expects one size pair. Use pygame.display.set_mode((800, 600)).' }, { code: 'pygame.display.set_caption(My Game)', answer: 'quotes', why: 'The caption must be a string: pygame.display.set_caption("My Game").' }, { code: 'pygame.init', answer: 'call', why: 'This refers to the function but does not call it. Use pygame.init().' }, { code: 'screen = pygame.display.set_mode(("800", "600"))', answer: 'type', why: 'Window dimensions should be integers, not strings: (800, 600).' }, { code: 'WIDTH = 800\nHEIGHT = 600\nscreen = pygame.display.set_mode((HEIGHT, WIDTH))', answer: 'type', why: 'The values are valid integers, but they are passed in the wrong order for the intended 800×600 window: use (WIDTH, HEIGHT).' }]; let ei = 0; const ec = document.getElementById("setupErrorCode"), ef = document.getElementById("setupErrorFeedback"), ep = document.getElementById("setupErrorProgress"), choices = document.querySelectorAll(".setup-error-choice"); function loadError() { const x = errors[ei]; ec.textContent = x.code; ef.className = "lesson-lab-feedback"; ef.textContent = "Identify the main setup mistake."; ep.textContent = `Example ${ei + 1} of ${errors.length}`; choices.forEach(b => b.classList.remove("active")) } choices.forEach(b => b.addEventListener("click", () => { const x = errors[ei], ok = b.dataset.error === x.answer; choices.forEach(z => z.classList.remove("active")); b.classList.add("active"); ef.className = `lesson-lab-feedback ${ok ? "correct" : "wrong"}`; ef.innerHTML = `<strong>${ok ? "Correct." : "Not quite."}</strong><br>${x.why}` })); document.getElementById("nextSetupError").addEventListener("click", () => { ei = (ei + 1) % errors.length; loadError() }); loadError();
             const ex = { basic: { title: 'Basic Window', description: 'A minimal setup for the assessed learning objective: import, initialise, create the display Surface and set the caption.', titlebar: 'My First Game', size: '800 × 600', code: 'import pygame\n\npygame.init()\n\nscreen = pygame.display.set_mode((800, 600))\npygame.display.set_caption("My First Game")' }, constants: { title: 'Named Width & Height', description: 'Named constants make the size easier to reuse and change throughout a larger game.', titlebar: 'NIS Arcade', size: '900 × 500', code: 'import pygame\n\npygame.init()\n\nWIDTH = 900\nHEIGHT = 500\n\nscreen = pygame.display.set_mode((WIDTH, HEIGHT))\npygame.display.set_caption("NIS Arcade")' }, resizable: { title: 'Extension — Resizable Window', description: 'The optional pygame.RESIZABLE flag requests a window that the user can resize. Flags are an extension beyond the basic LO.', titlebar: 'Resizable Game', size: '800 × 600 · RESIZABLE', code: 'import pygame\n\npygame.init()\n\nscreen = pygame.display.set_mode(\n    (800, 600),\n    pygame.RESIZABLE\n)\n\npygame.display.set_caption("Resizable Game")' } }; const tabs = document.querySelectorAll("[data-example]"), wt = document.getElementById("workedTitle"), wd = document.getElementById("workedDescription"), wp = document.getElementById("workedPreview"), wc = document.getElementById("workedCode"); function showEx(k) { const x = ex[k]; wt.textContent = x.title; wd.textContent = x.description; wc.textContent = x.code; wp.innerHTML = `<div class="worked-preview"><div class="worked-mini-window"><div class="worked-mini-screen"><div class="worked-mini-title">${x.titlebar}</div><div class="worked-mini-body">${x.size}</div></div></div><div class="worked-note"><p>The visible operating-system window is backed by the display <strong>Surface</strong> returned by <code>pygame.display.set_mode()</code>. Later lessons will draw and update content on that Surface.</p></div></div>`; tabs.forEach(b => b.classList.toggle("active", b.dataset.example === k)) } tabs.forEach(b => b.addEventListener("click", () => showEx(b.dataset.example))); showEx("basic");
@@ -1115,6 +1165,12 @@ pygame.quit()</code></div>
     <script src="/js/sidebar.js"></script>
     <script src="/js/app.js"></script>
     <script src="/js/lesson.js"></script>
-</body>
+<script>
+document.querySelectorAll('.quiz-answer').forEach(el=>{
+ el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-expanded','false');
+ el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};
+ el.addEventListener('click',()=>queueMicrotask(()=>{const open=el.classList.contains('revealed');el.setAttribute('aria-expanded',open);if(!open)el.textContent='Click to reveal answer'}));
+});
+</script></body>
 
 </html>
