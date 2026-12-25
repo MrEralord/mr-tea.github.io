@@ -66,19 +66,6 @@
                 </ul>
             </div>
 
-            <div class="lesson-pdf-block">
-                <div class="lesson-pdf-icon"><i class="fas fa-file-powerpoint"></i></div>
-                <div class="lesson-pdf-info">
-                    <h4>Lesson Presentation</h4>
-                    <p>12.3A-keyboard-control.pdf · Slides for classroom use</p>
-                </div>
-                <div class="lesson-pdf-actions">
-                    <a href="#" class="lesson-pdf-btn view-btn"><i class="fas fa-eye"></i> View</a>
-                    <a href="#" class="lesson-pdf-btn download-btn"><i class="fas fa-download"></i> Download</a>
-                </div>
-            </div>
-
-
             <section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-lightbulb"></i> Conceptual Anchor</h2>
                 <div class="analogy-box">
@@ -90,10 +77,11 @@
             </section>
 
             <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-book"></i> Rules &amp; Theory</h2>
+                <h2 class="lesson-section-title"><i class="fas fa-book"></i> Keyboard Events and Key States</h2>
 
                 <h3 style="font-size:1rem;margin-bottom:var(--space-sm);color:var(--text-primary);">Method 1:
                     Event-Based (Single Action)</h3>
+                <p>Place this inside the game loop. Check the event type before reading <code>event.key</code>. With key repeat disabled (the default), holding Space produces one KEYDOWN. Releasing it produces KEYUP.</p>
                 <div class="code-block"><code>for event in pygame.event.get():
     if event.type == pygame.KEYDOWN:
         if event.key == pygame.K_SPACE:
@@ -104,6 +92,7 @@
 
                 <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">Method 2:
                     State-Based (Continuous Movement)</h3>
+                <p>Read the keyboard once per frame, after processing events. A frame with an empty event queue can still have a held key. Screen coordinates increase to the right and down.</p>
                 <div class="code-block"><code>keys = pygame.key.get_pressed()
 if keys[pygame.K_LEFT]:
     player_x -= speed
@@ -166,12 +155,41 @@ if keys[pygame.K_DOWN]:
                 </table>
             </section>
 
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-keyboard"></i> One Press Across Four Frames</h2>
+<p>Start at x = 20. Press Right in frame 1, hold it through frame 3 and release it before the update in frame 4. Each move adds 5 pixels. Predict the two final positions.</p>
+<div class="lesson-lab" id="frames">
+<div class="lesson-lab-prompt">The first square moves on KEYDOWN. The second moves whenever Right is held.</div>
+<svg viewBox="0 0 240 68" style="width:100%;color:var(--text-primary)" aria-hidden="true">
+<g fill="currentColor" font-size="10"><text x="0" y="18">KEYDOWN</text><text x="0" y="51">get_pressed()</text></g>
+<path d="M80 22H236M80 55H236" stroke="currentColor" opacity=".35"/>
+<g fill="var(--accent, currentColor)"><rect y="10" x="140" width="12" height="12"/><rect y="43" x="140" width="12" height="12"/></g></svg>
+<div class="lesson-lab-options three"><button class="lesson-lab-btn">Next frame</button><button class="lesson-lab-btn">Run to end</button><button class="lesson-lab-btn">Reset</button></div>
+<div class="lesson-lab-feedback" aria-live="polite"></div>
+</div>
+<p><strong>What if the tap is very short?</strong> If the press and release both occur between two samples, the queue can contain KEYDOWN and KEYUP while the next state check reads False. Use events to catch short taps.</p>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-arrows-up-down-left-right"></i> Movement Lab</h2>
+<p>Try to reach (75, 25) from (50, 50). Select Right and Up together, then advance five frames. Try opposite keys and test what happens at a wall.</p>
+<div class="lesson-lab" id="move">
+<div class="lesson-lab-prompt">Tap a key to hold it and tap again to release. You can also hold physical arrow keys or WASD while focus is inside this lab. Use Next frame or toggle Run.</div>
+<svg viewBox="0 0 110 110" style="display:block;width:100%;max-width:280px;margin:auto;color:var(--text-primary)" aria-hidden="true">
+<defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10V0H10" stroke="currentColor" opacity=".18" fill="none" stroke-width=".5"/></pattern></defs>
+<rect width="110" height="110" fill="url(#grid)" stroke="currentColor"/>
+<rect x="75" y="25" width="10" height="10" fill="none" stroke="currentColor" stroke-dasharray="2 1"/>
+<rect id="player" x="50" y="50" width="10" height="10" fill="var(--accent, currentColor)"/></svg>
+<div class="lesson-lab-options four"><button class="lesson-lab-btn" aria-pressed="false">← A</button><button class="lesson-lab-btn" aria-pressed="false">↑ W</button><button class="lesson-lab-btn" aria-pressed="false">↓ S</button><button class="lesson-lab-btn" aria-pressed="false">→ D</button></div>
+<div class="lesson-lab-options three"><button class="lesson-lab-btn">Next frame</button><button class="lesson-lab-btn" aria-pressed="false">Run</button><button class="lesson-lab-btn">Reset</button></div>
+<div class="lesson-lab-feedback" aria-live="polite"></div></div>
+<p>The square is 10 × 10 in a 110 × 110 window. Its top-left corner can reach 100 on either axis. At x = 100 the right edge is already at 110.</p>
+</section>
             <section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-pencil-alt"></i> Worked Examples</h2>
 
                 <div class="worked-example">
                     <h4><span class="step-num">1</span> Player Movement (Arrow Keys)</h4>
-                    <div class="code-block"><code>import pygame, sys
+                    <div class="code-block"><code>import pygame
 
 pygame.init()
 WIDTH, HEIGHT = 800, 600
@@ -210,12 +228,11 @@ while running:
     pygame.display.flip()
     clock.tick(60)
 
-pygame.quit()
-sys.exit()</code></div>
+pygame.quit()</code></div>
                 </div>
 
                 <div class="worked-example">
-                    <h4><span class="step-num">2</span> WASD + Arrow Keys (Dual Control)</h4>
+                    <h4><span class="step-num">2</span> WASD + Arrow Keys (Dual Control)</h4><p>Replace the movement block in Example 1. Keep the boundary check. Using <code>or</code> means A and Left together still move only 5 pixels.</p>
                     <div class="code-block"><code>keys = pygame.key.get_pressed()
 
 # Move left with A or LEFT arrow
@@ -237,81 +254,59 @@ if keys[pygame.K_s] or keys[pygame.K_DOWN]:
 
                 <div class="worked-example">
                     <h4><span class="step-num">3</span> Single-Press Actions (Shoot Bullet)</h4>
-                    <div class="code-block"><code>bullets = []
-
-for event in pygame.event.get():
+<p>Before the while loop, create <code>bullets = []</code>. Add this condition inside the existing event loop, alongside the QUIT check.</p><div class="code-block"><code>if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+    bullets.append(pygame.Rect(player.centerx - 3, player.top, 6, 12))</code></div><p>After drawing the player and before flipping the display, update and draw each bullet. Iterate over a copy so removing one bullet cannot skip the next.</p><div class="code-block"><code>for bullet in bullets[:]:
+    bullet.y -= 8
+    if bullet.bottom &lt;= 0:
+        bullets.remove(bullet)
+    else:
+        pygame.draw.rect(screen, (255, 255, 255), bullet)</code></div></div></section><section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-bug"></i> Keyboard Error Lab</h2>
+<div class="worked-example"><h4>Why does movement stop when the mouse stops moving?</h4><div class="code-block"><code>for event in pygame.event.get():
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_RIGHT]:
+        player.x += 5</code></div><details class="lesson-exam-marking"><summary>Show diagnosis and fix</summary><div>The update runs once per event. An empty queue gives zero moves. Dedent the state check so it runs once per frame.<div class="code-block"><code>for event in pygame.event.get():
     if event.type == pygame.QUIT:
         running = False
-    if event.type == pygame.KEYDOWN:
-        if event.key == pygame.K_SPACE:
-            # Create bullet at player position
-            bullet = pygame.Rect(player.centerx - 3,
-                                 player.top, 6, 12)
-            bullets.append(bullet)
 
-# Move all bullets upward
-for bullet in bullets[:]:
-    bullet.y -= 8
-    if bullet.bottom < 0:
-        bullets.remove(bullet)</code></div>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-exclamation-triangle"></i> Common Pitfalls</h2>
-                <div class="pitfall-box">
-                    <h4><i class="fas fa-bug"></i> Using KEYDOWN for Movement</h4>
-                    <p><code>KEYDOWN</code> fires <strong>once</strong> per press. For smooth movement, use
-                        <code>get_pressed()</code> which checks key state <strong>every frame</strong>.</p>
-                </div>
-                <div class="pitfall-box">
-                    <h4><i class="fas fa-bug"></i> Diagonal Speed Boost</h4>
-                    <p>Moving diagonally (right+up) moves √2 ≈ 1.41× faster! Fix with vector normalization or just limit
-                        speed separately.</p>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Tasks</h2>
-                <div class="assessment-tasks">
-                    <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Create a player square that moves with WASD keys and stays within the window boundaries.</p>
-                    </div>
-                    <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Add sprint: when holding Shift, player moves at 2× speed.</p>
-                    </div>
-                    <div class="task-item"><span class="task-level create">Create</span>
-                        <p>Create a 2-player game: Player 1 uses WASD, Player 2 uses arrow keys. Both move
-                            independently.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-question-circle"></i> Self-Check Quiz</h2>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q1: What's the difference between KEYDOWN and get_pressed()?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')"><code>KEYDOWN</code> fires once
-                        per press (event). <code>get_pressed()</code> returns current state of all keys every frame
-                        (continuous).</div>
-                </div>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q2: How do you keep a player inside the window?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">
-                        <code>player.clamp_ip(screen.get_rect())</code> — clamps the player rect inside the screen rect
-                        in place.</div>
-                </div>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q3: When should you use event-based vs state-based keyboard input?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">Event-based for single actions
-                        (jump, shoot, pause). State-based for continuous actions (walking, running, holding a button).
-                    </div>
-                </div>
-            </section>
-
-            <nav class="lesson-nav">
+keys = pygame.key.get_pressed()
+if keys[pygame.K_RIGHT]:
+    player.x += 5</code></div></div></details></div><div class="worked-example"><h4>Why does Left move the player even when no key is down?</h4><div class="code-block"><code>if pygame.K_LEFT:
+    player.x -= speed</code></div><details class="lesson-exam-marking"><summary>Show diagnosis and fix</summary><div>The constant is a non-zero key identifier. Look up its state in the current sample.<div class="code-block"><code>if keys[pygame.K_LEFT]:
+    player.x -= speed</code></div></div></details></div><div class="worked-example"><h4>Why does holding P make pause flicker?</h4><div class="code-block"><code>if keys[pygame.K_p]:
+    paused = not paused</code></div><details class="lesson-exam-marking"><summary>Show diagnosis and fix</summary><div>Initialise paused to False before the loop. Handle P in the event loop and skip movement while paused. Continue processing events.<div class="code-block"><code>if event.type == pygame.KEYDOWN and event.key == pygame.K_p:
+    paused = not paused</code></div></div></details></div>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-exclamation-triangle"></i> Pitfalls &amp; Common Errors</h2>
+<div class="pitfall-box"><h4>Diagonal speed</h4><p>Right + Up changes position by (5, −5). The distance is √50 ≈ 7.07 pixels per frame. Independent axis limits still allow this speed boost.</p></div><details class="lesson-exam-marking"><summary>Extension · Keep the same speed in every direction</summary><div>Initialise <code>pos = pygame.Vector2(player.topleft)</code> before the loop. Replace the movement and clamp block with the following. Preserve fractional coordinates between frames.<div class="code-block"><code>keys = pygame.key.get_pressed()
+dx = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
+dy = int(keys[pygame.K_DOWN]) - int(keys[pygame.K_UP])
+direction = pygame.Vector2(dx, dy)
+if direction.length_squared():
+    pos += direction.normalize() * speed
+pos.x = max(0, min(pos.x, WIDTH - player.width))
+pos.y = max(0, min(pos.y, HEIGHT - player.height))
+player.topleft = round(pos.x), round(pos.y)</code></div></div></details><div class="pitfall-box"><h4>Speed depends on frame rate</h4><p>At 5 pixels per frame, 60 FPS gives 300 pixels per second. At 30 FPS the same code gives 150. A frame cap only sets an upper limit. For consistent speed, multiply pixels per second by elapsed seconds.</p></div>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Graded Tasks</h2>
+<div class="assessment-tasks"><div class="task-item"><span class="task-level remember">Remember</span><p>1. Name the events for pressing and releasing Space.</p></div><div class="task-item"><span class="task-level understand">Understand</span><p>2. Explain why a held key can move a player during a frame with no events.</p></div><div class="task-item"><span class="task-level understand">Understand</span><p>3. Trace x from 35 for three frames holding Left at 5 pixels per frame.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>4. Implement WASD movement and keep all four edges inside the window.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>5. Double speed while either Shift key is held. Verify that releasing Shift restores normal speed.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>6. Use R to reset the player to the centre once per press. Check that holding R still lets you walk away.</p></div><div class="task-item"><span class="task-level analyze">Analyze</span><p>7. Compare movement over 60 frames with Right alone and Right + Up away from walls. Explain the difference.</p></div><div class="task-item"><span class="task-level create">Create</span><p>8. Build a two-player race. Use separate rectangles for WASD and arrows. Stop both when one reaches the finish line and handle a tie in the same frame.</p></div></div>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-graduation-cap"></i> Exam Practice</h2>
+<p>10 marks · Award one mark per point.</p><div class="quiz-item"><p class="quiz-question">1. A player walks while Right is held and opens a map once per M press. Choose and justify an input method for each action. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Read get_pressed() each frame to keep walking while Right is down.</li><li>Handle KEYDOWN for K_m to open the map once per press with default repeat settings.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">2. A 20 × 20 player starts at (77, 4) in a 100 × 80 window. Right and Up are held for one frame at speed 5. Give the coordinates before and after clamping. Explain both limits. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Before clamping, (82, −1).</li><li>After clamping, (80, 0).</li><li>The maximum x is 100 − 20 and the minimum y is 0.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">3. Write code to move left by 4 pixels when A or Left is held. Pressing both must still move exactly 4 pixels. Keep the player on screen. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Read the current key state.</li><li>Combine both tests using or and subtract 4 once.</li><li>Clamp the rectangle after movement.</li></ol><div class="code-block"><code>keys = pygame.key.get_pressed()
+if keys[pygame.K_a] or keys[pygame.K_LEFT]:
+    player.x -= 4
+player.clamp_ip(screen.get_rect())</code></div></div></details></div><div class="quiz-item"><p class="quiz-question">4. A program calls pygame.event.get() for QUIT, then calls it again for KEYDOWN. Explain why a press can be missed and suggest a correction. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>The first call removes queued events, including key presses.</li><li>Use one loop and test both event types inside it.</li></ol></div></details></div>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-check-circle"></i> Self-Check Quiz</h2>
+<div class="quiz-item"><div class="quiz-question">1. What does KEYUP signal?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="A key was released.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">2. Which attribute identifies the key in a KEYDOWN event?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="event.key">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">3. Where should you sample held keys?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="Inside the game loop, after the event loop, once per frame.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">4. What happens when Left and Right are held in Example 1?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="The two equal changes cancel before clamping.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">5. Why does Up subtract from y?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="The screen origin is at the top left. Larger y values are lower.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">6. How far right can a 50-pixel-wide player move in an 800-pixel window?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="Its maximum x is 750. The right edge is then at 800.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">7. Can a quick tap be missed by get_pressed()?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="Yes. Both transitions can happen between samples.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">8. Why check the vector length before normalizing?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="A zero vector has no direction and cannot be normalized.">Click to reveal answer</div></div>
+</section>
+<nav class="lesson-nav">
                         <a href="../term2/mouse-control.html"><span class="nav-label">← Previous</span><span class="nav-title">Mouse Control</span></a>
-                        <a href="text-scoring.html"><span class="nav-label">Next →</span><span class="nav-title">Text &amp;amp; Scoring</span></a>
+                        <a href="text-scoring.html"><span class="nav-label">Next →</span><span class="nav-title">Text &amp; Scoring</span></a>
                     </nav>
         </div>
         </div>
@@ -323,6 +318,77 @@ for bullet in bullets[:]:
 
     <script src="/js/sidebar.js"></script>
     <script src="/js/app.js"></script>
+<script src="/js/lesson.js"></script>
+<script>
+(() => {
+ const frames = document.querySelector('#frames');
+ const [next,end,reset] = frames.querySelectorAll('button');
+ const [single,held] = frames.querySelectorAll('rect');
+ function show(n) {
+   const x = n ? 25 : 20, y = 20 + 5*Math.min(n,3);
+   single.setAttribute('x',80+3*x);
+   held.setAttribute('x',80+3*y);
+   frames.querySelector('.lesson-lab-feedback').textContent =
+    `Frame ${n} · ${['Ready','KEYDOWN','No event','No event','KEYUP'][n]} · Right = ${n>0 && n<4 ? 'True':'False'} · Event x = ${x} · State x = ${y}`;
+   next.disabled = end.disabled = n===4;
+   next.onclick = () => show(n+1);
+ }
+ end.onclick = () => show(4);
+ reset.onclick = () => show(0);
+ show(0);
+
+ const lab = document.querySelector('#move'), player = lab.querySelector('#player');
+ const buttons = [...lab.querySelectorAll('button')];
+ const [step,run,clear] = buttons.slice(4);
+ const physical = new Set(), selected = new Set();
+ const codes = ['ArrowLeft','ArrowUp','ArrowDown','ArrowRight','KeyA','KeyW','KeyS','KeyD'];
+ let x=50,y=50,timer=null;
+ const active = i => selected.has(i)||physical.has(codes[i])||physical.has(codes[i+4]);
+ function draw(){
+   player.setAttribute('x',x);
+   player.setAttribute('y',y);
+   buttons.slice(0,4).forEach((b,i)=>{
+     b.setAttribute('aria-pressed',active(i));
+     b.style.outline = active(i)?'2px solid currentColor':'';
+   });
+   run.textContent = timer?'Stop':'Run';
+   run.setAttribute('aria-pressed',!!timer);
+   const keys = ['Left','Up','Down','Right'].filter((_,i)=>active(i));
+   lab.querySelector('.lesson-lab-feedback').textContent =
+    `Held: ${keys.join(' + ')||'none'} · Position: (${x}, ${y})${x===75&&y===25?' · Target reached!':''}`;
+ }
+ function advance(){
+   const limit = v => Math.max(0,Math.min(100,v));
+   x=limit(x+5*(active(3)-active(0)));
+   y=limit(y+5*(active(2)-active(1)));
+   draw();
+ }
+ function stop(){clearInterval(timer);timer=null;physical.clear();draw()}
+ buttons.slice(0,4).forEach((b,i)=>b.onclick=()=>{
+   if(selected.has(i))selected.delete(i);else selected.add(i);
+   draw();
+ });
+ step.onclick=advance;
+ run.onclick=()=>{if(timer){clearInterval(timer);timer=null}else timer=setInterval(advance,160);draw()};
+ clear.onclick=()=>{x=y=50;selected.clear();stop()};
+ lab.addEventListener('keydown',e=>{
+   if(!codes.includes(e.code)||e.ctrlKey||e.metaKey||e.altKey)return;
+   e.preventDefault();physical.add(e.code);draw();
+ });
+ window.addEventListener('keyup',e=>{if(physical.delete(e.code))draw()});
+ lab.addEventListener('focusout',e=>{if(!lab.contains(e.relatedTarget))stop()});
+ window.addEventListener('blur',stop);
+ draw();
+ document.querySelectorAll('.quiz-answer').forEach(el=>{
+   el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};
+   el.addEventListener('click',()=>queueMicrotask(()=>{
+     const open=el.classList.contains('revealed');
+     el.setAttribute('aria-expanded',open);
+     if(!open)el.textContent='Click to reveal answer';
+   }));
+ });
+})();
+</script>
 </body>
 
 </html>
