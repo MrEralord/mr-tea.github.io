@@ -67,19 +67,6 @@
                 </ul>
             </div>
 
-            <div class="lesson-pdf-block">
-                <div class="lesson-pdf-icon"><i class="fas fa-file-powerpoint"></i></div>
-                <div class="lesson-pdf-info">
-                    <h4>Lesson Presentation</h4>
-                    <p>12.3A-collision-detection.pdf · Slides for classroom use</p>
-                </div>
-                <div class="lesson-pdf-actions">
-                    <a href="#" class="lesson-pdf-btn view-btn"><i class="fas fa-eye"></i> View</a>
-                    <a href="#" class="lesson-pdf-btn download-btn"><i class="fas fa-download"></i> Download</a>
-                </div>
-            </div>
-
-
             <section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-lightbulb"></i> Conceptual Anchor</h2>
                 <div class="analogy-box">
@@ -105,7 +92,7 @@ if button_rect.collidepoint(mx, my):
 
                 <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">Sprite
                     Collisions (Sprite vs Group)</h3>
-                <table class="theory-table">
+                <div style="overflow-x:auto"><table class="theory-table">
                     <thead>
                         <tr>
                             <th>Function</th>
@@ -116,8 +103,7 @@ if button_rect.collidepoint(mx, my):
                         <tr>
                             <td><code>pygame.sprite.spritecollide(sprite, group, dokill)</code></td>
                             <td>Returns a list of sprites from the <strong>group</strong> that intersect with the
-                                <strong>sprite</strong>. <br><code>dokill=True</code> removes hit sprites from the
-                                group.</td>
+                                <strong>sprite</strong>. <br><code>dokill=True</code> removes hit sprites from all their groups.</td>
                         </tr>
                         <tr>
                             <td><code>pygame.sprite.groupcollide(grp1, grp2, kill1, kill2)</code></td>
@@ -125,11 +111,53 @@ if button_rect.collidepoint(mx, my):
                                 <br><code>kill1/kill2</code> determine if hit sprites are removed.</td>
                         </tr>
                     </tbody>
-                </table>
+                </table></div>
             </section>
 
+<section class="lesson-section" id="contact"><h2 class="lesson-section-title"><i class="fas fa-arrows-alt"></i> Collision Playground</h2>
+<p>Slide A towards B. A is 40 pixels wide and B begins at x = 160. Predict the first integer x where they overlap. Try x = 120 and 121.</p>
+<div class="lesson-lab"><svg viewBox="0 0 320 100" style="width:100%;color:var(--text-primary)" role="img" aria-label="Moving rectangle A and fixed rectangle B"><rect x="160" y="15" width="60" height="70" fill="#c27632"/><text x="190" y="55" fill="white">B</text><g id="actor"><rect y="30" width="40" height="40" fill="#087f82" opacity=".85"/><text x="15" y="55" fill="white">A</text></g></svg>
+<label>A.x <input type="range" min="0" max="280" value="120" style="width:85%"></label>
+<div class="lesson-lab-options two"><button class="lesson-lab-btn">Touch edges</button><button class="lesson-lab-btn">Overlap by 1 px</button></div>
+<div class="code-block"><code></code></div><div class="lesson-lab-feedback" aria-live="polite"></div></div>
+<p><code>colliderect</code> checks shared area. Testing only A’s centre can miss a narrow overlap. <code>collidelist</code> returns the first intersecting index or −1. Compare explicitly with −1 because index 0 is a valid match.</p><div class="code-block"><code>index = player.rect.collidelist(wall_rects)
+if index != -1:
+    print(&quot;Wall&quot;, index)</code></div>
+</section>
+<script>
+(()=>{
+const root=document.getElementById('contact'),slider=root.querySelector('input');
+function draw(){
+ const x=Number(slider.value),w=Math.max(0,Math.min(x+40,220)-Math.max(x,160));
+ document.getElementById('actor').setAttribute('transform','translate('+x+' 0)');
+ root.querySelector('code').textContent='A = pygame.Rect('+x+', 30, 40, 40)\nB = pygame.Rect(160, 15, 60, 70)\nA.colliderect(B)  # '+(w?'True':'False')+'\nB.collidepoint(A.center)  # '+(x+20>=160&&x+20<220?'True':'False');
+ root.querySelector('.lesson-lab-feedback').textContent='A.right = '+(x+40)+' · Shared width = '+w+' px · Area = '+(40*w)+' px²';
+}
+slider.oninput=draw;root.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{slider.value=120+i;draw()});draw();
+})();
+</script>
+<section class="lesson-section" id="jump-test"><h2 class="lesson-section-title"><i class="fas fa-flask"></i> Can the rover skip a wall?</h2>
+<div class="lesson-lab"><p>A rover starts at x = 40 with width 10. The wall spans [60, 65). Compare a single 40 px jump with eight steps of 5 px. At contact the rover’s right edge must stop at 60.</p><div class="lesson-lab-options two"><button class="lesson-lab-btn">Jump 40</button><button class="lesson-lab-btn">Step 5</button><button class="lesson-lab-btn">Run 8 steps</button><button class="lesson-lab-btn">Reset</button></div><div class="lesson-lab-feedback" aria-live="polite"></div></div>
+</section>
+<script>
+(()=>{
+const root=document.getElementById('jump-test'),box=root.querySelector('.lesson-lab-feedback');
+let x=40;
+function run(i){
+ if(i===3)x=40;
+ if(i===0||i===2)x=40;
+ const trace=[x];let hit=false;
+ if(i!==3)for(let k=0;k<(i===2?8:1);k++){
+ x+=i===0?40:5;trace.push(x);
+ if(x<65&&x+10>60){hit=true;x=50;break}
+ }
+ box.textContent='Tested x: '+trace.join(' → ')+'. '+(hit?'Overlap detected. Corrected x = 50.':x>=65?'Wall skipped. No overlap at the sampled position.':'Current right edge: '+(x+10));
+}
+root.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>run(i));run(3);
+})();
+</script>
             <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-pencil-alt"></i> Worked Examples</h2>
+                <h2 class="lesson-section-title"><i class="fas fa-pencil-alt"></i> Worked Examples</h2><p>These loop fragments assume the named sprites and groups already exist. Initialise score before the loop. The mission below includes a complete runnable program.</p>
 
                 <div class="worked-example">
                     <h4><span class="step-num">1</span> Collecting Coins (Sprite vs Group)</h4>
@@ -139,7 +167,7 @@ hits = pygame.sprite.spritecollide(player, coins, True)
 for coin in hits:
     # This loop runs once for every coin hit this frame
     score += 10
-    play_coin_sound()
+    # Optional: trigger feedback
     print("Coin collected!")</code></div>
                 </div>
 
@@ -154,7 +182,7 @@ for bullet in hits:
     # usually 1 bullet hits 1 enemy
     for enemy in hits[bullet]:
         score += 50
-        create_explosion(enemy.rect.center)</code></div>
+        print("Hit at", enemy.rect.center)</code></div>
                 </div>
 
                 <div class="worked-example">
@@ -196,50 +224,175 @@ for wall in hits:
                     <p><code>spritecollide(..., True)</code> modifies the group internally, which is safe. But if you
                         manually loop through a list and remove items
                         (<code>for enemy in enemies: enemies.remove(enemy)</code>), it can cause errors. Iterate over a
-                        copy instead: <code>pixels[:]</code>.</p>
+                        copy instead: <code>enemies[:]</code>.</p>
                 </div>
             </section>
 
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Tasks</h2>
-                <div class="assessment-tasks">
-                    <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Create a game where the player collects randomly placed "food" squares. Score +1 for each.
-                        </p>
-                    </div>
-                    <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Create a "dodge the falling rocks" game. If player collides with a rock, game over.</p>
-                    </div>
-                    <div class="task-item"><span class="task-level create">Create</span>
-                        <p>Implement a maze game where the player cannot walk through wall sprites (use the stop
-                            movement logic).</p>
-                    </div>
-                </div>
-            </section>
+<section class="lesson-section" id="skill-check"><h2 class="lesson-section-title"><i class="fas fa-puzzle-piece"></i> Predict, Complete and Debug</h2>
+<div class="lesson-lab"><h4>1 · What is printed?</h4><div class="code-block"><code>a = pygame.Rect(10, 20, 30, 20)
+b = pygame.Rect(40, 21, 12, 10)
+print(a.colliderect(b))</code></div>
+ <div class="lesson-lab-options three"><button class="lesson-lab-btn" type="button" data-pick="0">True</button><button class="lesson-lab-btn" type="button" data-pick="1">False</button><button class="lesson-lab-btn" type="button" data-pick="2">None</button></div><div class="lesson-lab-feedback" aria-live="polite">Choose one answer.</div>
+ <h4>2 · Complete the code</h4><div class="code-block"><code>hits = pygame.sprite.spritecollide(player, coins, ____)</code></div><form><label>Missing token <input required autocomplete="off" spellcheck="false" style="max-width:100%;padding:.5rem;font:inherit" aria-label="Missing token"></label> <button class="lesson-lab-btn">Check</button></form><div class="lesson-lab-feedback" aria-live="polite">Enter only the missing part. Python is case-sensitive.</div>
+ <details class="lesson-exam-marking"><summary>Show completed line</summary><div><div class="code-block"><code>hits = pygame.sprite.spritecollide(player, coins, True)</code></div></div></details><h4>3 · Find the fault</h4><p>Why can one coin award many points?</p><div class="code-block"><code>if player.rect.colliderect(coin.rect):
+    score += 10</code></div><details class="lesson-exam-marking"><summary>Explain and repair</summary><div>An overlapping coin scores every frame. Remove it from the tested group and iterate only over remaining coins.</div></details></div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('skill-check'), boxes=root.querySelectorAll('.lesson-lab-feedback');
+ function feedback(n,ok,msg){boxes[n].className='lesson-lab-feedback '+(ok?'correct':'wrong');boxes[n].textContent=msg}
+ root.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+ const ok=Number(b.dataset.pick)===1;feedback(0,ok,ok?"Correct. Both edges are at 40. There is no shared area.":"Try again. Trace each statement in order.")});
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();const ok=root.querySelector('input').value.trim()==="True";feedback(1,ok,ok?"Correct. Remove collected coins from all groups.":"Try again. Remove collected coins from all groups.")};
+})();
+</script>
+<section class="lesson-section" id="practice"><h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Graded Tasks</h2>
+<div class="assessment-tasks"><div class="task-item"><span class="task-level remember">Remember</span><p>1. Name the method that checks two rectangles.</p></div><div class="task-item"><span class="task-level understand">Understand</span><p>2. Explain why edges can touch without overlapping.</p></div><div class="task-item"><span class="task-level understand">Understand</span><p>3. Trace a 20 px wide box starting at x = 60 and moving 5 px each update. When does it first overlap a wall at x = 90 on the same row?</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>4. Change the playground scenario so the two rectangles overlap by exactly 8 pixels. Give two possible x values.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>5. Create three coins and collect each only once.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>6. Add a wall that prevents horizontal movement but allows sliding vertically.</p></div><div class="task-item"><span class="task-level analyze">Analyze</span><p>7. Compare centre testing with rectangle testing at x = 121. Explain the different results.</p></div><div class="task-item"><span class="task-level create">Create</span><p>8. Build a maze with one exit and a counter for collected objects. Require three objects before opening the exit.</p></div></div>
+</section>
 
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-question-circle"></i> Self-Check Quiz</h2>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q1: What does <code>dokill=True</code> mean in <code>spritecollide</code>?
-                    </p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">It means the sprites in the
-                        <strong>group</strong> that are hit will be automatically removed (killed) from the group.</div>
-                </div>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q2: How do you check if a point is inside a rectangle?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">
-                        <code>rect.collidepoint(x, y)</code> — useful for mouse clicks on buttons.</div>
-                </div>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q3: Why separate x and y movement for wall collisions?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">To know which side was hit. If
-                        you move diagonally and hit a corner, checking x and y separately lets you slide along the wall
-                        instead of getting stuck.</div>
-                </div>
-            </section>
+<section class="lesson-section" id="mission"><h2 class="lesson-section-title"><i class="fas fa-rocket"></i> Mars Research Mission · Stage 9</h2>
+<div class="worked-example"><h4>Rock collection · 10 marks</h4><p>Place four orange rocks along the route. Each rock gives one sample and disappears on contact.</p><p><strong>Test your program.</strong> Drive across the terrain and back without clicking. The count should stay at 4.</p><p>Use Python 3 with PyGame 2. The starter includes the previous stage where needed.</p>
+<button type="button" class="lesson-lab-btn" data-py="starter">Download starter .py</button>
+<details class="lesson-exam-marking"><summary>Hint</summary><div>Iterate over a copy when removing items.</div></details><details class="lesson-exam-marking"><summary>Assessment criteria · 2 marks each</summary><div><ol><li>Create four rock rectangles</li><li>Draw remaining rocks</li><li>Detect overlap</li><li>Remove each hit once</li><li>Update the total</li></ol><p>For each criterion award 2 for correct behaviour, 1 for a partially working implementation and 0 if absent or incorrect throughout.</p></div></details>
+<details class="lesson-exam-marking"><summary>View starter code</summary><div><div id="starter"><div class="code-block"><code># Place four orange rocks along the route. Each rock gives one sample and disappears on contact.
+import pygame
 
-            <nav class="lesson-nav">
-                        <a href="sprites-characters.html"><span class="nav-label">← Previous</span><span class="nav-title">Sprites &amp;amp; Characters</span></a>
+pygame.init()
+WIDTH, HEIGHT = 640, 360
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption(&quot;Mars Research Mission&quot;)
+clock = pygame.time.Clock()
+beacon = pygame.Surface((32, 48), pygame.SRCALPHA)
+pygame.draw.rect(beacon, &quot;white&quot;, (14, 12, 4, 36))
+pygame.draw.circle(beacon, &quot;orange&quot;, (16, 12), 10)
+font = pygame.font.Font(None, 30)
+
+class Rover(pygame.sprite.Sprite):
+    def __init__(self):
+        super().__init__()
+        self.image = pygame.Surface((40, 20), pygame.SRCALPHA)
+        pygame.draw.rect(self.image, &quot;teal&quot;, (0, 0, 40, 16))
+        for x in (8, 32):
+            pygame.draw.circle(self.image, &quot;white&quot;, (x, 15), 5)
+        self.rect = self.image.get_rect(bottomleft=(0, 280))
+        self.x = 0.0
+
+    def update(self, dt):
+        keys = pygame.key.get_pressed()
+        axis = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
+        self.x = max(0, min(WIDTH - 40, self.x + axis * 180 * dt))
+        self.rect.x = round(self.x)
+
+rover = Rover()
+actors = pygame.sprite.Group(rover)
+target = pygame.Rect(60, 100, 40, 40)
+samples = 0
+
+running = True
+while running:
+    dt = min(clock.tick(60) / 1000, 0.1)
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if target.collidepoint(event.pos):
+                samples += 1
+                target.x = 540 if target.x == 60 else 60
+    actors.update(dt)
+    screen.fill((16, 27, 48))
+    pygame.draw.circle(screen, (218, 115, 75), (520, 85), 42)
+    pygame.draw.rect(screen, (136, 65, 46), (0, 280, WIDTH, 80))
+    for left in (64, 304, 544):
+        screen.blit(beacon, (left, 232))
+    actors.draw(screen)
+    pygame.draw.rect(screen, &quot;gold&quot;, target, 3)
+    text = font.render(f&quot;Samples: {samples}&quot;, True, &quot;white&quot;)
+    screen.blit(text, text.get_rect(topright=(620, 12)))
+    pygame.display.flip()
+
+pygame.quit()
+</code></div></div></div></details>
+<details class="lesson-exam-marking"><summary>Compare with a working solution</summary><div><div id="solution"><div class="code-block"><code>import pygame
+
+pygame.init()
+WIDTH, HEIGHT = 640, 360
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption(&quot;Mars Research Mission&quot;)
+clock = pygame.time.Clock()
+beacon = pygame.Surface((32, 48), pygame.SRCALPHA)
+pygame.draw.rect(beacon, &quot;white&quot;, (14, 12, 4, 36))
+pygame.draw.circle(beacon, &quot;orange&quot;, (16, 12), 10)
+font = pygame.font.Font(None, 30)
+
+class Rover(pygame.sprite.Sprite):
+    def __init__(self):
+        super().__init__()
+        self.image = pygame.Surface((40, 20), pygame.SRCALPHA)
+        pygame.draw.rect(self.image, &quot;teal&quot;, (0, 0, 40, 16))
+        for x in (8, 32):
+            pygame.draw.circle(self.image, &quot;white&quot;, (x, 15), 5)
+        self.rect = self.image.get_rect(bottomleft=(0, 280))
+        self.x = 0.0
+
+    def update(self, dt):
+        keys = pygame.key.get_pressed()
+        axis = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
+        self.x = max(0, min(WIDTH - 40, self.x + axis * 180 * dt))
+        self.rect.x = round(self.x)
+
+rover = Rover()
+actors = pygame.sprite.Group(rover)
+target = pygame.Rect(60, 100, 40, 40)
+samples = 0
+rocks = [pygame.Rect(x, 264, 16, 16) for x in (120, 260, 400, 550)]
+
+running = True
+while running:
+    dt = min(clock.tick(60) / 1000, 0.1)
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if target.collidepoint(event.pos):
+                samples += 1
+                target.x = 540 if target.x == 60 else 60
+    actors.update(dt)
+    for rock in rocks[:]:
+        if rover.rect.colliderect(rock):
+            rocks.remove(rock)
+            samples += 1
+    screen.fill((16, 27, 48))
+    pygame.draw.circle(screen, (218, 115, 75), (520, 85), 42)
+    pygame.draw.rect(screen, (136, 65, 46), (0, 280, WIDTH, 80))
+    for left in (64, 304, 544):
+        screen.blit(beacon, (left, 232))
+    actors.draw(screen)
+    pygame.draw.rect(screen, &quot;gold&quot;, target, 3)
+    for rock in rocks:
+        pygame.draw.rect(screen, &quot;orange&quot;, rock)
+    text = font.render(f&quot;Samples: {samples}&quot;, True, &quot;white&quot;)
+    screen.blit(text, text.get_rect(topright=(620, 12)))
+    pygame.display.flip()
+
+pygame.quit()
+</code></div></div><button class="lesson-lab-btn" type="button" data-py="solution">Download solution .py</button></div></details></div>
+</section>
+<script>
+document.querySelectorAll('#mission [data-py]').forEach(b=>b.onclick=()=>{
+ const name=b.dataset.py,src=document.querySelector('#mission #'+name+' code').textContent;
+ const url=URL.createObjectURL(new Blob([src],{type:'text/plain'}));
+ const a=document.createElement('a');a.href=url;a.download='mars-09-'+name+'.py';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+});
+</script>
+<section class="lesson-section" id="exam"><h2 class="lesson-section-title"><i class="fas fa-graduation-cap"></i> Exam Practice · 10 marks</h2>
+<p>One mark per point.</p><div class="quiz-item"><p class="quiz-question">Q1. A spans x = 10 to 40 and B starts at 40. Their vertical ranges overlap. State the result of A.colliderect(B) and explain. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>False.</li><li>The shared width is zero.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">Q2. A player of width 20 moves from x = 70 to 85. A wall starts at 100 on the same row. Find the new right edge, overlap and corrected x. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Right edge 105.</li><li>Overlap 5 pixels.</li><li>Corrected x = 80.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">Q3. Write code to remove all coins touched by player and award 5 points per coin. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Call pygame.sprite.spritecollide(player, coins, True).</li><li>Store the returned hits or use the returned list directly.</li><li>Add 5 * len(hits) to score. Accept an equivalent loop.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">Q4. Why can a thin obstacle be missed at high speed? Give a remedy. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>No sampled position overlaps the obstacle.</li><li>Use smaller substeps or test the swept path.</li></ol></div></details></div>
+</section>
+
+<section class="lesson-section" id="quiz"><h2 class="lesson-section-title"><i class="fas fa-check-circle"></i> Self-Check Quiz</h2>
+<div class="quiz-item"><details class="lesson-exam-marking"><summary>1. Which Rect method tests a point?</summary><div>collidepoint</div></details></div><div class="quiz-item"><details class="lesson-exam-marking"><summary>2. Is the right boundary included?</summary><div>No. The first excluded x is rect.right.</div></details></div><div class="quiz-item"><details class="lesson-exam-marking"><summary>3. What does collidelist return for no match?</summary><div>−1</div></details></div><div class="quiz-item"><details class="lesson-exam-marking"><summary>4. Can index 0 indicate a hit?</summary><div>Yes. It identifies the first rectangle.</div></details></div><div class="quiz-item"><details class="lesson-exam-marking"><summary>5. What does spritecollide return?</summary><div>A list of collided sprites.</div></details></div><div class="quiz-item"><details class="lesson-exam-marking"><summary>6. What does groupcollide return?</summary><div>A dictionary mapping hit sprites in the first group to lists of hits in the second.</div></details></div><div class="quiz-item"><details class="lesson-exam-marking"><summary>7. Why correct x and y separately?</summary><div>To allow sliding along the free axis.</div></details></div><div class="quiz-item"><details class="lesson-exam-marking"><summary>8. Why use substeps?</summary><div>To reduce the chance of skipping a thin obstacle.</div></details></div>
+</section>
+<nav class="lesson-nav">
+                        <a href="sprites-characters.html"><span class="nav-label">← Previous</span><span class="nav-title">Sprites &amp; Characters</span></a>
                         <a href="full-game.html"><span class="nav-label">Next →</span><span class="nav-title">Full Game Implementation</span></a>
                     </nav>
         </div>

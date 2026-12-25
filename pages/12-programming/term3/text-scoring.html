@@ -264,13 +264,127 @@ pygame.display.flip()</code></div></div></details></div>
 <h2 class="lesson-section-title"><i class="fas fa-exclamation-triangle"></i> Pitfalls &amp; Common Errors</h2>
 <div class="pitfall-box"><h4>One coin, many rewards</h4><p>A collision may last several frames. At 60 FPS, half a second of overlap can award 30 rewards. Remove the coin or mark it as collected after the first hit.</p></div><div class="pitfall-box"><h4>Counting frames as seconds</h4><p>Subtracting one per frame ends a 30-second round in half a second at 60 FPS. Use elapsed milliseconds. Keep <code>clock.tick(60)</code> for frame pacing.</p></div>
 </section>
-<section class="lesson-section">
+
+<section class="lesson-section" id="skill-check"><h2 class="lesson-section-title"><i class="fas fa-puzzle-piece"></i> Predict, Complete and Debug</h2>
+<div class="lesson-lab"><h4>1 · What number appears?</h4><div class="code-block"><code>score = 90
+label = font.render(str(score), True, white)
+score += 10
+screen.blit(label, (10, 10))
+pygame.display.flip()</code></div>
+ <div class="lesson-lab-options three"><button class="lesson-lab-btn" type="button" data-pick="0">90</button><button class="lesson-lab-btn" type="button" data-pick="1">100</button><button class="lesson-lab-btn" type="button" data-pick="2">10</button></div><div class="lesson-lab-feedback" aria-live="polite">Choose one answer.</div>
+ <h4>2 · Complete the code</h4><div class="code-block"><code>screen.____(label, (10, 10))</code></div><form><label>Missing token <input required autocomplete="off" spellcheck="false" style="max-width:100%;padding:.5rem;font:inherit" aria-label="Missing token"></label> <button class="lesson-lab-btn">Check</button></form><div class="lesson-lab-feedback" aria-live="polite">Enter only the missing part. Python is case-sensitive.</div>
+ <details class="lesson-exam-marking"><summary>Show completed line</summary><div><div class="code-block"><code>screen.blit(label, (10, 10))</code></div></div></details><h4>3 · Find the fault</h4><p>Why does the right edge shift as the score grows?</p><div class="code-block"><code>rect = label.get_rect(topright=(620, 10))
+label = font.render(str(score), True, white)
+screen.blit(label, rect)</code></div><details class="lesson-exam-marking"><summary>Explain and repair</summary><div>The rectangle uses the previous width. Render the new string first, then calculate its rectangle.</div></details></div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('skill-check'), boxes=root.querySelectorAll('.lesson-lab-feedback');
+ function feedback(n,ok,msg){boxes[n].className='lesson-lab-feedback '+(ok?'correct':'wrong');boxes[n].textContent=msg}
+ root.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+ const ok=Number(b.dataset.pick)===0;feedback(0,ok,ok?"Correct. The rendered image still contains the old value.":"Try again. Trace each statement in order.")});
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();const ok=root.querySelector('input').value.trim()==="blit";feedback(1,ok,ok?"Correct. Copy the rendered Surface to the screen.":"Try again. Copy the rendered Surface to the screen.")};
+})();
+</script><section class="lesson-section">
 <h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Graded Tasks</h2>
 <div class="assessment-tasks"><div class="task-item"><span class="task-level remember">Remember</span><p>1. Name the object returned by font.render() and the method that draws it onto the screen.</p></div><div class="task-item"><span class="task-level understand">Understand</span><p>2. Explain why changing score alone leaves an old label visible.</p></div><div class="task-item"><span class="task-level understand">Understand</span><p>3. Find the top-left coordinates of a 160 × 40 label centred in an 800 × 600 window.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>4. Modify Example 1 to award 10 points on a left mouse click and deduct 5 on a right click. Prevent negative scores.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>5. Replace the countdown with an elapsed timer. Check the transition from 00:59 to 01:00.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>6. Add three lives at the top centre. Each miss costs one life. End the round when lives or time reach zero.</p></div><div class="task-item"><span class="task-level analyze">Analyze</span><p>7. Compare the number of render and blit calls over 120 frames for a score that changes once on frame 60. Compare Example 1 with the caching extension, counting only the score label.</p></div><div class="task-item"><span class="task-level create">Create</span><p>8. Build a heads-up display with score, time and lives. Show a centred final score. Restart with R and retain the best score until the window closes.</p></div></div>
 </section>
-<section class="lesson-section">
-<h2 class="lesson-section-title"><i class="fas fa-graduation-cap"></i> Exam Practice</h2>
-<p>10 marks · Award one mark per point.</p><div class="quiz-item"><p class="quiz-question">1. Explain the roles of font.render() and screen.blit() when displaying a score. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>render creates a Surface containing the text.</li><li>blit copies the Surface onto the screen at a specified position.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">2. Start at 0. Apply two hits and three misses using the lab rules. A further hit occurs when time is zero. Give the scores after the two hits, after all misses and after the final attempt. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Two hits give 20.</li><li>Three misses leave 5.</li><li>The final score stays 5 because the round is over.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">3. Write code to render score with the prefix Score: in white and display it 20 pixels from the top and right edges of an 800-pixel-wide screen. Assume font and screen exist. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Build a string containing the prefix and current value.</li><li>Render the string with a white colour.</li><li>Position and blit using the top-right anchor at (780, 20).</li></ol><div class="code-block"><code>keys = pygame.key.get_pressed()
+
+<section class="lesson-section" id="mission"><h2 class="lesson-section-title"><i class="fas fa-rocket"></i> Mars Research Mission · Stage 7</h2>
+<div class="worked-example"><h4>Sample display · 10 marks</h4><p>Show the total in white at the top right with a 20 px right margin and 12 px top margin.</p><p><strong>Test your program.</strong> Alternate between the targets until the count changes from 9 to 10.</p><p>Use Python 3 with PyGame 2. The starter includes the previous stage where needed.</p>
+<button type="button" class="lesson-lab-btn" data-py="starter">Download starter .py</button>
+<details class="lesson-exam-marking"><summary>Hint</summary><div>Update the label after handling events.</div></details><details class="lesson-exam-marking"><summary>Assessment criteria · 2 marks each</summary><div><ol><li>Initialise a font once</li><li>Preserve click counting</li><li>Render the current count</li><li>Anchor the right edge</li><li>Draw before flip</li></ol><p>For each criterion award 2 for correct behaviour, 1 for a partially working implementation and 0 if absent or incorrect throughout.</p></div></details>
+<details class="lesson-exam-marking"><summary>View starter code</summary><div><div id="starter"><div class="code-block"><code># Show the total in white at the top right with a 20 px right margin and 12 px top margin.
+import pygame
+
+pygame.init()
+WIDTH, HEIGHT = 640, 360
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption(&quot;Mars Research Mission&quot;)
+clock = pygame.time.Clock()
+beacon = pygame.Surface((32, 48), pygame.SRCALPHA)
+pygame.draw.rect(beacon, &quot;white&quot;, (14, 12, 4, 36))
+pygame.draw.circle(beacon, &quot;orange&quot;, (16, 12), 10)
+x = 20.0
+target = pygame.Rect(60, 100, 40, 40)
+samples = 0
+
+running = True
+while running:
+    dt = min(clock.tick(60) / 1000, 0.1)
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if target.collidepoint(event.pos):
+                samples += 1
+                target.x = 540 if target.x == 60 else 60
+                pygame.display.set_caption(f&quot;Mars | Samples: {samples}&quot;)
+    keys = pygame.key.get_pressed()
+    axis = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
+    x = max(20, min(WIDTH - 20, x + axis * 180 * dt))
+    screen.fill((16, 27, 48))
+    pygame.draw.circle(screen, (218, 115, 75), (520, 85), 42)
+    pygame.draw.rect(screen, (136, 65, 46), (0, 280, WIDTH, 80))
+    for left in (64, 304, 544):
+        screen.blit(beacon, (left, 232))
+    pygame.draw.rect(screen, &quot;teal&quot;, (round(x)-20, 260, 40, 20))
+    pygame.draw.rect(screen, &quot;gold&quot;, target, 3)
+    pygame.display.flip()
+
+pygame.quit()
+</code></div></div></div></details>
+<details class="lesson-exam-marking"><summary>Compare with a working solution</summary><div><div id="solution"><div class="code-block"><code>import pygame
+
+pygame.init()
+WIDTH, HEIGHT = 640, 360
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption(&quot;Mars Research Mission&quot;)
+clock = pygame.time.Clock()
+beacon = pygame.Surface((32, 48), pygame.SRCALPHA)
+pygame.draw.rect(beacon, &quot;white&quot;, (14, 12, 4, 36))
+pygame.draw.circle(beacon, &quot;orange&quot;, (16, 12), 10)
+font = pygame.font.Font(None, 30)
+x = 20.0
+target = pygame.Rect(60, 100, 40, 40)
+samples = 0
+
+running = True
+while running:
+    dt = min(clock.tick(60) / 1000, 0.1)
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if target.collidepoint(event.pos):
+                samples += 1
+                target.x = 540 if target.x == 60 else 60
+    keys = pygame.key.get_pressed()
+    axis = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
+    x = max(20, min(WIDTH - 20, x + axis * 180 * dt))
+    screen.fill((16, 27, 48))
+    pygame.draw.circle(screen, (218, 115, 75), (520, 85), 42)
+    pygame.draw.rect(screen, (136, 65, 46), (0, 280, WIDTH, 80))
+    for left in (64, 304, 544):
+        screen.blit(beacon, (left, 232))
+    pygame.draw.rect(screen, &quot;teal&quot;, (round(x)-20, 260, 40, 20))
+    pygame.draw.rect(screen, &quot;gold&quot;, target, 3)
+    text = font.render(f&quot;Samples: {samples}&quot;, True, &quot;white&quot;)
+    screen.blit(text, text.get_rect(topright=(620, 12)))
+    pygame.display.flip()
+
+pygame.quit()
+</code></div></div><button class="lesson-lab-btn" type="button" data-py="solution">Download solution .py</button></div></details></div>
+</section>
+<script>
+document.querySelectorAll('#mission [data-py]').forEach(b=>b.onclick=()=>{
+ const name=b.dataset.py,src=document.querySelector('#mission #'+name+' code').textContent;
+ const url=URL.createObjectURL(new Blob([src],{type:'text/plain'}));
+ const a=document.createElement('a');a.href=url;a.download='mars-07-'+name+'.py';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+});
+</script><section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-graduation-cap"></i> Exam Practice · 10 marks</h2>
+<p>Award one mark per point.</p><div class="quiz-item"><p class="quiz-question">1. Explain the roles of font.render() and screen.blit() when displaying a score. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>render creates a Surface containing the text.</li><li>blit copies the Surface onto the screen at a specified position.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">2. Start at 0. Apply two hits and three misses using the lab rules. A further hit occurs when time is zero. Give the scores after the two hits, after all misses and after the final attempt. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Two hits give 20.</li><li>Three misses leave 5.</li><li>The final score stays 5 because the round is over.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">3. Write code to render score with the prefix Score: in white and display it 20 pixels from the top and right edges of an 800-pixel-wide screen. Assume font and screen exist. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Build a string containing the prefix and current value.</li><li>Render the string with a white colour.</li><li>Position and blit using the top-right anchor at (780, 20).</li></ol><div class="code-block"><code>keys = pygame.key.get_pressed()
 label = font.render(f&quot;Score: {score}&quot;, True, (255, 255, 255))
 rect = label.get_rect(topright=(780, 20))
 screen.blit(label, rect)</code></div></div></details></div><div class="quiz-item"><p class="quiz-question">4. A countdown begins at 30. Explain why subtracting 1 each frame makes the duration unreliable and describe a fix. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>The number of frames per second varies, so the duration varies.</li><li>Subtract completed seconds since the start from 30 and clamp at zero.</li></ol></div></details></div>

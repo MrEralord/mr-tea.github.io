@@ -66,19 +66,6 @@
                 </ul>
             </div>
 
-            <div class="lesson-pdf-block">
-                <div class="lesson-pdf-icon"><i class="fas fa-file-powerpoint"></i></div>
-                <div class="lesson-pdf-info">
-                    <h4>Lesson Presentation</h4>
-                    <p>12.3A-full-game.pdf · Slides for classroom use</p>
-                </div>
-                <div class="lesson-pdf-actions">
-                    <a href="#" class="lesson-pdf-btn view-btn"><i class="fas fa-eye"></i> View</a>
-                    <a href="#" class="lesson-pdf-btn download-btn"><i class="fas fa-download"></i> Download</a>
-                </div>
-            </div>
-
-
             <section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-cogs"></i> Game Design</h2>
                 <div class="analogy-box">
@@ -93,6 +80,29 @@
                 </div>
             </section>
 
+<section class="lesson-section" id="round-test"><h2 class="lesson-section-title"><i class="fas fa-flask"></i> State Transition Lab</h2>
+<div class="lesson-lab"><p>Start from a checkpoint at 490 points. Try the final packet and a virus in the same frame. Reset and compare with a safe catch. A virus takes priority.</p><div class="lesson-lab-options two"><button class="lesson-lab-btn">Packet +10</button><button class="lesson-lab-btn">Virus</button><button class="lesson-lab-btn">Both at once</button><button class="lesson-lab-btn">Reset to 490</button></div><div class="lesson-lab-feedback" aria-live="polite"></div></div>
+</section>
+<script>
+(()=>{
+const root=document.getElementById('round-test'),box=root.querySelector('.lesson-lab-feedback');
+let score,state;
+function run(i){
+ if(i===3){score=490;state='playing'}
+ else if(state==='playing'){
+ if(i!==1)score+=10;
+ if(i===1||i===2)state='lost';else if(score>=500)state='won';
+ }
+ box.textContent='Score = '+score+' · State = '+state+' · '+(state==='playing'?'Choose a collision.':'Scoring is locked. Reset to try another case.');
+}
+root.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>run(i));run(3);
+})();
+</script>
+<section class="lesson-section" id="plan"><h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Build and Test in Stages</h2>
+<div class="worked-example"><h4>1 · Control the player</h4><p>Run the player update and drawing code first. Hold Left until the rectangle reaches x = 0. Holding Right should stop it at x = 740 in the 800-pixel window.</p>
+<h4>2 · Make spawning predictable</h4><p>For one test, create a single packet above the player and disable the spawn timer. After construction, set its horizontal centre to the player’s centre. Keep the player still. Check that exactly 10 points are added.</p>
+<h4>3 · Test the end states</h4><p>Start at 490. Place one packet and one virus on the player. Record the state before reading the solution. Press R and inspect the score and all three groups.</p></div><details class="lesson-exam-marking"><summary>Expected restart state</summary><div>The score returns to 0. The drawing group contains one new player. Both falling-object groups are empty immediately after reset, before any new spawn event.</div></details>
+</section>
             <section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-code"></i> Complete Code</h2>
                 <p>Copy this code into a new file <code>catch_the_data.py</code> and run it.</p>
@@ -220,8 +230,8 @@ while running:
         if hits:
             game_state = "lost"
             
-        # Win condition
-        if score >= 500:
+        # Loss takes priority over a simultaneous win
+        elif score >= 500:
             game_state = "won"
 
     # 3. Render
@@ -271,34 +281,225 @@ sys.exit()</code></div>
                 <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">2. Timers
                     (USEREVENT)</h3>
                 <p>Instead of relying on random chance every frame (which varies with FPS), we use
-                    <code>pygame.time.set_timer()</code> to trigger a customer event exactly every 500 milliseconds.
+                    <code>pygame.time.set_timer()</code> to trigger a custom event approximately every 500 milliseconds.
                     This makes spawning consistent.</p>
 
                 <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">3.
-                    Inheritance</h3>
-                <p>Use a single <code>FallingObject</code> class for both packets and viruses. We pass a
-                    <code>type</code> argument to <code>__init__</code> to decide if it's green (good) or red (bad).
+                    Shared sprite behaviour</h3>
+                <p>Use a single <code>FallingObject</code> class for both packets and viruses. We pass an
+                    <code>obj_type</code> argument to <code>__init__</code> to decide if it's green (good) or red (bad).
                     This saves writing two nearly identical classes.</p>
             </section>
 
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Project Extensions</h2>
-                <div class="assessment-tasks">
-                    <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Add a "Golden Packet" that spawns rarely gives +50 points and plays a sound.</p>
-                    </div>
-                    <div class="task-item"><span class="task-level create">Create</span>
-                        <p>Add difficulty scaling: Make objects fall faster as the score gets higher.</p>
-                    </div>
-                    <div class="task-item"><span class="task-level create">Create</span>
-                        <p>Add lives: Allow the player to hit 3 viruses before Game Over. Display lives as icons.</p>
-                    </div>
-                </div>
-            </section>
 
-            <nav class="lesson-nav">
-                        <a href="collision-detection.html"><span class="nav-label">← Previous</span><span class="nav-title">Collision &amp;amp; Movement</span></a>
-                        <a href="../term4/chatbot-types.html"><span class="nav-label">Next →</span><span class="nav-title">Types &amp;amp; Uses of Chatbots</span></a>
+<section class="lesson-section" id="pitfalls"><h2 class="lesson-section-title"><i class="fas fa-bug"></i> Common Pitfalls</h2>
+<div class="pitfall-box"><h4>One object, two updates</h4><p>Each packet belongs to two groups. Update all_sprites once. Updating packets as well doubles their movement.</p></div><div class="pitfall-box"><h4>Restarting with stale objects</h4><p>Clear both collision groups and the drawing group. Otherwise invisible objects can still trigger collisions.</p></div>
+</section>
+
+<section class="lesson-section" id="skill-check"><h2 class="lesson-section-title"><i class="fas fa-puzzle-piece"></i> Predict, Complete and Debug</h2>
+<div class="lesson-lab"><h4>1 · No virus was hit. Which result follows?</h4><div class="code-block"><code>score = 480
+hits = [1, 2, 3]
+score += 10 * len(hits)
+won = score &gt;= 500</code></div>
+ <div class="lesson-lab-options three"><button class="lesson-lab-btn" type="button" data-pick="0">500, True</button><button class="lesson-lab-btn" type="button" data-pick="1">510, False</button><button class="lesson-lab-btn" type="button" data-pick="2">510, True</button></div><div class="lesson-lab-feedback" aria-live="polite">Choose one answer.</div>
+ <h4>2 · Complete the code</h4><div class="code-block"><code>if score ____ 500:
+    state = &quot;won&quot;</code></div><form><label>Missing token <input required autocomplete="off" spellcheck="false" style="max-width:100%;padding:.5rem;font:inherit" aria-label="Missing token"></label> <button class="lesson-lab-btn">Check</button></form><div class="lesson-lab-feedback" aria-live="polite">Enter only the missing part. Python is case-sensitive.</div>
+ <details class="lesson-exam-marking"><summary>Show completed line</summary><div><div class="code-block"><code>if score &gt;= 500:
+    state = &quot;won&quot;</code></div></div></details><h4>3 · Find the fault</h4><p>Why do restart and close stop working?</p><div class="code-block"><code>if state == &quot;playing&quot;:
+    for event in pygame.event.get():
+        handle(event)</code></div><details class="lesson-exam-marking"><summary>Explain and repair</summary><div>The event queue is only read during play. Process events in every state and restrict movement and scoring to play.</div></details></div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('skill-check'), boxes=root.querySelectorAll('.lesson-lab-feedback');
+ function feedback(n,ok,msg){boxes[n].className='lesson-lab-feedback '+(ok?'correct':'wrong');boxes[n].textContent=msg}
+ root.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+ const ok=Number(b.dataset.pick)===2;feedback(0,ok,ok?"Correct. The score jumps over 500 and still passes the threshold.":"Try again. Trace each statement in order.")});
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();const ok=root.querySelector('input').value.trim()===">=";feedback(1,ok,ok?"Correct. Use the inclusive lower bound for victory.":"Try again. Use the inclusive lower bound for victory.")};
+})();
+</script>
+<section class="lesson-section" id="practice"><h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Graded Tasks</h2>
+<div class="assessment-tasks"><div class="task-item"><span class="task-level remember">Remember</span><p>1. List the three states of Catch the Data.</p></div><div class="task-item"><span class="task-level understand">Understand</span><p>2. Explain why event handling must continue after a loss.</p></div><div class="task-item"><span class="task-level understand">Understand</span><p>3. Calculate the number of packets needed to reach 500 from 370.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>4. Add a progress bar based on the score, capped at full width.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>5. Create a rare golden packet worth 50 points.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>6. Increase speed every 100 points with a maximum speed limit.</p></div><div class="task-item"><span class="task-level analyze">Analyze</span><p>7. Test simultaneous collisions at 490. Explain how two independent if statements can change the outcome.</p></div><div class="task-item"><span class="task-level create">Create</span><p>8. Give the player three lives. Remove each virus after contact, show remaining lives and reset them on restart.</p></div></div>
+</section>
+
+<section class="lesson-section" id="mission"><h2 class="lesson-section-title"><i class="fas fa-rocket"></i> Mars Research Mission · Stage 10</h2>
+<div class="worked-example"><h4>Final mission · 10 marks</h4><p>Collect all four rocks and click at least two gold targets in 20 seconds. Freeze play at the deadline. R restarts a finished round.</p><p><strong>Test your program.</strong> Test timeout, six clicks without collecting rocks, a successful run and a restart.</p><p>Use Python 3 with PyGame 2. The starter includes the previous stage where needed.</p>
+<button type="button" class="lesson-lab-btn" data-py="starter">Download starter .py</button>
+<details class="lesson-exam-marking"><summary>Hint</summary><div>Test the deadline before processing clicks.</div></details><details class="lesson-exam-marking"><summary>Assessment criteria · 2 marks each</summary><div><ol><li>Track elapsed time</li><li>Require both goals</li><li>Stop scoring at timeout</li><li>Show the result</li><li>Reset all round data</li></ol><p>For each criterion award 2 for correct behaviour, 1 for a partially working implementation and 0 if absent or incorrect throughout.</p></div></details>
+<details class="lesson-exam-marking"><summary>View starter code</summary><div><div id="starter"><div class="code-block"><code># Collect all four rocks and click at least two gold targets in 20 seconds. Freeze play at the deadline. R restarts a finished round.
+import pygame
+
+pygame.init()
+WIDTH, HEIGHT = 640, 360
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption(&quot;Mars Research Mission&quot;)
+clock = pygame.time.Clock()
+beacon = pygame.Surface((32, 48), pygame.SRCALPHA)
+pygame.draw.rect(beacon, &quot;white&quot;, (14, 12, 4, 36))
+pygame.draw.circle(beacon, &quot;orange&quot;, (16, 12), 10)
+font = pygame.font.Font(None, 30)
+
+class Rover(pygame.sprite.Sprite):
+    def __init__(self):
+        super().__init__()
+        self.image = pygame.Surface((40, 20), pygame.SRCALPHA)
+        pygame.draw.rect(self.image, &quot;teal&quot;, (0, 0, 40, 16))
+        for x in (8, 32):
+            pygame.draw.circle(self.image, &quot;white&quot;, (x, 15), 5)
+        self.rect = self.image.get_rect(bottomleft=(0, 280))
+        self.x = 0.0
+
+    def update(self, dt):
+        keys = pygame.key.get_pressed()
+        axis = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
+        self.x = max(0, min(WIDTH - 40, self.x + axis * 180 * dt))
+        self.rect.x = round(self.x)
+
+rover = Rover()
+actors = pygame.sprite.Group(rover)
+target = pygame.Rect(60, 100, 40, 40)
+samples = 0
+rocks = [pygame.Rect(x, 264, 16, 16) for x in (120, 260, 400, 550)]
+
+running = True
+while running:
+    dt = min(clock.tick(60) / 1000, 0.1)
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if target.collidepoint(event.pos):
+                samples += 1
+                target.x = 540 if target.x == 60 else 60
+    actors.update(dt)
+    for rock in rocks[:]:
+        if rover.rect.colliderect(rock):
+            rocks.remove(rock)
+            samples += 1
+    screen.fill((16, 27, 48))
+    pygame.draw.circle(screen, (218, 115, 75), (520, 85), 42)
+    pygame.draw.rect(screen, (136, 65, 46), (0, 280, WIDTH, 80))
+    for left in (64, 304, 544):
+        screen.blit(beacon, (left, 232))
+    actors.draw(screen)
+    pygame.draw.rect(screen, &quot;gold&quot;, target, 3)
+    for rock in rocks:
+        pygame.draw.rect(screen, &quot;orange&quot;, rock)
+    text = font.render(f&quot;Samples: {samples}&quot;, True, &quot;white&quot;)
+    screen.blit(text, text.get_rect(topright=(620, 12)))
+    pygame.display.flip()
+
+pygame.quit()
+</code></div></div></div></details>
+<details class="lesson-exam-marking"><summary>Compare with a working solution</summary><div><div id="solution"><div class="code-block"><code>import pygame
+
+pygame.init()
+WIDTH, HEIGHT = 640, 360
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption(&quot;Mars Research Mission&quot;)
+clock = pygame.time.Clock()
+beacon = pygame.Surface((32, 48), pygame.SRCALPHA)
+pygame.draw.rect(beacon, &quot;white&quot;, (14, 12, 4, 36))
+pygame.draw.circle(beacon, &quot;orange&quot;, (16, 12), 10)
+font = pygame.font.Font(None, 30)
+
+class Rover(pygame.sprite.Sprite):
+    def __init__(self):
+        super().__init__()
+        self.image = pygame.Surface((40, 20), pygame.SRCALPHA)
+        pygame.draw.rect(self.image, &quot;teal&quot;, (0, 0, 40, 16))
+        for x in (8, 32):
+            pygame.draw.circle(self.image, &quot;white&quot;, (x, 15), 5)
+        self.rect = self.image.get_rect(bottomleft=(0, 280))
+        self.x = 0.0
+
+    def update(self, dt):
+        keys = pygame.key.get_pressed()
+        axis = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
+        self.x = max(0, min(WIDTH - 40, self.x + axis * 180 * dt))
+        self.rect.x = round(self.x)
+
+rover = Rover()
+actors = pygame.sprite.Group(rover)
+target = pygame.Rect(60, 100, 40, 40)
+samples = 0
+
+def reset():
+    global samples, rocks, started, state
+    samples = 0
+    rocks = [pygame.Rect(x, 264, 16, 16) for x in (120, 260, 400, 550)]
+    rover.x = rover.rect.x = 0
+    target.x = 60
+    started = pygame.time.get_ticks()
+    state = &quot;playing&quot;
+
+reset()
+
+running = True
+while running:
+    dt = min(clock.tick(60) / 1000, 0.1)
+    if state == &quot;playing&quot;:
+        left = max(0, 20 - (pygame.time.get_ticks() - started) // 1000)
+    if state == &quot;playing&quot; and left == 0:
+        state = &quot;lost&quot;
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif state != &quot;playing&quot;:
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
+                reset()
+                left = 20
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if target.collidepoint(event.pos):
+                samples += 1
+                target.x = 540 if target.x == 60 else 60
+    if state == &quot;playing&quot;:
+        actors.update(dt)
+        for rock in rocks[:]:
+            if rover.rect.colliderect(rock):
+                rocks.remove(rock)
+                samples += 1
+        if not rocks and samples &gt;= 6:
+            state = &quot;won&quot;
+    screen.fill((16, 27, 48))
+    pygame.draw.circle(screen, (218, 115, 75), (520, 85), 42)
+    pygame.draw.rect(screen, (136, 65, 46), (0, 280, WIDTH, 80))
+    for left in (64, 304, 544):
+        screen.blit(beacon, (left, 232))
+    actors.draw(screen)
+    pygame.draw.rect(screen, &quot;gold&quot;, target, 3)
+    for rock in rocks:
+        pygame.draw.rect(screen, &quot;orange&quot;, rock)
+    text = font.render(f&quot;Samples: {samples}&quot;, True, &quot;white&quot;)
+    screen.blit(text, text.get_rect(topright=(620, 12)))
+    screen.blit(font.render(f&quot;Time: {left}&quot;, True, &quot;white&quot;), (16, 12))
+    goal = &quot;Collect all 4 rocks + click 2 gold targets&quot;
+    if state != &quot;playing&quot;:
+        goal = f&quot;Mission {state} | R to restart&quot;
+    label = font.render(goal, True, &quot;white&quot;)
+    screen.blit(label, label.get_rect(center=(320, 324)))
+    pygame.display.flip()
+
+pygame.quit()
+</code></div></div><button class="lesson-lab-btn" type="button" data-py="solution">Download solution .py</button></div></details></div>
+</section>
+<script>
+document.querySelectorAll('#mission [data-py]').forEach(b=>b.onclick=()=>{
+ const name=b.dataset.py,src=document.querySelector('#mission #'+name+' code').textContent;
+ const url=URL.createObjectURL(new Blob([src],{type:'text/plain'}));
+ const a=document.createElement('a');a.href=url;a.download='mars-10-'+name+'.py';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+});
+</script>
+<section class="lesson-section" id="exam"><h2 class="lesson-section-title"><i class="fas fa-graduation-cap"></i> Exam Practice · 10 marks</h2>
+<p>One mark per point.</p><div class="quiz-item"><p class="quiz-question">Q1. Name two responsibilities of the playing state that must stop after a loss. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Update movement or spawn objects.</li><li>Process scoring collisions. Accept two distinct valid responsibilities.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">Q2. A packet is worth 10. At 480, three packets and no viruses are caught together. Calculate the score, state and suitable comparison. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>510.</li><li>won.</li><li>Use score &gt;= 500 to handle overshoot.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">Q3. Describe three changes required when restarting after a loss. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Set score to zero.</li><li>Clear falling objects and restore the player.</li><li>Return to the playing state.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">Q4. Give a boundary test for loss priority, with the expected result. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>At 490 collide with one packet and a virus together.</li><li>The state must be lost even though the score reaches 500.</li></ol></div></details></div>
+</section>
+
+<section class="lesson-section" id="quiz"><h2 class="lesson-section-title"><i class="fas fa-check-circle"></i> Self-Check Quiz</h2>
+<div class="quiz-item"><details class="lesson-exam-marking"><summary>1. What does the spawn event do?</summary><div>It requests a new falling object while playing.</div></details></div><div class="quiz-item"><details class="lesson-exam-marking"><summary>2. How many 500 ms intervals fit in two seconds?</summary><div>Four.</div></details></div><div class="quiz-item"><details class="lesson-exam-marking"><summary>3. Does an 80% packet probability guarantee eight packets in ten attempts?</summary><div>No. Individual random samples vary.</div></details></div><div class="quiz-item"><details class="lesson-exam-marking"><summary>4. Why share a FallingObject class?</summary><div>Both kinds share movement and cleanup logic.</div></details></div><div class="quiz-item"><details class="lesson-exam-marking"><summary>5. Why multiply by len(hits)?</summary><div>Several packets may be collected in one update.</div></details></div><div class="quiz-item"><details class="lesson-exam-marking"><summary>6. Which event restarts a finished round?</summary><div>KEYDOWN with K_r.</div></details></div><div class="quiz-item"><details class="lesson-exam-marking"><summary>7. Why use elif for victory?</summary><div>It prevents victory from overwriting a loss in the same update.</div></details></div><div class="quiz-item"><details class="lesson-exam-marking"><summary>8. What should remain active after the game ends?</summary><div>Event handling and rendering the result screen.</div></details></div>
+</section>
+<nav class="lesson-nav">
+                        <a href="collision-detection.html"><span class="nav-label">← Previous</span><span class="nav-title">Collision &amp; Movement</span></a>
+                        <a href="../term4/chatbot-types.html"><span class="nav-label">Next →</span><span class="nav-title">Types &amp; Uses of Chatbots</span></a>
                     </nav>
         </div>
         </div>
