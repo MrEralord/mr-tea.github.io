@@ -12,7 +12,7 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="mr. TEA — CS Knowledge Base">
-    <meta property="og:title" content="Creating Lists &amp;amp; split/join — mr. TEA">
+    <meta property="og:title" content="Creating Lists &amp; split/join — mr. TEA">
     <meta property="og:description" content="Python lists: creation, split(), join(), list comprehension. NIS Grade 11 Programming 11.2.3.1, 11.2.3.2.">
     <meta property="og:url" content="https://mr-tea.net/pages/11-programming/term3/lesson-14-lists-create.html">
     <meta property="og:image" content="https://mr-tea.net/assets/images/OG_mr-tea.net.png">
@@ -65,22 +65,9 @@
                 <h3><i class="fas fa-bullseye"></i> Learning Objectives</h3>
                 <ul class="lesson-lo-list">
                     <li><span class="lo-code">11.2.3.1</span> Create lists in Python</li>
-                    <li><span class="lo-code">11.2.3.2</span> Use the split and join methods</li>
+                    <li><span class="lo-code">11.2.3.2</span> Arrange string output using split() and join()</li>
                 </ul>
             </div>
-
-            <div class="lesson-pdf-block">
-                <div class="lesson-pdf-icon"><i class="fas fa-file-powerpoint"></i></div>
-                <div class="lesson-pdf-info">
-                    <h4>Lesson Presentation</h4>
-                    <p>11.3A-lesson-14-lists-create.pdf · Slides for classroom use</p>
-                </div>
-                <div class="lesson-pdf-actions">
-                    <a href="#" class="lesson-pdf-btn view-btn"><i class="fas fa-eye"></i> View</a>
-                    <a href="#" class="lesson-pdf-btn download-btn"><i class="fas fa-download"></i> Download</a>
-                </div>
-            </div>
-
 
             <section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-lightbulb"></i> Conceptual Anchor</h2>
@@ -164,13 +151,17 @@ nums = [1, 2, 3]
 print("-".join(str(n) for n in nums))  # "1-2-3" ✓</code></div>
 
                 <div class="note-box">
-                    <h4><i class="fas fa-info-circle"></i> split() and join() are Inverses</h4>
+                    <h4><i class="fas fa-info-circle"></i> When can you rebuild the original string?</h4>
                     <p><code>"-".join("2025-02-19".split("-"))</code> = <code>"2025-02-19"</code>. They undo each other
-                        when using the same separator.</p>
+                        when splitting with the same explicit non-empty separator. Default split() collapses whitespace, so exact spacing may be lost.</p>
                 </div>
             </section>
 
-            <section class="lesson-section">
+            
+<section class="lesson-section" id="explore"><h2 class="lesson-section-title"><i class="fas fa-flask"></i> Split and rebuild</h2>
+<div class="lesson-lab" data-lab="0"><p>Compare split() with split(" ") on the same input. Then enter A,,B, and choose comma. Predict the length before each change.</p><label >Input <input type="text" maxlength="80" style="font:inherit;width:100%;padding:.5rem" value="  Atlas  Orbit   Zeta  " autocomplete="off"></label><div class="lesson-lab-options two"><button class="lesson-lab-btn" type="button">Whitespace</button><button class="lesson-lab-btn" type="button">Single space</button><button class="lesson-lab-btn" type="button">Comma</button><button class="lesson-lab-btn" type="button">Reset</button></div><div data-board style="display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0"></div><div class="code-block"><code></code></div><div class="lesson-lab-feedback" role="status"></div></div>
+</section>
+<section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-pencil-alt"></i> Worked Examples</h2>
 
                 <div class="worked-example">
@@ -246,7 +237,23 @@ print(" ".join(sentence.split()[::-1]))</code></div>
                 </div>
             </section>
 
-            <section class="lesson-section">
+            
+<section class="lesson-section" id="skill-check"><h2 class="lesson-section-title"><i class="fas fa-puzzle-piece"></i> Predict, Complete and Debug</h2>
+<div class="lesson-lab"><h4>1 · What does Python print?</h4><div class="code-block"><code>words = &quot;A,,B,&quot;.split(&quot;,&quot;)
+print(len(words))</code></div>
+ <div class="lesson-lab-options three"><button class="lesson-lab-btn" type="button" data-pick="0">2</button><button class="lesson-lab-btn" type="button" data-pick="1">3</button><button class="lesson-lab-btn" type="button" data-pick="2">4</button></div><div class="lesson-lab-feedback" aria-live="polite">Choose one answer.</div>
+ <h4>2 · Complete the code</h4><div class="code-block"><code>names = raw.____(&quot;,&quot;)</code></div><form><label>Missing token <input required autocomplete="off" spellcheck="false" style="max-width:100%;padding:.5rem;font:inherit" aria-label="Missing token"></label> <button class="lesson-lab-btn">Check</button></form><div class="lesson-lab-feedback" aria-live="polite">Enter only the missing part. Python is case-sensitive.</div>
+ <details class="lesson-exam-marking"><summary>Show completed line</summary><div><div class="code-block"><code>names = raw.split(&quot;,&quot;)</code></div></div></details><h4>3 · Find the fault</h4><p>Explain the failure or unexpected result. Repair the code before revealing the answer.</p><div class="code-block"><code>print(&quot;-&quot;.join([7, 9]))</code></div><details class="lesson-exam-marking"><summary>Explain and repair</summary><div>join needs strings. Use "-".join(map(str, [7, 9])).</div></details></div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('skill-check'), boxes=root.querySelectorAll('.lesson-lab-feedback');
+ function feedback(n,ok,msg){boxes[n].className='lesson-lab-feedback '+(ok?'correct':'wrong');boxes[n].textContent=msg}
+ root.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+ const ok=Number(b.dataset.pick)===2;feedback(0,ok,ok?"Correct. Two empty fields count because the separator is explicit.":"Try again. Trace each statement in order.")});
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();const ok=root.querySelector('input').value.trim()==="split";feedback(1,ok,ok?"Correct. Split at each comma.":"Try again. Split at each comma.")};
+})();
+</script><section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Graded Tasks</h2>
                 <div class="assessment-tasks">
                     <div class="task-item"><span class="task-level remember">Remember</span>
@@ -268,14 +275,34 @@ print(" ".join(sentence.split()[::-1]))</code></div>
                         <p>What does <code>list(range(10, 0, -2))</code> produce? What does
                             <code>[x**2 for x in range(5) if x % 2 != 0]</code> produce?</p>
                     </div>
-                    <div class="task-item"><span class="task-level create">Create</span>
+                    <div class="task-item"><span class="task-level apply">Apply</span><p>Clean the line "  A, ,B,, C " and print A / B / C. Explain which step removes empty fields.</p></div><div class="task-item"><span class="task-level analyze">Analyze</span><p>Read five integer distances and output them in reverse order separated by semicolons.</p></div><div class="task-item"><span class="task-level create">Create</span>
                         <p>Build a "sentence scrambler" that takes a sentence, shuffles the word order randomly, and
                             prints the scrambled version using split/join.</p>
                     </div>
                 </div>
             </section>
 
-            <section class="lesson-section">
+            
+<section class="lesson-section" id="league"><h2 class="lesson-section-title"><i class="fas fa-trophy"></i> Robotics League · Stage 1 of 7</h2>
+<div class="worked-example"><h4>Team registration · 10 marks</h4><p>Read one line of team names separated by commas. Trim each name, ignore empty entries and print the names separated by a vertical bar. Keep duplicates for now.</p><p>Run with Python 3. The starter includes any earlier stages. Keep their output and add this stage below it.</p><h4>Sample input</h4><div class="code-block"><code>Zeta, Atlas, , Zeta, Orbit</code></div><details class="lesson-exam-marking"><summary>Expected console output</summary><div><div class="code-block"><code>Zeta | Atlas | Zeta | Orbit</code></div></div></details><details class="lesson-exam-marking"><summary>Try a boundary case</summary><div><div class="code-block"><code> , A,,B, </code></div><p>Expected output</p><div class="code-block"><code>A | B</code></div></div></details><details class="lesson-exam-marking"><summary>Hint</summary><div>Use strip() on each field before deciding whether to append it.</div></details><details class="lesson-exam-marking"><summary>Assessment criteria · 2 marks each</summary><div><ol><li>Split on commas</li><li>Remove surrounding spaces</li><li>Skip empty fields</li><li>Preserve input order</li><li>Join names with the requested separator</li></ol><p>For each criterion award 2 for a complete implementation, 1 for partial success and 0 for no working evidence.</p></div></details><button type="button" class="lesson-lab-btn" data-file="league-01-starter.py">Download starter .py</button><details class="lesson-exam-marking"><summary>View starter</summary><div><div id="league-starter"><div class="code-block"><code># Read one line of team names separated by commas. Trim each name, ignore empty entries and print the names separated by a vertical bar. Keep duplicates for now.
+raw = input()
+teams = []
+
+# TODO: complete stage 1 here.
+</code></div></div></div></details><details class="lesson-exam-marking"><summary>Compare with a complete solution</summary><div><button type="button" class="lesson-lab-btn" data-file="league-01-solution.py">Download solution .py</button><div id="league-solution"><div class="code-block"><code>raw = input()
+teams = []
+for field in raw.split(&quot;,&quot;):
+    name = field.strip()
+    if name:
+        teams.append(name)
+print(&quot; | &quot;.join(teams))
+</code></div></div></div></details></div>
+</section>
+
+<section class="lesson-section" id="exam"><h2 class="lesson-section-title"><i class="fas fa-graduation-cap"></i> Exam Practice · 10 marks</h2>
+<p>Answer all four questions before opening the marking points. Award one mark per point. Equivalent correct Python is accepted.</p><div class="quiz-item"><p class="quiz-question">Q1. Write a statement to read a line of integer scores separated by spaces into a list. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Split the input into tokens.</li><li>Convert each to int and build a list, e.g. list(map(int, input().split())).</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">Q2. For s = "a::b:", give s.split(":") and its length. Explain the final element. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>['a', '', 'b', '']</li><li>Length 4.</li><li>The trailing delimiter leaves an empty field.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">Q3. Create a list of the words in "  red   blue  " and print red-blue. Explain why there are no empty fields. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Use parts = s.split() with the given string stored in s.</li><li>Use print('-'.join(parts)).</li><li>Default split groups whitespace and ignores whitespace at both ends.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">Q4. Why does joining [2, 4] directly fail? Give a working expression with a comma separator. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>The elements are integers and join requires strings.</li><li>','.join(map(str, [2, 4])) or equivalent.</li></ol></div></details></div>
+</section>
+<section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-check-circle"></i> Self-Check Quiz</h2>
                 <div class="quiz-item">
                     <div class="quiz-question">1. What does <code>"a,b,c".split(",")</code> return?</div>
@@ -304,7 +331,10 @@ print(" ".join(sentence.split()[::-1]))</code></div>
                         data-answer="[0, 2, 4, 6] — list comprehension doubling each value in range(4)">Click to reveal
                         answer</div>
                 </div>
-            </section>
+            <div class="quiz-item"><div class="quiz-question">6. What is the result of splitting an empty string with no argument?</div><div class="quiz-answer" data-answer="An empty list.">Click to reveal answer</div></div>
+<div class="quiz-item"><div class="quiz-question">7. What does a trailing explicit delimiter create?</div><div class="quiz-answer" data-answer="A final empty string.">Click to reveal answer</div></div>
+<div class="quiz-item"><div class="quiz-question">8. Which expression creates a shallow copy of a list a?</div><div class="quiz-answer" data-answer="a.copy() or a[:].">Click to reveal answer</div></div>
+</section>
 
             <nav class="lesson-nav">
                         <a href="../term2/lesson-13-string-methods.html"><span class="nav-label">← Previous</span><span class="nav-title">String Methods</span></a>
@@ -325,6 +355,92 @@ print(" ".join(sentence.split()[::-1]))</code></div>
     <script src="/js/sidebar.js"></script>
     <script src="/js/app.js"></script>
     <script src="/js/lesson.js"></script>
+<script>
+(()=>{
+ const root=document.getElementById('explore'),q=s=>root.querySelector(s),out=q('code'),msg=q('[role=status]'),board=q('[data-board]'),input=q('input');
+ const buttons=[...root.querySelectorAll('button')],kind=Number(root.dataset.lab);
+ const initial=input.defaultValue;
+ let a,mode,r,c,n;
+ const reset=()=>{a=[8,3,8];mode=0;r=0;c=0;n=0;input.value=initial};
+ const show=(text,explanation)=>{out.textContent=text;msg.textContent=explanation};
+ const str=v=>JSON.stringify(v);
+ function cell(label,selected=false){
+   const el=document.createElement('span');el.textContent=label;
+   el.style.cssText='padding:.4rem .65rem;border:1px solid var(--border);border-radius:var(--radius-md);overflow-wrap:anywhere;'+(selected?'background:var(--text-primary);color:var(--bg-primary);font-weight:700':'');
+   board.appendChild(el);
+ }
+ function draw(k=-1){
+   if(k===buttons.length-1){reset();k=-1}
+   board.replaceChildren();
+   const s=input.value;
+   if(kind===0){
+     if(k>=0)mode=k;
+     const sep=[null,' ', ','][mode],list=sep===null?(s.trim()?s.trim().split(/\s+/):[]):s.split(sep);
+     list.forEach((v,i)=>cell(i+' → '+str(v),v===''));
+     show('parts = '+str(s)+'.split('+(sep===null?'':str(sep))+')\nlen(parts) → '+list.length+'\n" | ".join(parts) → '+str(list.join(' | ')),sep===null?'Whitespace runs collapse. Leading and trailing whitespace disappears.':'An explicit separator preserves empty fields. Each highlighted field is an empty string.');
+   }else if(kind===1){
+     const before=str(a);let result='None',action='Start';
+     if((k===0||k===1)&&a.length>=14){action='Limit reached';result='Reset or pop first'}
+     else if(k===0){a.push([4,6]);action='a.append([4, 6])'}
+     else if(k===1){a.push(4,6);action='a.extend([4, 6])'}
+     else if(k===2){action='a.pop()';result=a.length?str(a.pop()):'IndexError'}
+     else if(k===3){action='a.remove(8)';const i=a.indexOf(8);if(i<0)result='ValueError';else a.splice(i,1)}
+     a.forEach((v,i)=>cell(i+' → '+str(v),i===a.length-1));
+     show('Before: '+before+'\n'+action+(k<0?'':' → '+result)+'\nAfter: '+str(a),'Length: '+a.length+'. The last item is highlighted. A nested list occupies one position.');
+   }else if(kind===6){
+     if(k>=0)mode=k;
+     const raw=s.trim()?s.trim().split(/\s+/):[],freq=new Map();
+     raw.forEach(v=>freq.set(v,(freq.get(v)||0)+1));
+     if(mode===0)raw.forEach((v,i)=>cell(i+' → '+v));
+     else freq.forEach((v,key)=>cell(mode===1?key:key+' → '+v,v>1));
+     show(['events = text.split()', 'unique = set(events)', 'counts = {}\nfor team in events:\n    counts[team] = counts.get(team, 0) + 1'][mode],
+       ['List length: '+raw.length+'. Use the log to recover the exact order.', 'Distinct teams: '+freq.size+'. Set iteration order is unspecified. The count per team is lost.', 'Key count: '+freq.size+'. Total visits: '+raw.length+'. The counts preserve frequency but cannot reconstruct the full sequence.'][mode]);
+   }else if(kind===2){
+     if(k>=0)mode=k;
+     const raw=s.trim()?s.trim().split(/\s+/):[],unique=[...new Set(raw)];
+     const vals=mode===2?unique:raw;
+     vals.forEach((v,i)=>cell((mode===2?'':i+' → ')+str(v),mode!==2&&i!==raw.indexOf(v)));
+     const items=vals.map(str).join(', ');
+     const repr=['['+items+']','('+items+(vals.length===1?',':'')+')',vals.length?'{'+items+'}':'set()'][mode];
+     show(['list','tuple','set'][mode]+'(text.split()) → '+repr+'\nLength: '+vals.length,['Order and duplicates retained. Items can be replaced.','Order and duplicates retained. A single item requires a comma.','Distinct values only. Display order is illustrative. Python sets have no positional index.'][mode]);
+   }else if(kind===3||kind===4){
+     const grid=kind===3?[[0,0,0],[0,0,0]]:[[6,2,8],[3,7,4]];
+     if(kind===3){
+       if(k===0||k===1)mode=k;
+       if(k===2)n++;
+       if(k===3)c=(c+1)%3;
+       grid[0][c]=n;if(mode===1)grid[1][c]=n;
+     }else{if(k===0)n=(n+1)%6;if(k===1)n=5;if(k===2)mode=1-mode;r=Math.floor(n/3);c=n%3}
+     let total=0;
+     grid.forEach((row,i)=>row.forEach((v,j)=>{
+       const active=kind===3?j===c&&(i===0||mode===1):i*3+j<=n;
+       if(active)total+=v;
+       cell('['+i+']['+j+'] = '+v,active);
+     }));
+     if(kind===3)show((mode?'m = [[0]*3]*2':'m = [[0]*3 for _ in range(2)]')+'\nm[0]['+c+'] = '+n+'\nm → '+str(grid), 'm[0] is m[1] → '+(mode?'True. One write changes both views.':'False. The rows are independent.')+' Each preview rebuilds the grid before writing.');
+     else show('Visited: '+(n+1)+' / 6\nCurrent: m['+r+']['+c+'] = '+grid[r][c]+'\nRunning sum: '+total,mode?'Full column totals: 9, 9, 12. Add vertically.':'Full row totals: 16, 14. Add horizontally.');
+   }else{
+     if(k>=0)mode=k;
+     const d=new Map([['Atlas',0],['Orbit',12],['Zeta',9]]);
+     d.forEach((v,key)=>cell(key+' → '+v,s===key));
+     const found=d.has(s);
+     show(['d['+str(s)+']','d.get('+str(s)+', -1)',str(s)+' in d'][mode]+' → '+(mode===2?(found?'True':'False'):found?d.get(s):mode===1?'-1':'KeyError'),found?'Key found. Zero is a valid stored value.':'Keys are case-sensitive. A default does not insert the missing key.');
+   }
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>draw(i));
+ input.oninput=()=>draw();reset();draw();
+ document.querySelectorAll('.quiz-answer').forEach(el=>{
+ el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-expanded','false');
+ el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};
+ el.addEventListener('click',()=>queueMicrotask(()=>{const open=el.classList.contains('revealed');el.setAttribute('aria-expanded',open);if(!open)el.textContent='Click to reveal answer'}));
+ });
+ document.querySelectorAll('#league [data-file]').forEach(b=>b.onclick=()=>{
+ const file=b.dataset.file,src=document.querySelector(file.includes('starter')?'#league-starter code':'#league-solution code').textContent;
+ const url=URL.createObjectURL(new Blob([src],{type:'text/plain'}));
+ const link=document.createElement('a');link.href=url;link.download=file;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ });
+})();
+</script>
 </body>
 
 </html>

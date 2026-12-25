@@ -12,7 +12,7 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="mr. TEA — CS Knowledge Base">
-    <meta property="og:title" content="Tuples &amp;amp; Type Conversion — mr. TEA">
+    <meta property="og:title" content="Tuples &amp; Type Conversion — mr. TEA">
     <meta property="og:description" content="Python tuples: immutability, packing/unpacking, type conversion between list/tuple/set. NIS Grade 11 Programming 11.2.4.1, 11.2.4.2.">
     <meta property="og:url" content="https://mr-tea.net/pages/11-programming/term3/lesson-16-tuples.html">
     <meta property="og:image" content="https://mr-tea.net/assets/images/OG_mr-tea.net.png">
@@ -64,23 +64,10 @@
             <div class="lesson-lo-card">
                 <h3><i class="fas fa-bullseye"></i> Learning Objectives</h3>
                 <ul class="lesson-lo-list">
-                    <li><span class="lo-code">11.2.4.1</span> Use tuples</li>
+                    <li><span class="lo-code">11.2.4.1</span> Create a tuple</li>
                     <li><span class="lo-code">11.2.4.2</span> Convert types between tuples, lists, and sets</li>
                 </ul>
             </div>
-
-            <div class="lesson-pdf-block">
-                <div class="lesson-pdf-icon"><i class="fas fa-file-powerpoint"></i></div>
-                <div class="lesson-pdf-info">
-                    <h4>Lesson Presentation</h4>
-                    <p>11.3A-lesson-16-tuples.pdf · Slides for classroom use</p>
-                </div>
-                <div class="lesson-pdf-actions">
-                    <a href="#" class="lesson-pdf-btn view-btn"><i class="fas fa-eye"></i> View</a>
-                    <a href="#" class="lesson-pdf-btn download-btn"><i class="fas fa-download"></i> Download</a>
-                </div>
-            </div>
-
 
             <section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-lightbulb"></i> Conceptual Anchor</h2>
@@ -119,7 +106,7 @@ also_empty = tuple()</code></div>
 
                 <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">Tuple vs
                     List</h3>
-                <table class="theory-table">
+                <div style="overflow-x:auto"><table class="theory-table">
                     <thead>
                         <tr>
                             <th>Feature</th>
@@ -144,22 +131,20 @@ also_empty = tuple()</code></div>
                             <td>Dynamic collections</td>
                         </tr>
                         <tr>
-                            <td>Speed</td>
-                            <td>Faster</td>
-                            <td>Slower</td>
+                            <td>Index access</td><td>O(1)</td><td>O(1)</td>
                         </tr>
                         <tr>
                             <td>Can be dict key?</td>
-                            <td>Yes</td>
+                            <td>If all items are hashable</td>
                             <td>No</td>
                         </tr>
                         <tr>
                             <td>Can be set element?</td>
-                            <td>Yes</td>
+                            <td>If all items are hashable</td>
                             <td>No</td>
                         </tr>
                     </tbody>
-                </table>
+                </table></div>
 
                 <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">Tuple
                     Operations</h3>
@@ -225,7 +210,11 @@ clean = sorted(set(data))    # [1, 2, 3, 5]</code></div>
                 </div>
             </section>
 
-            <section class="lesson-section">
+            
+<section class="lesson-section" id="explore"><h2 class="lesson-section-title"><i class="fas fa-flask"></i> Convert without guessing</h2>
+<div class="lesson-lab" data-lab="2"><p>Convert the same tokens into three structures. Try one token and then an empty input. Notice when duplicates disappear.</p><label >Input <input type="text" maxlength="80" style="font:inherit;width:100%;padding:.5rem" value="red blue red" autocomplete="off"></label><div class="lesson-lab-options two"><button class="lesson-lab-btn" type="button">List</button><button class="lesson-lab-btn" type="button">Tuple</button><button class="lesson-lab-btn" type="button">Set</button><button class="lesson-lab-btn" type="button">Reset</button></div><div data-board style="display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0"></div><div class="code-block"><code></code></div><div class="lesson-lab-feedback" role="status"></div></div>
+</section>
+<section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-pencil-alt"></i> Worked Examples</h2>
 
                 <div class="worked-example">
@@ -262,7 +251,7 @@ print(unique_ordered)    # [3, 1, 4, 5, 9, 2, 6]</code></div>
 
                 <div class="worked-example">
                     <h4><span class="step-num">3</span> Tuple as Dictionary Key</h4>
-                    <div class="code-block"><code># Tuples can be dictionary keys (lists cannot!)
+                    <div class="code-block"><code># A pair of integers can be a dictionary key.
 distances = {
     ("Almaty", "Astana"): 1200,
     ("Almaty", "Shymkent"): 700,
@@ -307,7 +296,25 @@ print(f"Distance: {distances[route]} km")</code></div>
                 </div>
             </section>
 
-            <section class="lesson-section">
+            
+<section class="lesson-section" id="skill-check"><h2 class="lesson-section-title"><i class="fas fa-puzzle-piece"></i> Predict, Complete and Debug</h2>
+<div class="lesson-lab"><h4>1 · What does Python print?</h4><div class="code-block"><code>x = (4, [2])
+x[1].append(5)
+print(x)</code></div>
+ <div class="lesson-lab-options three"><button class="lesson-lab-btn" type="button" data-pick="0">TypeError</button><button class="lesson-lab-btn" type="button" data-pick="1">(4, [2, 5])</button><button class="lesson-lab-btn" type="button" data-pick="2">(4, [5])</button></div><div class="lesson-lab-feedback" aria-live="polite">Choose one answer.</div>
+ <h4>2 · Complete the code</h4><div class="code-block"><code>fixed = ____(items)</code></div><form><label>Missing token <input required autocomplete="off" spellcheck="false" style="max-width:100%;padding:.5rem;font:inherit" aria-label="Missing token"></label> <button class="lesson-lab-btn">Check</button></form><div class="lesson-lab-feedback" aria-live="polite">Enter only the missing part. Python is case-sensitive.</div>
+ <details class="lesson-exam-marking"><summary>Show completed line</summary><div><div class="code-block"><code>fixed = tuple(items)</code></div></div></details><h4>3 · Find the fault</h4><p>Explain the failure or unexpected result. Repair the code before revealing the answer.</p><div class="code-block"><code>item = (9)
+print(item[0])</code></div><details class="lesson-exam-marking"><summary>Explain and repair</summary><div>Parentheses alone group an integer. Use item = (9,) to create a tuple.</div></details></div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('skill-check'), boxes=root.querySelectorAll('.lesson-lab-feedback');
+ function feedback(n,ok,msg){boxes[n].className='lesson-lab-feedback '+(ok?'correct':'wrong');boxes[n].textContent=msg}
+ root.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+ const ok=Number(b.dataset.pick)===1;feedback(0,ok,ok?"Correct. The tuple retains the same list reference. The list itself can change.":"Try again. Trace each statement in order.")});
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();const ok=root.querySelector('input').value.trim()==="tuple";feedback(1,ok,ok?"Correct. Convert an iterable into an immutable sequence.":"Try again. Convert an iterable into an immutable sequence.")};
+})();
+</script><section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Graded Tasks</h2>
                 <div class="assessment-tasks">
                     <div class="task-item"><span class="task-level remember">Remember</span>
@@ -327,14 +334,73 @@ print(f"Distance: {distances[route]} km")</code></div>
                         <p>What is the output?
                             <code>a = [1,2,3]; b = tuple(a); c = list(b); c.append(4); print(a, b, c)</code></p>
                     </div>
-                    <div class="task-item"><span class="task-level create">Create</span>
+                    <div class="task-item"><span class="task-level apply">Apply</span><p>Unpack a tuple containing a city and two monthly temperatures. Report the temperature difference.</p></div><div class="task-item"><span class="task-level analyze">Analyze</span><p>Convert a sequence of repeated colours to a tuple and a set. Describe which information each conversion preserves.</p></div><div class="task-item"><span class="task-level create">Create</span>
                         <p>Create a program that stores student records as tuples (name, grade, score) in a list, and
                             allows sorting by any field.</p>
                     </div>
                 </div>
             </section>
 
-            <section class="lesson-section">
+            
+<section class="lesson-section" id="league"><h2 class="lesson-section-title"><i class="fas fa-trophy"></i> Robotics League · Stage 3 of 7</h2>
+<div class="worked-example"><h4>Issue team IDs · 10 marks</h4><p>Freeze the unique names as a tuple. Give the first team ID 101, then 102 and so on. Store each ID and name together as a tuple. Print one record per line.</p><p>Run with Python 3. The starter includes any earlier stages. Keep their output and add this stage below it.</p><h4>Sample input</h4><div class="code-block"><code>Zeta, Atlas, , Zeta, Orbit</code></div><details class="lesson-exam-marking"><summary>Expected console output</summary><div><div class="code-block"><code>Zeta | Atlas | Zeta | Orbit
+Registered: Zeta | Atlas | Orbit
+Alphabetical: Atlas | Orbit | Zeta
+Teams: 3
+101 Zeta
+102 Atlas
+103 Orbit</code></div></div></details><details class="lesson-exam-marking"><summary>Try a boundary case</summary><div><div class="code-block"><code>B,A,B</code></div><p>Expected output</p><div class="code-block"><code>B | A | B
+Registered: B | A
+Alphabetical: A | B
+Teams: 2
+101 B
+102 A</code></div></div></details><details class="lesson-exam-marking"><summary>Hint</summary><div>Use the registration order, even if you printed an alphabetical view.</div></details><details class="lesson-exam-marking"><summary>Assessment criteria · 2 marks each</summary><div><ol><li>Convert to a tuple</li><li>Start at 101</li><li>Generate consecutive IDs</li><li>Store ID and name together</li><li>Unpack and print each record</li></ol><p>For each criterion award 2 for a complete implementation, 1 for partial success and 0 for no working evidence.</p></div></details><button type="button" class="lesson-lab-btn" data-file="league-03-starter.py">Download starter .py</button><details class="lesson-exam-marking"><summary>View starter</summary><div><div id="league-starter"><div class="code-block"><code># Freeze the unique names as a tuple. Give the first team ID 101, then 102 and so on. Store each ID and name together as a tuple. Print one record per line.
+raw = input()
+teams = []
+for field in raw.split(&quot;,&quot;):
+    name = field.strip()
+    if name:
+        teams.append(name)
+print(&quot; | &quot;.join(teams))
+
+unique = []
+for name in teams:
+    if name not in unique:
+        unique.append(name)
+print(&quot;Registered:&quot;, &quot; | &quot;.join(unique))
+print(&quot;Alphabetical:&quot;, &quot; | &quot;.join(sorted(unique)))
+print(&quot;Teams:&quot;, len(unique))
+
+# TODO: complete stage 3 here.
+</code></div></div></div></details><details class="lesson-exam-marking"><summary>Compare with a complete solution</summary><div><button type="button" class="lesson-lab-btn" data-file="league-03-solution.py">Download solution .py</button><div id="league-solution"><div class="code-block"><code>raw = input()
+teams = []
+for field in raw.split(&quot;,&quot;):
+    name = field.strip()
+    if name:
+        teams.append(name)
+print(&quot; | &quot;.join(teams))
+
+unique = []
+for name in teams:
+    if name not in unique:
+        unique.append(name)
+print(&quot;Registered:&quot;, &quot; | &quot;.join(unique))
+print(&quot;Alphabetical:&quot;, &quot; | &quot;.join(sorted(unique)))
+print(&quot;Teams:&quot;, len(unique))
+
+roster = tuple(unique)
+records = []
+for i in range(len(roster)):
+    records.append((101 + i, roster[i]))
+for team_id, name in records:
+    print(team_id, name)
+</code></div></div></div></details></div>
+</section>
+
+<section class="lesson-section" id="exam"><h2 class="lesson-section-title"><i class="fas fa-graduation-cap"></i> Exam Practice · 10 marks</h2>
+<p>Answer all four questions before opening the marking points. Award one mark per point. Equivalent correct Python is accepted.</p><div class="quiz-item"><p class="quiz-question">Q1. What are the types of (8) and (8,)? [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>int</li><li>tuple</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">Q2. Given t = (4, 5, 6), produce (4, 9, 6) using a temporary list. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>a = list(t)</li><li>a[1] = 9</li><li>t = tuple(a)</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">Q3. For a = [2, 1, 2], give tuple(a), len(set(a)) and one reason to keep the tuple. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>(2, 1, 2)</li><li>2</li><li>Preserves positions or duplicates while preventing item reassignment.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">Q4. Can (1, [2]) be a dictionary key? Explain. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>No.</li><li>The nested list is unhashable, so the tuple is unhashable too.</li></ol></div></details></div>
+</section>
+<section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-check-circle"></i> Self-Check Quiz</h2>
                 <div class="quiz-item">
                     <div class="quiz-question">1. How do you create a tuple with one element?</div>
@@ -345,7 +411,7 @@ print(f"Distance: {distances[route]} km")</code></div>
                 <div class="quiz-item">
                     <div class="quiz-question">2. Can tuples be used as dictionary keys?</div>
                     <div class="quiz-answer"
-                        data-answer="Yes — tuples are immutable (hashable), so they can be dict keys. Lists cannot.">
+                        data-answer="Only if every element is hashable. A tuple containing a list cannot be a dictionary key.">
                         Click to reveal answer</div>
                 </div>
                 <div class="quiz-item">
@@ -365,7 +431,10 @@ print(f"Distance: {distances[route]} km")</code></div>
                         data-answer="Only 2: .count(x) and .index(x) — because tuples are immutable, no add/remove methods exist">
                         Click to reveal answer</div>
                 </div>
-            </section>
+            <div class="quiz-item"><div class="quiz-question">6. Does converting a tuple to a list change the original?</div><div class="quiz-answer" data-answer="No. A new outer list is created.">Click to reveal answer</div></div>
+<div class="quiz-item"><div class="quiz-question">7. What must be true of all elements in a tuple used as a key?</div><div class="quiz-answer" data-answer="Each element must be hashable.">Click to reveal answer</div></div>
+<div class="quiz-item"><div class="quiz-question">8. Can a list inside a tuple change?</div><div class="quiz-answer" data-answer="Yes. The tuple still refers to the same list.">Click to reveal answer</div></div>
+</section>
 
             <nav class="lesson-nav">
                         <a href="lesson-15-list-methods.html"><span class="nav-label">← Previous</span><span class="nav-title">List Methods</span></a>
@@ -386,6 +455,92 @@ print(f"Distance: {distances[route]} km")</code></div>
     <script src="/js/sidebar.js"></script>
     <script src="/js/app.js"></script>
     <script src="/js/lesson.js"></script>
+<script>
+(()=>{
+ const root=document.getElementById('explore'),q=s=>root.querySelector(s),out=q('code'),msg=q('[role=status]'),board=q('[data-board]'),input=q('input');
+ const buttons=[...root.querySelectorAll('button')],kind=Number(root.dataset.lab);
+ const initial=input.defaultValue;
+ let a,mode,r,c,n;
+ const reset=()=>{a=[8,3,8];mode=0;r=0;c=0;n=0;input.value=initial};
+ const show=(text,explanation)=>{out.textContent=text;msg.textContent=explanation};
+ const str=v=>JSON.stringify(v);
+ function cell(label,selected=false){
+   const el=document.createElement('span');el.textContent=label;
+   el.style.cssText='padding:.4rem .65rem;border:1px solid var(--border);border-radius:var(--radius-md);overflow-wrap:anywhere;'+(selected?'background:var(--text-primary);color:var(--bg-primary);font-weight:700':'');
+   board.appendChild(el);
+ }
+ function draw(k=-1){
+   if(k===buttons.length-1){reset();k=-1}
+   board.replaceChildren();
+   const s=input.value;
+   if(kind===0){
+     if(k>=0)mode=k;
+     const sep=[null,' ', ','][mode],list=sep===null?(s.trim()?s.trim().split(/\s+/):[]):s.split(sep);
+     list.forEach((v,i)=>cell(i+' → '+str(v),v===''));
+     show('parts = '+str(s)+'.split('+(sep===null?'':str(sep))+')\nlen(parts) → '+list.length+'\n" | ".join(parts) → '+str(list.join(' | ')),sep===null?'Whitespace runs collapse. Leading and trailing whitespace disappears.':'An explicit separator preserves empty fields. Each highlighted field is an empty string.');
+   }else if(kind===1){
+     const before=str(a);let result='None',action='Start';
+     if((k===0||k===1)&&a.length>=14){action='Limit reached';result='Reset or pop first'}
+     else if(k===0){a.push([4,6]);action='a.append([4, 6])'}
+     else if(k===1){a.push(4,6);action='a.extend([4, 6])'}
+     else if(k===2){action='a.pop()';result=a.length?str(a.pop()):'IndexError'}
+     else if(k===3){action='a.remove(8)';const i=a.indexOf(8);if(i<0)result='ValueError';else a.splice(i,1)}
+     a.forEach((v,i)=>cell(i+' → '+str(v),i===a.length-1));
+     show('Before: '+before+'\n'+action+(k<0?'':' → '+result)+'\nAfter: '+str(a),'Length: '+a.length+'. The last item is highlighted. A nested list occupies one position.');
+   }else if(kind===6){
+     if(k>=0)mode=k;
+     const raw=s.trim()?s.trim().split(/\s+/):[],freq=new Map();
+     raw.forEach(v=>freq.set(v,(freq.get(v)||0)+1));
+     if(mode===0)raw.forEach((v,i)=>cell(i+' → '+v));
+     else freq.forEach((v,key)=>cell(mode===1?key:key+' → '+v,v>1));
+     show(['events = text.split()', 'unique = set(events)', 'counts = {}\nfor team in events:\n    counts[team] = counts.get(team, 0) + 1'][mode],
+       ['List length: '+raw.length+'. Use the log to recover the exact order.', 'Distinct teams: '+freq.size+'. Set iteration order is unspecified. The count per team is lost.', 'Key count: '+freq.size+'. Total visits: '+raw.length+'. The counts preserve frequency but cannot reconstruct the full sequence.'][mode]);
+   }else if(kind===2){
+     if(k>=0)mode=k;
+     const raw=s.trim()?s.trim().split(/\s+/):[],unique=[...new Set(raw)];
+     const vals=mode===2?unique:raw;
+     vals.forEach((v,i)=>cell((mode===2?'':i+' → ')+str(v),mode!==2&&i!==raw.indexOf(v)));
+     const items=vals.map(str).join(', ');
+     const repr=['['+items+']','('+items+(vals.length===1?',':'')+')',vals.length?'{'+items+'}':'set()'][mode];
+     show(['list','tuple','set'][mode]+'(text.split()) → '+repr+'\nLength: '+vals.length,['Order and duplicates retained. Items can be replaced.','Order and duplicates retained. A single item requires a comma.','Distinct values only. Display order is illustrative. Python sets have no positional index.'][mode]);
+   }else if(kind===3||kind===4){
+     const grid=kind===3?[[0,0,0],[0,0,0]]:[[6,2,8],[3,7,4]];
+     if(kind===3){
+       if(k===0||k===1)mode=k;
+       if(k===2)n++;
+       if(k===3)c=(c+1)%3;
+       grid[0][c]=n;if(mode===1)grid[1][c]=n;
+     }else{if(k===0)n=(n+1)%6;if(k===1)n=5;if(k===2)mode=1-mode;r=Math.floor(n/3);c=n%3}
+     let total=0;
+     grid.forEach((row,i)=>row.forEach((v,j)=>{
+       const active=kind===3?j===c&&(i===0||mode===1):i*3+j<=n;
+       if(active)total+=v;
+       cell('['+i+']['+j+'] = '+v,active);
+     }));
+     if(kind===3)show((mode?'m = [[0]*3]*2':'m = [[0]*3 for _ in range(2)]')+'\nm[0]['+c+'] = '+n+'\nm → '+str(grid), 'm[0] is m[1] → '+(mode?'True. One write changes both views.':'False. The rows are independent.')+' Each preview rebuilds the grid before writing.');
+     else show('Visited: '+(n+1)+' / 6\nCurrent: m['+r+']['+c+'] = '+grid[r][c]+'\nRunning sum: '+total,mode?'Full column totals: 9, 9, 12. Add vertically.':'Full row totals: 16, 14. Add horizontally.');
+   }else{
+     if(k>=0)mode=k;
+     const d=new Map([['Atlas',0],['Orbit',12],['Zeta',9]]);
+     d.forEach((v,key)=>cell(key+' → '+v,s===key));
+     const found=d.has(s);
+     show(['d['+str(s)+']','d.get('+str(s)+', -1)',str(s)+' in d'][mode]+' → '+(mode===2?(found?'True':'False'):found?d.get(s):mode===1?'-1':'KeyError'),found?'Key found. Zero is a valid stored value.':'Keys are case-sensitive. A default does not insert the missing key.');
+   }
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>draw(i));
+ input.oninput=()=>draw();reset();draw();
+ document.querySelectorAll('.quiz-answer').forEach(el=>{
+ el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-expanded','false');
+ el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};
+ el.addEventListener('click',()=>queueMicrotask(()=>{const open=el.classList.contains('revealed');el.setAttribute('aria-expanded',open);if(!open)el.textContent='Click to reveal answer'}));
+ });
+ document.querySelectorAll('#league [data-file]').forEach(b=>b.onclick=()=>{
+ const file=b.dataset.file,src=document.querySelector(file.includes('starter')?'#league-starter code':'#league-solution code').textContent;
+ const url=URL.createObjectURL(new Blob([src],{type:'text/plain'}));
+ const link=document.createElement('a');link.href=url;link.download=file;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ });
+})();
+</script>
 </body>
 
 </html>

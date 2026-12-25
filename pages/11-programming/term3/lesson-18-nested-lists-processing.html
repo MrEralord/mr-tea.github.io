@@ -68,18 +68,6 @@
                 </ul>
             </div>
 
-            <div class="lesson-pdf-block">
-                <div class="lesson-pdf-icon"><i class="fas fa-file-powerpoint"></i></div>
-                <div class="lesson-pdf-info">
-                    <h4>Lesson Presentation</h4>
-                    <p>11.3A-lesson-18-nested-lists-processing.pdf · Slides for classroom use</p>
-                </div>
-                <div class="lesson-pdf-actions">
-                    <a href="#" class="lesson-pdf-btn view-btn"><i class="fas fa-eye"></i> View</a>
-                    <a href="#" class="lesson-pdf-btn download-btn"><i class="fas fa-download"></i> Download</a>
-                </div>
-            </div>
-
             <section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-lightbulb"></i> Conceptual Anchor</h2>
                 <div class="analogy-box">
@@ -107,7 +95,7 @@ for i in range(rows):
         print(f"cell({i},{j}) = {matrix[i][j]}")</code></div>
 
                 <h3 style="font-size:1rem;margin-top:var(--space-md);margin-bottom:var(--space-sm);color:var(--text-primary);">2. Row Sums vs Column Sums</h3>
-                <table class="theory-table">
+                <div style="overflow-x:auto"><table class="theory-table">
                     <thead>
                         <tr>
                             <th>Calculation</th>
@@ -127,10 +115,10 @@ for i in range(rows):
                             <td>Outer loop runs across columns <code>j</code>, inner loop sums down rows <code>i</code>.</td>
                         </tr>
                     </tbody>
-                </table>
+                </table></div>
 
                 <h3 style="font-size:1rem;margin-top:var(--space-md);margin-bottom:var(--space-sm);color:var(--text-primary);">3. Diagonal Rules for $N \times N$ Square Matrices</h3>
-                <table class="theory-table">
+                <div style="overflow-x:auto"><table class="theory-table">
                     <thead>
                         <tr>
                             <th>Region</th>
@@ -160,10 +148,14 @@ for i in range(rows):
                             <td>Lower triangular matrix</td>
                         </tr>
                     </tbody>
-                </table>
+                </table></div>
             </section>
 
-            <section class="lesson-section">
+            
+<section class="lesson-section" id="explore"><h2 class="lesson-section-title"><i class="fas fa-flask"></i> Trace a rectangular grid</h2>
+<div class="lesson-lab" data-lab="4"><p>The first cell is already included. Predict each running total before advancing. Verify that the row totals and column totals give the same grand total.</p><label hidden>Input <input type="text" maxlength="80" style="font:inherit;width:100%;padding:.5rem" value="" autocomplete="off"></label><div class="lesson-lab-options two"><button class="lesson-lab-btn" type="button">Next cell</button><button class="lesson-lab-btn" type="button">Finish scan</button><button class="lesson-lab-btn" type="button">Rows ↔ columns</button><button class="lesson-lab-btn" type="button">Reset</button></div><div data-board style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:1rem 0"></div><div class="code-block"><code></code></div><div class="lesson-lab-feedback" role="status"></div></div>
+</section>
+<section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-code"></i> Worked Examples</h2>
 
                 <div class="worked-example">
@@ -190,7 +182,7 @@ print(f"Maximum value: {max_val} at Row {max_row}, Column {max_col}")
 
                 <div class="worked-example">
                     <h4><span class="step-num">2</span> Calculating Main and Secondary Diagonal Sums</h4>
-                    <p>Summing both diagonals in a single loop with $O(N)$ time complexity:</p>
+                    <p>Summing both diagonals in a single loop with O(N) time complexity:</p>
                     <div class="code-block"><code>n = 3
 grid = [
     [1, 2, 3],
@@ -211,7 +203,7 @@ print(f"Secondary diagonal sum: {sec_sum}")</code></div>
 
                 <div class="worked-example">
                     <h4><span class="step-num">3</span> Matrix Transposition (Flipping Rows and Columns)</h4>
-                    <p>Convert an $M \times N$ matrix into an $N \times M$ transposed matrix:</p>
+                    <p>Convert an $M \times N matrix into an N \times M$ transposed matrix:</p>
                     <div class="code-block"><code>table = [
     ["Alice", 95, "A"],
     ["Bob",   82, "B"],
@@ -236,11 +228,11 @@ for line in transposed_fast:
                 <h2 class="lesson-section-title"><i class="fas fa-exclamation-triangle"></i> Pitfalls &amp; Common Errors</h2>
                 <div class="pitfall-box">
                     <h4><i class="fas fa-bug"></i> Non-Square Matrices and Diagonal Assumptions</h4>
-                    <p>Diagonals only make mathematical sense for square ($N \times N$) matrices. If a matrix is rectangular ($3 \times 5$), accessing <code>matrix[i][n - 1 - i]</code> where $n = 3$ will ignore the remaining columns!</p>
+                    <p>Diagonals only make mathematical sense for square ($N \times N$) matrices. If a matrix is rectangular ($3 \times 5$), accessing <code>matrix[i][n - 1 - i]</code> where n = 3 will ignore the remaining columns!</p>
                 </div>
                 <div class="pitfall-box">
                     <h4><i class="fas fa-bug"></i> O(N²) when O(N) is Possible</h4>
-                    <p>To access diagonal elements, beginners often write nested loops with <code>if i == j:</code>, which takes $N^2$ iterations. A single loop <code>for i in range(n): total += matrix[i][i]</code> does it in $N$ operations.</p>
+                    <p>To access diagonal elements, beginners often write nested loops with <code>if i == j:</code>, which takes N² iterations. A single loop <code>for i in range(n): total += matrix[i][i]</code> does it in N operations.</p>
                 </div>
             </section>
 
@@ -256,11 +248,29 @@ for line in transposed_fast:
                 </div>
             </section>
 
-            <section class="lesson-section">
+            
+<section class="lesson-section" id="skill-check"><h2 class="lesson-section-title"><i class="fas fa-puzzle-piece"></i> Predict, Complete and Debug</h2>
+<div class="lesson-lab"><h4>1 · What does Python print?</h4><div class="code-block"><code>m = [[2, 9, 4], [5, 1, 6]]
+print(sum(row[1] for row in m))</code></div>
+ <div class="lesson-lab-options three"><button class="lesson-lab-btn" type="button" data-pick="0">15</button><button class="lesson-lab-btn" type="button" data-pick="1">10</button><button class="lesson-lab-btn" type="button" data-pick="2">12</button></div><div class="lesson-lab-feedback" aria-live="polite">Choose one answer.</div>
+ <h4>2 · Complete the code</h4><div class="code-block"><code>width = ____(m[0])</code></div><form><label>Missing token <input required autocomplete="off" spellcheck="false" style="max-width:100%;padding:.5rem;font:inherit" aria-label="Missing token"></label> <button class="lesson-lab-btn">Check</button></form><div class="lesson-lab-feedback" aria-live="polite">Enter only the missing part. Python is case-sensitive.</div>
+ <details class="lesson-exam-marking"><summary>Show completed line</summary><div><div class="code-block"><code>width = len(m[0])</code></div></div></details><h4>3 · Find the fault</h4><p>Explain the failure or unexpected result. Repair the code before revealing the answer.</p><div class="code-block"><code>best = 0
+for row in [[-8, -2], [-5, -3]]:
+    best = max(best, max(row))</code></div><details class="lesson-exam-marking"><summary>Explain and repair</summary><div>Zero is larger than every reading. Start with the first actual value or use max(max(row) for row in m) for non-empty rows.</div></details></div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('skill-check'), boxes=root.querySelectorAll('.lesson-lab-feedback');
+ function feedback(n,ok,msg){boxes[n].className='lesson-lab-feedback '+(ok?'correct':'wrong');boxes[n].textContent=msg}
+ root.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+ const ok=Number(b.dataset.pick)===1;feedback(0,ok,ok?"Correct. Index 1 selects the second column, so add 9 and 1.":"Try again. Trace each statement in order.")});
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();const ok=root.querySelector('input').value.trim()==="len";feedback(1,ok,ok?"Correct. Count columns in the first row of a non-empty grid.":"Try again. Count columns in the first row of a non-empty grid.")};
+})();
+</script><section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Graded Tasks</h2>
                 <div class="assessment-tasks">
                     <div class="task-item"><span class="task-level remember">Remember</span>
-                        <p>State the relationship between row index $i$ and column index $j$ for cells on the secondary diagonal of an $N \times N$ matrix.</p>
+                        <p>State the relationship between row index i and column index j for cells on the secondary diagonal of an $N \times N$ matrix.</p>
                     </div>
                     <div class="task-item"><span class="task-level understand">Understand</span>
                         <p>Explain how <code>zip(*matrix)</code> works to transpose a matrix in Python.</p>
@@ -271,13 +281,136 @@ for line in transposed_fast:
                     <div class="task-item"><span class="task-level analyze">Analyze</span>
                         <p>Write an algorithm to determine whether a given square matrix is symmetric with respect to its main diagonal.</p>
                     </div>
-                    <div class="task-item"><span class="task-level create">Create</span>
+                    <div class="task-item"><span class="task-level apply">Apply</span><p>Print the column totals for a 2 × 4 sales grid without transposing it.</p></div><div class="task-item"><span class="task-level analyze">Analyze</span><p>Find all positions of the largest value in a table containing negative numbers and ties.</p></div><div class="task-item"><span class="task-level create">Create</span><p>Compare a square matrix with its transpose and report whether it is symmetric. Reject rectangular non-square input first.</p></div><div class="task-item"><span class="task-level create">Create</span>
                         <p>Build a "Magic Square Checker": verify whether an $N \times N$ grid has equal sums for all rows, all columns, and both diagonals.</p>
                     </div>
                 </div>
             </section>
 
-            <section class="lesson-section">
+            
+<section class="lesson-section" id="league"><h2 class="lesson-section-title"><i class="fas fa-trophy"></i> Robotics League · Stage 5 of 7</h2>
+<div class="worked-example"><h4>Compare rounds · 10 marks</h4><p>Calculate each team total and the total for each round. Show all teams sharing the highest total. Handle an empty register without calling max on an empty list.</p><p>Run with Python 3. The starter includes any earlier stages. Keep their output and add this stage below it.</p><h4>Sample input</h4><div class="code-block"><code>Zeta, Atlas, , Zeta, Orbit
+10 8 7
+9 9 7
+6 8 8</code></div><details class="lesson-exam-marking"><summary>Expected console output</summary><div><div class="code-block"><code>Zeta | Atlas | Zeta | Orbit
+Registered: Zeta | Atlas | Orbit
+Alphabetical: Atlas | Orbit | Zeta
+Teams: 3
+101 Zeta
+102 Atlas
+103 Orbit
+[[10, 8, 7], [9, 9, 7], [6, 8, 8]]
+Team totals: [25, 25, 22]
+Round totals: [25, 25, 22]
+Leader: Zeta
+Leader: Atlas</code></div></div></details><details class="lesson-exam-marking"><summary>Try a boundary case</summary><div><div class="code-block"><code>A,B
+0 0 0
+0 0 0</code></div><p>Expected output</p><div class="code-block"><code>A | B
+Registered: A | B
+Alphabetical: A | B
+Teams: 2
+101 A
+102 B
+[[0, 0, 0], [0, 0, 0]]
+Team totals: [0, 0]
+Round totals: [0, 0, 0]
+Leader: A
+Leader: B</code></div></div></details><details class="lesson-exam-marking"><summary>Hint</summary><div>A row follows one team. A column follows one round across teams.</div></details><details class="lesson-exam-marking"><summary>Assessment criteria · 2 marks each</summary><div><ol><li>Calculate row totals</li><li>Accumulate three column totals</li><li>Find the maximum safely</li><li>Report every tied leader</li><li>Keep teams matched to rows</li></ol><p>For each criterion award 2 for a complete implementation, 1 for partial success and 0 for no working evidence.</p></div></details><button type="button" class="lesson-lab-btn" data-file="league-05-starter.py">Download starter .py</button><details class="lesson-exam-marking"><summary>View starter</summary><div><div id="league-starter"><div class="code-block"><code># Calculate each team total and the total for each round. Show all teams sharing the highest total. Handle an empty register without calling max on an empty list.
+raw = input()
+teams = []
+for field in raw.split(&quot;,&quot;):
+    name = field.strip()
+    if name:
+        teams.append(name)
+print(&quot; | &quot;.join(teams))
+
+unique = []
+for name in teams:
+    if name not in unique:
+        unique.append(name)
+print(&quot;Registered:&quot;, &quot; | &quot;.join(unique))
+print(&quot;Alphabetical:&quot;, &quot; | &quot;.join(sorted(unique)))
+print(&quot;Teams:&quot;, len(unique))
+
+roster = tuple(unique)
+records = []
+for i in range(len(roster)):
+    records.append((101 + i, roster[i]))
+for team_id, name in records:
+    print(team_id, name)
+
+scores = []
+for team_id, name in records:
+    while True:
+        try:
+            row = list(map(int, input().split()))
+        except ValueError:
+            print(&quot;Retry&quot;, team_id)
+            continue
+        if len(row) == 3 and min(row) &gt;= 0 and max(row) &lt;= 10:
+            scores.append(row)
+            break
+        print(&quot;Retry&quot;, team_id)
+print(scores)
+
+# TODO: complete stage 5 here.
+</code></div></div></div></details><details class="lesson-exam-marking"><summary>Compare with a complete solution</summary><div><button type="button" class="lesson-lab-btn" data-file="league-05-solution.py">Download solution .py</button><div id="league-solution"><div class="code-block"><code>raw = input()
+teams = []
+for field in raw.split(&quot;,&quot;):
+    name = field.strip()
+    if name:
+        teams.append(name)
+print(&quot; | &quot;.join(teams))
+
+unique = []
+for name in teams:
+    if name not in unique:
+        unique.append(name)
+print(&quot;Registered:&quot;, &quot; | &quot;.join(unique))
+print(&quot;Alphabetical:&quot;, &quot; | &quot;.join(sorted(unique)))
+print(&quot;Teams:&quot;, len(unique))
+
+roster = tuple(unique)
+records = []
+for i in range(len(roster)):
+    records.append((101 + i, roster[i]))
+for team_id, name in records:
+    print(team_id, name)
+
+scores = []
+for team_id, name in records:
+    while True:
+        try:
+            row = list(map(int, input().split()))
+        except ValueError:
+            print(&quot;Retry&quot;, team_id)
+            continue
+        if len(row) == 3 and min(row) &gt;= 0 and max(row) &lt;= 10:
+            scores.append(row)
+            break
+        print(&quot;Retry&quot;, team_id)
+print(scores)
+
+totals = []
+rounds = [0, 0, 0]
+for i in range(len(scores)):
+    totals.append(sum(scores[i]))
+    for j in range(3):
+        rounds[j] += scores[i][j]
+print(&quot;Team totals:&quot;, totals)
+print(&quot;Round totals:&quot;, rounds)
+if totals:
+    best = max(totals)
+    for i in range(len(totals)):
+        if totals[i] == best:
+            print(&quot;Leader:&quot;, roster[i])
+</code></div></div></div></details></div>
+</section>
+
+<section class="lesson-section" id="exam"><h2 class="lesson-section-title"><i class="fas fa-graduation-cap"></i> Exam Practice · 10 marks</h2>
+<p>Answer all four questions before opening the marking points. Award one mark per point. Equivalent correct Python is accepted.</p><div class="quiz-item"><p class="quiz-question">Q1. For m = [[4, 8, 1], [6, 2, 9]], give the first row total and last column total. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>13</li><li>10</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">Q2. Write an algorithm to find the maximum of a non-empty rectangular table of negative temperatures. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Initialise from an actual cell.</li><li>Inspect every value.</li><li>Retain larger values and report the result. Accept max(max(row) for row in m).</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">Q3. Transpose [[1, 2, 3], [4, 5, 6]]. State the new dimensions and the result. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>3 rows.</li><li>2 columns.</li><li>[[1, 4], [2, 5], [3, 6]]</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">Q4. Why use a nested list for daily temperature readings across several stations? [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Row and column indices encode station and day.</li><li>A flat list would require a separate rule to recover those positions.</li></ol></div></details></div>
+</section>
+<section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-check-circle"></i> Self-Check Quiz</h2>
                 <div class="quiz-item">
                     <div class="quiz-question">1. How do you find the sum of all elements in row 2 of <code>m</code>?</div>
@@ -299,7 +432,10 @@ for line in transposed_fast:
                     <div class="quiz-question">5. How can you unpack rows of a matrix into column tuples?</div>
                     <div class="quiz-answer" data-answer="zip(*matrix).">Click to reveal answer</div>
                 </div>
-            </section>
+            <div class="quiz-item"><div class="quiz-question">6. What is the secondary diagonal column for row i in an n by n grid?</div><div class="quiz-answer" data-answer="n - 1 - i">Click to reveal answer</div></div>
+<div class="quiz-item"><div class="quiz-question">7. What shape results when a 2 by 5 matrix is transposed?</div><div class="quiz-answer" data-answer="5 by 2.">Click to reveal answer</div></div>
+<div class="quiz-item"><div class="quiz-question">8. What counts the central item twice in an odd square?</div><div class="quiz-answer" data-answer="Adding both diagonal sums without correcting for the shared centre.">Click to reveal answer</div></div>
+</section>
 
             <nav class="lesson-nav">
                 <a href="lesson-17-nested-lists-create.html"><span class="nav-label">← Previous</span><span class="nav-title">Nested Lists: Creation &amp; Input</span></a>
@@ -320,6 +456,92 @@ for line in transposed_fast:
     <script src="/js/sidebar.js"></script>
     <script src="/js/app.js"></script>
     <script src="/js/lesson.js"></script>
+<script>
+(()=>{
+ const root=document.getElementById('explore'),q=s=>root.querySelector(s),out=q('code'),msg=q('[role=status]'),board=q('[data-board]'),input=q('input');
+ const buttons=[...root.querySelectorAll('button')],kind=Number(root.dataset.lab);
+ const initial=input.defaultValue;
+ let a,mode,r,c,n;
+ const reset=()=>{a=[8,3,8];mode=0;r=0;c=0;n=0;input.value=initial};
+ const show=(text,explanation)=>{out.textContent=text;msg.textContent=explanation};
+ const str=v=>JSON.stringify(v);
+ function cell(label,selected=false){
+   const el=document.createElement('span');el.textContent=label;
+   el.style.cssText='padding:.4rem .65rem;border:1px solid var(--border);border-radius:var(--radius-md);overflow-wrap:anywhere;'+(selected?'background:var(--text-primary);color:var(--bg-primary);font-weight:700':'');
+   board.appendChild(el);
+ }
+ function draw(k=-1){
+   if(k===buttons.length-1){reset();k=-1}
+   board.replaceChildren();
+   const s=input.value;
+   if(kind===0){
+     if(k>=0)mode=k;
+     const sep=[null,' ', ','][mode],list=sep===null?(s.trim()?s.trim().split(/\s+/):[]):s.split(sep);
+     list.forEach((v,i)=>cell(i+' → '+str(v),v===''));
+     show('parts = '+str(s)+'.split('+(sep===null?'':str(sep))+')\nlen(parts) → '+list.length+'\n" | ".join(parts) → '+str(list.join(' | ')),sep===null?'Whitespace runs collapse. Leading and trailing whitespace disappears.':'An explicit separator preserves empty fields. Each highlighted field is an empty string.');
+   }else if(kind===1){
+     const before=str(a);let result='None',action='Start';
+     if((k===0||k===1)&&a.length>=14){action='Limit reached';result='Reset or pop first'}
+     else if(k===0){a.push([4,6]);action='a.append([4, 6])'}
+     else if(k===1){a.push(4,6);action='a.extend([4, 6])'}
+     else if(k===2){action='a.pop()';result=a.length?str(a.pop()):'IndexError'}
+     else if(k===3){action='a.remove(8)';const i=a.indexOf(8);if(i<0)result='ValueError';else a.splice(i,1)}
+     a.forEach((v,i)=>cell(i+' → '+str(v),i===a.length-1));
+     show('Before: '+before+'\n'+action+(k<0?'':' → '+result)+'\nAfter: '+str(a),'Length: '+a.length+'. The last item is highlighted. A nested list occupies one position.');
+   }else if(kind===6){
+     if(k>=0)mode=k;
+     const raw=s.trim()?s.trim().split(/\s+/):[],freq=new Map();
+     raw.forEach(v=>freq.set(v,(freq.get(v)||0)+1));
+     if(mode===0)raw.forEach((v,i)=>cell(i+' → '+v));
+     else freq.forEach((v,key)=>cell(mode===1?key:key+' → '+v,v>1));
+     show(['events = text.split()', 'unique = set(events)', 'counts = {}\nfor team in events:\n    counts[team] = counts.get(team, 0) + 1'][mode],
+       ['List length: '+raw.length+'. Use the log to recover the exact order.', 'Distinct teams: '+freq.size+'. Set iteration order is unspecified. The count per team is lost.', 'Key count: '+freq.size+'. Total visits: '+raw.length+'. The counts preserve frequency but cannot reconstruct the full sequence.'][mode]);
+   }else if(kind===2){
+     if(k>=0)mode=k;
+     const raw=s.trim()?s.trim().split(/\s+/):[],unique=[...new Set(raw)];
+     const vals=mode===2?unique:raw;
+     vals.forEach((v,i)=>cell((mode===2?'':i+' → ')+str(v),mode!==2&&i!==raw.indexOf(v)));
+     const items=vals.map(str).join(', ');
+     const repr=['['+items+']','('+items+(vals.length===1?',':'')+')',vals.length?'{'+items+'}':'set()'][mode];
+     show(['list','tuple','set'][mode]+'(text.split()) → '+repr+'\nLength: '+vals.length,['Order and duplicates retained. Items can be replaced.','Order and duplicates retained. A single item requires a comma.','Distinct values only. Display order is illustrative. Python sets have no positional index.'][mode]);
+   }else if(kind===3||kind===4){
+     const grid=kind===3?[[0,0,0],[0,0,0]]:[[6,2,8],[3,7,4]];
+     if(kind===3){
+       if(k===0||k===1)mode=k;
+       if(k===2)n++;
+       if(k===3)c=(c+1)%3;
+       grid[0][c]=n;if(mode===1)grid[1][c]=n;
+     }else{if(k===0)n=(n+1)%6;if(k===1)n=5;if(k===2)mode=1-mode;r=Math.floor(n/3);c=n%3}
+     let total=0;
+     grid.forEach((row,i)=>row.forEach((v,j)=>{
+       const active=kind===3?j===c&&(i===0||mode===1):i*3+j<=n;
+       if(active)total+=v;
+       cell('['+i+']['+j+'] = '+v,active);
+     }));
+     if(kind===3)show((mode?'m = [[0]*3]*2':'m = [[0]*3 for _ in range(2)]')+'\nm[0]['+c+'] = '+n+'\nm → '+str(grid), 'm[0] is m[1] → '+(mode?'True. One write changes both views.':'False. The rows are independent.')+' Each preview rebuilds the grid before writing.');
+     else show('Visited: '+(n+1)+' / 6\nCurrent: m['+r+']['+c+'] = '+grid[r][c]+'\nRunning sum: '+total,mode?'Full column totals: 9, 9, 12. Add vertically.':'Full row totals: 16, 14. Add horizontally.');
+   }else{
+     if(k>=0)mode=k;
+     const d=new Map([['Atlas',0],['Orbit',12],['Zeta',9]]);
+     d.forEach((v,key)=>cell(key+' → '+v,s===key));
+     const found=d.has(s);
+     show(['d['+str(s)+']','d.get('+str(s)+', -1)',str(s)+' in d'][mode]+' → '+(mode===2?(found?'True':'False'):found?d.get(s):mode===1?'-1':'KeyError'),found?'Key found. Zero is a valid stored value.':'Keys are case-sensitive. A default does not insert the missing key.');
+   }
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>draw(i));
+ input.oninput=()=>draw();reset();draw();
+ document.querySelectorAll('.quiz-answer').forEach(el=>{
+ el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-expanded','false');
+ el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};
+ el.addEventListener('click',()=>queueMicrotask(()=>{const open=el.classList.contains('revealed');el.setAttribute('aria-expanded',open);if(!open)el.textContent='Click to reveal answer'}));
+ });
+ document.querySelectorAll('#league [data-file]').forEach(b=>b.onclick=()=>{
+ const file=b.dataset.file,src=document.querySelector(file.includes('starter')?'#league-starter code':'#league-solution code').textContent;
+ const url=URL.createObjectURL(new Blob([src],{type:'text/plain'}));
+ const link=document.createElement('a');link.href=url;link.download=file;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ });
+})();
+</script>
 </body>
 
 </html>
