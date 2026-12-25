@@ -7,13 +7,13 @@
     <title>Sprites &amp; Characters — mr. TEA</title>
     <link rel="icon" type="image/png" href="/assets/images/mr-tea.png">
     <meta name="description"
-        content="PyGame sprites: loading images, pygame.Sprite class, sprite groups, character animation. NIS Grade 12.">
+        content="PyGame sprites: loading images, pygame.sprite.Sprite class, sprite groups, character animation. NIS Grade 12.">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="mr. TEA — CS Knowledge Base">
-    <meta property="og:title" content="Sprites &amp;amp; Characters — mr. TEA">
-    <meta property="og:description" content="PyGame sprites: loading images, pygame.Sprite class, sprite groups, character animation. NIS Grade 12.">
+    <meta property="og:title" content="Sprites &amp; Characters — mr. TEA">
+    <meta property="og:description" content="PyGame sprites: loading images, pygame.sprite.Sprite class, sprite groups, character animation. NIS Grade 12.">
     <meta property="og:url" content="https://mr-tea.net/pages/12-programming/term3/sprites-characters.html">
     <meta property="og:image" content="https://mr-tea.net/assets/images/OG_mr-tea.net.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -67,19 +67,6 @@
                 </ul>
             </div>
 
-            <div class="lesson-pdf-block">
-                <div class="lesson-pdf-icon"><i class="fas fa-file-powerpoint"></i></div>
-                <div class="lesson-pdf-info">
-                    <h4>Lesson Presentation</h4>
-                    <p>12.3A-sprites-characters.pdf · Slides for classroom use</p>
-                </div>
-                <div class="lesson-pdf-actions">
-                    <a href="#" class="lesson-pdf-btn view-btn"><i class="fas fa-eye"></i> View</a>
-                    <a href="#" class="lesson-pdf-btn download-btn"><i class="fas fa-download"></i> Download</a>
-                </div>
-            </div>
-
-
             <section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-lightbulb"></i> Conceptual Anchor</h2>
                 <div class="analogy-box">
@@ -91,11 +78,25 @@
                 </div>
             </section>
 
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-robot"></i> Sprite Anatomy Lab</h2>
+<p>Start with a 40 × 40 robot centred at (80, 40). Predict its top-left coordinates. Now flip the image, move right and double its size. Which operations change the centre?</p><div class="lesson-lab" id="anatomy"><div class="lesson-lab-prompt"><svg viewBox="0 0 320 80" style="width:100%;color:var(--text-primary)" role="img" aria-label="Robot with a dashed rectangle and a marked centre">
+<defs><pattern id="tiles" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="currentColor" opacity=".15" fill="none"/></pattern></defs>
+<rect width="320" height="80" fill="url(#tiles)" stroke="currentColor"/>
+<g id="bot" transform="translate(80 40)">
+<rect x="-20" y="-20" width="40" height="40" stroke="currentColor" stroke-dasharray="3 2" fill="none"/>
+<g id="face"><path d="M0 -10V-16H6" stroke="currentColor" fill="none"/><circle cx="6" cy="-16" r="2.5" fill="#f59e0b"/>
+<rect x="-16" y="-12" width="32" height="23" rx="7" fill="#139a98"/>
+<rect x="-10" y="-9" width="24" height="11" rx="5" fill="#102641"/>
+<path d="M1 -6v4M9 -6v4" stroke="#a7fff3" stroke-width="3"/>
+<rect x="-12" y="11" width="8" height="6" rx="2" fill="#f59e0b"/><rect x="4" y="11" width="8" height="6" rx="2" fill="#f59e0b"/></g>
+<circle r="1.6" fill="white" stroke="#102641"/></g></svg>The dashed outline is the Rect. The white dot is its centre. The grid spacing is 20 pixels.</div><div class="lesson-lab-options two"><button type="button" class="lesson-lab-btn">← Move 20</button><button type="button" class="lesson-lab-btn">Move 20 →</button><button type="button" class="lesson-lab-btn">Flip image</button><button type="button" class="lesson-lab-btn">40 ↔ 80 px</button><button type="button" class="lesson-lab-btn">Reset</button></div><div class="code-block"><code></code></div><div class="lesson-lab-feedback" aria-live="polite"></div></div><p><code>image</code> stores pixels. <code>rect</code> stores the position and dimensions. Transparent corners still belong to the rectangle. The robot can face left while moving right.</p>
+</section>
             <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-book"></i> Rules &amp; Theory</h2>
+                <h2 class="lesson-section-title"><i class="fas fa-book"></i> Loading and Transforming Images</h2>
 
                 <h3 style="font-size:1rem;margin-bottom:var(--space-sm);color:var(--text-primary);">Loading Images</h3>
-                <table class="theory-table">
+                <div style="overflow-x:auto"><table class="theory-table">
                     <thead>
                         <tr>
                             <th>Method</th>
@@ -109,7 +110,7 @@
                         </tr>
                         <tr>
                             <td><code>.convert()</code></td>
-                            <td>Optimize for display (no transparency)</td>
+                            <td>Optimize for display (discards per-pixel alpha)</td>
                         </tr>
                         <tr>
                             <td><code>.convert_alpha()</code></td>
@@ -128,8 +129,16 @@
                             <td>Rotate by degrees (counter-clockwise)</td>
                         </tr>
                     </tbody>
-                </table>
+                </table></div>
 
+<p>Create the display before calling <code>convert_alpha()</code>. This optional example expects a transparent <code>robot.png</code> in the working directory. Prepare both directions once.</p><div class="code-block"><code>original = pygame.image.load(&quot;robot.png&quot;).convert_alpha()
+right = pygame.transform.scale(original, (40, 40))
+left = pygame.transform.flip(right, True, False)
+rect = right.get_rect(center=(80, 40))
+screen.blit(right, rect)</code></div><p>Scaling and rotation return new surfaces. When dimensions change, rebuild the rectangle around the old centre. Scale from the original to avoid repeated loss of detail.</p><div class="code-block"><code>centre = rect.center
+large = pygame.transform.scale(original, (80, 80))
+rect = large.get_rect(center=centre)</code></div></section><section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-layer-group"></i> Sprite Classes and Groups</h2>
                 <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">The
                     Sprite Class Template</h3>
                 <div class="code-block"><code>class Player(pygame.sprite.Sprite):
@@ -143,7 +152,7 @@
         self.speed = 5
 
     def update(self):
-        """Called every frame by the group."""
+        """Called whenever the group is updated."""
         keys = pygame.key.get_pressed()
         if keys[pygame.K_LEFT]:
             self.rect.x -= self.speed
@@ -152,7 +161,7 @@
 
                 <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">Sprite
                     Groups</h3>
-                <table class="theory-table">
+                <div style="overflow-x:auto"><table class="theory-table">
                     <thead>
                         <tr>
                             <th>Method</th>
@@ -185,15 +194,22 @@
                             <td>Remove sprite from ALL groups</td>
                         </tr>
                     </tbody>
-                </table>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-pencil-alt"></i> Worked Examples</h2>
-
-                <div class="worked-example">
-                    <h4><span class="step-num">1</span> Player Sprite with Image</h4>
-                    <div class="code-block"><code>import pygame, sys
+                </table></div>
+<p><code>super().__init__()</code> initialises the base class so it can track group membership. The standard <code>Group.draw()</code> reads each member’s <code>image</code> and <code>rect</code>. Call <code>update()</code> explicitly to change positions before drawing.</p>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-users"></i> Group Membership Lab</h2>
+<p>One drone belongs to two groups. Only <code>enemies.update()</code> moves it. Only <code>visible.draw(screen)</code> displays it. Predict what happens if you remove it from enemies and advance a frame.</p><div class="lesson-lab" id="groups"><div class="lesson-lab-prompt"><svg viewBox="0 0 320 72" style="width:100%;color:var(--text-primary)" role="img" aria-label="Drone position after the latest redraw"><path d="M10 36H310" stroke="currentColor" opacity=".25" stroke-dasharray="3 3"/><g id="drone" transform="translate(40 36)"><path d="M-20 0L0 -14L20 0L0 14Z" fill="#e68825"/><circle r="8" fill="#192d49"/><circle r="4" fill="#72ebef"/></g></svg>Each action redraws the screen. Only Next frame updates the drone. At x = 300 it wraps back to 20 on the next move.</div><div class="lesson-lab-options two"><button type="button" class="lesson-lab-btn">Next frame</button><button type="button" class="lesson-lab-btn">Remove from enemies</button><button type="button" class="lesson-lab-btn">Remove from visible</button><button type="button" class="lesson-lab-btn">drone.kill()</button><button type="button" class="lesson-lab-btn">Add to both</button><button type="button" class="lesson-lab-btn">Reset</button></div><div class="code-block"><code></code></div><div class="lesson-lab-feedback" aria-live="polite"></div></div><p>Try hiding the drone, advancing twice and adding it back. The same Python object still exists because the variable <code>drone</code> holds a reference. Calling <code>kill()</code> removes all memberships.</p>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-film"></i> Character Animation Lab</h2>
+<p>A four-frame walk cycle uses the indices 0, 1, 2 and 3. Each pose lasts 120 ms. Predict the pose at 360 ms and 480 ms, then step through the cycle.</p><div class="lesson-lab" id="walk"><div class="lesson-lab-prompt"><svg viewBox="0 0 320 90" style="width:100%;color:var(--text-primary)" role="img" aria-label="Four walking poses with the current frame outlined"><g transform="translate(40 35)"><rect id="pose0" x="-33" y="-32" width="66" height="80" rx="6" fill="none" stroke="currentColor" opacity=".2"/><path d="M0 6L-12 24M0 6L12 24" stroke="#139a98" stroke-width="6" stroke-linecap="round"/><path d="M0 6L-12 24" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><rect x="-15" y="-20" width="30" height="28" rx="7" fill="#139a98"/><rect x="-10" y="-15" width="23" height="11" rx="5" fill="#102641"/><circle cx="7" cy="-10" r="2" fill="white"/><text y="42" text-anchor="middle" font-size="11" fill="currentColor">0</text></g><g transform="translate(120 35)"><rect id="pose1" x="-33" y="-32" width="66" height="80" rx="6" fill="none" stroke="currentColor" opacity=".2"/><path d="M0 6L0 24M0 6L0 24" stroke="#139a98" stroke-width="6" stroke-linecap="round"/><path d="M0 6L0 24" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><rect x="-15" y="-20" width="30" height="28" rx="7" fill="#139a98"/><rect x="-10" y="-15" width="23" height="11" rx="5" fill="#102641"/><circle cx="7" cy="-10" r="2" fill="white"/><text y="42" text-anchor="middle" font-size="11" fill="currentColor">1</text></g><g transform="translate(200 35)"><rect id="pose2" x="-33" y="-32" width="66" height="80" rx="6" fill="none" stroke="currentColor" opacity=".2"/><path d="M0 6L12 24M0 6L-12 24" stroke="#139a98" stroke-width="6" stroke-linecap="round"/><path d="M0 6L12 24" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><rect x="-15" y="-20" width="30" height="28" rx="7" fill="#139a98"/><rect x="-10" y="-15" width="23" height="11" rx="5" fill="#102641"/><circle cx="7" cy="-10" r="2" fill="white"/><text y="42" text-anchor="middle" font-size="11" fill="currentColor">2</text></g><g transform="translate(280 35)"><rect id="pose3" x="-33" y="-32" width="66" height="80" rx="6" fill="none" stroke="currentColor" opacity=".2"/><path d="M0 6L0 24M0 6L0 24" stroke="#139a98" stroke-width="6" stroke-linecap="round"/><path d="M0 6L0 24" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><rect x="-15" y="-20" width="30" height="28" rx="7" fill="#139a98"/><rect x="-10" y="-15" width="23" height="11" rx="5" fill="#102641"/><circle cx="7" cy="-10" r="2" fill="white"/><text y="42" text-anchor="middle" font-size="11" fill="currentColor">3</text></g></svg>Orange marks the near leg. Frames 1 and 3 share a passing pose. Advance by 60 ms to see why a game frame need not change the image.</div><div class="lesson-lab-options two"><button type="button" class="lesson-lab-btn">+60 ms</button><button type="button" class="lesson-lab-btn">+120 ms</button><button type="button" class="lesson-lab-btn">+480 ms</button><button type="button" class="lesson-lab-btn">Reset</button></div><div class="code-block"><code></code></div><div class="lesson-lab-feedback" aria-live="polite"></div></div><div class="code-block"><code># Inside update(), with four preloaded surfaces
+index = (elapsed_ms // 120) % len(self.frames)
+self.image = self.frames[index]</code></div><p>Integer division counts complete intervals. The remainder wraps the index back to zero. Movement changes the rectangle independently of the pose.</p>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-code"></i> Worked Examples</h2>
+<div class="worked-example"><h4><span class="step-num">1</span> A controllable player</h4><p>Run this PyGame 2 program without any image files. Test all four boundaries. The player should stop at x = 750 on the right.</p><div class="code-block"><code>import pygame, sys
 
 pygame.init()
 WIDTH, HEIGHT = 800, 600
@@ -235,44 +251,76 @@ while running:
     clock.tick(60)
 
 pygame.quit()
-sys.exit()</code></div>
-                </div>
-
-                <div class="worked-example">
-                    <h4><span class="step-num">2</span> Spawning Enemies</h4>
-                    <div class="code-block"><code>import pygame, sys, random
+sys.exit()</code></div></div><div class="worked-example"><h4><span class="step-num">2</span> Spawn one enemy per second</h4><p>Insert this block after creating all_sprites and before the main loop in Example 1.</p><div class="code-block"><code>import random
 
 class Enemy(pygame.sprite.Sprite):
     def __init__(self):
         super().__init__()
         self.image = pygame.Surface((30, 30))
-        self.image.fill((255, 50, 50))
-        # Spawn at random x, above screen
-        self.rect = self.image.get_rect(
-            center=(random.randint(30, 770), -30)
-        )
+        self.image.fill((255, 90, 60))
+        x = random.randint(0, WIDTH - 30)
+        self.rect = self.image.get_rect(topleft=(x, -30))
         self.speed = random.randint(2, 5)
 
     def update(self):
         self.rect.y += self.speed
-        if self.rect.top > 600:
-            self.kill()  # remove when off screen
+        if self.rect.top &gt;= HEIGHT:
+            self.kill()
 
-# Usage in game loop:
 enemies = pygame.sprite.Group()
+SPAWN = pygame.event.custom_type()
+pygame.time.set_timer(SPAWN, 1000)</code></div><p>Replace the QUIT check inside the event loop with this block. Keep the if and elif aligned.</p><div class="code-block"><code>if event.type == pygame.QUIT:
+    running = False
+elif event.type == SPAWN:
+    enemy = Enemy()
+    enemies.add(enemy)
+    all_sprites.add(enemy)</code></div><p>Keep the original update and draw calls. Each enemy belongs to both groups, so calling enemies.update() as well would move it twice. Use len(enemies) to check that old enemies leave the group.</p></div><div class="worked-example"><h4><span class="step-num">3</span> Animate a walking robot</h4><p>Replace the Player class in Example 1 with this function and class. Hold Left or Right, then release. The character returns to its standing pose. All four frames have the same size.</p><div class="code-block"><code>def make_frame(offset):
+    image = pygame.Surface((40, 48), pygame.SRCALPHA)
+    pygame.draw.line(image, &quot;teal&quot;, (20, 28), (20-offset, 44), 5)
+    pygame.draw.line(image, &quot;orange&quot;, (20, 28), (20+offset, 44), 5)
+    pygame.draw.rect(image, &quot;teal&quot;, (5, 2, 30, 28), border_radius=6)
+    pygame.draw.rect(image, &quot;navy&quot;, (10, 7, 23, 11), border_radius=4)
+    pygame.draw.circle(image, &quot;white&quot;, (27, 12), 2)
+    return image
 
-# Spawn enemy every 60 frames
-frame_count = 0
-# inside loop:
-frame_count += 1
-if frame_count % 60 == 0:
-    enemies.add(Enemy())
+class Player(pygame.sprite.Sprite):
+    def __init__(self):
+        super().__init__()
+        self.frames = [make_frame(d) for d in (-12, 0, 12, 0)]
+        self.image = self.frames[1]
+        self.rect = self.image.get_rect(center=(400, 300))
+        self.started = None
 
-enemies.update()
-enemies.draw(screen)</code></div>
-                </div>
-            </section>
-
+    def update(self):
+        keys = pygame.key.get_pressed()
+        dx = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
+        self.rect.x += 4 * dx
+        self.rect.clamp_ip(screen.get_rect())
+        if dx:
+            now = pygame.time.get_ticks()
+            if self.started is None:
+                self.started = now
+            index = ((now - self.started) // 120) % len(self.frames)
+            self.image = self.frames[index]
+            if dx &lt; 0:
+                self.image = pygame.transform.flip(self.image, True, False)
+        else:
+            self.started = None
+            self.image = self.frames[1]</code></div></div>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-bug"></i> Sprite Error Lab</h2>
+<div class="worked-example"><h4>Why does the player jump to the top left?</h4><div class="code-block"><code>self.image = next_frame
+self.rect = self.image.get_rect()</code></div><details class="lesson-exam-marking"><summary>Show diagnosis and fix</summary><div>A fresh Rect defaults to (0, 0). Preserve the previous centre when changing frames.<div class="code-block"><code>self.image = next_frame
+self.rect = self.image.get_rect(center=self.rect.center)</code></div></div></details></div><div class="worked-example"><h4>Why does the sprite stay still?</h4><div class="code-block"><code>screen.fill((0, 0, 0))
+all_sprites.draw(screen)
+pygame.display.flip()</code></div><details class="lesson-exam-marking"><summary>Show diagnosis and fix</summary><div>Drawing reads the existing position. Call update once per frame to run the movement code.<div class="code-block"><code>all_sprites.update()
+screen.fill((0, 0, 0))
+all_sprites.draw(screen)
+pygame.display.flip()</code></div></div></details></div><div class="worked-example"><h4>Why does an enemy disappear too early?</h4><div class="code-block"><code>if self.rect.bottom &gt;= HEIGHT:
+    self.kill()</code></div><details class="lesson-exam-marking"><summary>Show diagnosis and fix</summary><div>The bottom edge reaches the boundary while the body is still visible. Wait until the top edge has left the window.<div class="code-block"><code>if self.rect.top &gt;= HEIGHT:
+    self.kill()</code></div></div></details></div>
+</section>
             <section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-exclamation-triangle"></i> Common Pitfalls</h2>
                 <div class="pitfall-box">
@@ -286,46 +334,23 @@ enemies.draw(screen)</code></div>
                         <code>.convert()</code> loses the transparent background.</p>
                 </div>
             </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Tasks</h2>
-                <div class="assessment-tasks">
-                    <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Create a Player sprite that moves with arrow keys and stays within screen bounds.</p>
-                    </div>
-                    <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Add 10 randomly positioned "coin" sprites (yellow circles) to the screen using a Group.</p>
-                    </div>
-                    <div class="task-item"><span class="task-level create">Create</span>
-                        <p>Create enemies that spawn at the top and fall down. Use <code>kill()</code> to remove them
-                            when they exit the screen.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-question-circle"></i> Self-Check Quiz</h2>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q1: What two attributes must every Sprite have?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')"><code>self.image</code> (the
-                        visual surface) and <code>self.rect</code> (position and collision box).</div>
-                </div>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q2: What does <code>group.update()</code> do?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">Calls the <code>update()</code>
-                        method on every sprite in the group — used to move, animate, or update state for all objects at
-                        once.</div>
-                </div>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q3: How do you remove a sprite from the game?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')"><code>sprite.kill()</code> —
-                        removes it from all groups it belongs to, effectively removing it from the game.</div>
-                </div>
-            </section>
-
-            <nav class="lesson-nav">
-                        <a href="text-scoring.html"><span class="nav-label">← Previous</span><span class="nav-title">Text &amp;amp; Scoring</span></a>
-                        <a href="collision-detection.html"><span class="nav-label">Next →</span><span class="nav-title">Collision &amp;amp; Movement</span></a>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Graded Tasks</h2>
+<div class="assessment-tasks"><div class="task-item"><span class="task-level remember">Remember</span><p>1. Name the two attributes used by Group.draw() and give the purpose of each.</p></div><div class="task-item"><span class="task-level understand">Understand</span><p>2. Explain why flipping a sprite does not change its direction of movement.</p></div><div class="task-item"><span class="task-level understand">Understand</span><p>3. Find the top-left corner of an 80 × 40 sprite centred at (140, 90). Explain your calculation.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>4. Modify Example 1 to use WASD. Verify that no edge leaves the window.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>5. Create ten yellow coin sprites using transparent surfaces and circles. Place them randomly so each coin fits entirely inside the window.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>6. Change the spawn interval to 750 ms. Display the current enemy count using the previous lesson’s text rendering method.</p></div><div class="task-item"><span class="task-level analyze">Analyze</span><p>7. An enemy moves 3 pixels per update. Predict its displacement over 20 frames when both groups update it. Correct the loop and compare the results.</p></div><div class="task-item"><span class="task-level create">Create</span><p>8. Build a scene with an animated player, falling enemies and stationary coins. Use one drawing group and separate category groups. Show the counts and verify that off-screen enemies leave both groups.</p></div></div>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-graduation-cap"></i> Exam Practice</h2>
+<p>10 marks · Award one mark per point.</p><div class="quiz-item"><p class="quiz-question">1. Explain why a player can face left while moving right. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>The image or its horizontal flip determines appearance.</li><li>Increasing rect.x moves the player right independently.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">2. A 30 × 30 enemy starts at top = 590 and moves down 4 pixels per update. The window height is 600. Give its top after two updates, state whether it is still visible and identify when it is removed. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>After two updates the top is 598.</li><li>Two rows remain visible.</li><li>After update 3 the top is 602, so the enemy is removed.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">3. Write code to load a transparent coin.png after display setup, position its centre at (120, 60) and add the existing sprite coin to both coins and visible. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Load the file and preserve per-pixel alpha in coin.image.</li><li>Set coin.rect from the image with the correct centre.</li><li>Add the sprite to both groups using any valid syntax.</li></ol><div class="code-block"><code>coin.image = pygame.image.load(&quot;coin.png&quot;).convert_alpha()
+coin.rect = coin.image.get_rect(center=(120, 60))
+coin.add(coins, visible)</code></div></div></details></div><div class="quiz-item"><p class="quiz-question">4. A four-frame animation advances every 120 ms from index 0. Find the index at 600 ms and explain why it is valid. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Five intervals have passed, so the index is 1.</li><li>Modulo 4 wraps the index into the range 0 to 3.</li></ol></div></details></div>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-check-circle"></i> Self-Check Quiz</h2>
+<div class="quiz-item"><div class="quiz-question">1. What does image.get_rect() return?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="A new rectangle with the dimensions of the image.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">2. Why call super().__init__()?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="It prepares the Sprite base class to track group memberships.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">3. Which conversion keeps per-pixel alpha?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="convert_alpha() after display setup.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">4. Does Group.draw() call update()?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="No. Call update separately to run each member’s behaviour.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">5. What happens if the same sprite is added to one group twice?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="It remains a single member of that group.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">6. What is the difference between remove and kill?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="group.remove(sprite) removes one membership. sprite.kill() removes all memberships.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">7. Why can a sprite still be visible after kill()?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="Pixels already drawn remain until the background is redrawn.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">8. How long does a four-frame cycle take at 120 ms per pose?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="480 ms, or 0.48 seconds.">Click to reveal answer</div></div>
+</section>
+<nav class="lesson-nav">
+                        <a href="text-scoring.html"><span class="nav-label">← Previous</span><span class="nav-title">Text &amp; Scoring</span></a>
+                        <a href="collision-detection.html"><span class="nav-label">Next →</span><span class="nav-title">Collision &amp; Movement</span></a>
                     </nav>
         </div>
         </div>
@@ -337,6 +362,56 @@ enemies.draw(screen)</code></div>
 
     <script src="/js/sidebar.js"></script>
     <script src="/js/app.js"></script>
+<script src="/js/lesson.js"></script>
+<script>
+(() => {
+ function connect(id,actions,view){
+   const root=document.getElementById(id);
+   const draw=()=>{
+     const [state,feedback]=view();
+     root.querySelector('code').textContent=state;
+     root.querySelector('.lesson-lab-feedback').textContent=feedback;
+   };
+   root.querySelectorAll('button').forEach((button,i)=>{
+     button.onclick=()=>{actions[i]();draw()};
+   });
+   draw();
+ }
+ const byId=id=>document.getElementById(id);
+ let x=80,size=40,flip=false;
+ connect('anatomy',[()=>x-=20,()=>x+=20,()=>flip=!flip,()=>size=120-size,()=>{x=80;size=40;flip=false}],()=>{
+   x=Math.max(size/2,Math.min(320-size/2,x));
+   byId('bot').setAttribute('transform',`translate(${x} 40) scale(${size/40})`);
+   byId('face').setAttribute('transform',flip?'scale(-1 1)':'scale(1 1)');
+   return [`rect.center = (${x}, 40)\nrect.topleft = (${x-size/2}, ${40-size/2})\nrect.size = (${size}, ${size})`,`Facing ${flip?'left':'right'}. Subtract half the width and height from the centre to find the top left. The rectangle is clamped to the window.`];
+ });
+ let e=true,v=true,pos=40;
+ connect('groups',[()=>{if(e)pos=pos===300?20:pos+20},()=>e=false,()=>v=false,()=>e=v=false,()=>e=v=true,()=>{e=v=true;pos=40}],()=>{
+   byId('drone').setAttribute('transform',`translate(${pos} 36)`);
+   byId('drone').setAttribute('opacity',v?'1':'0');
+   return [`drone in enemies: ${e?'True':'False'}\ndrone in visible: ${v?'True':'False'}\ndrone.rect.centerx = ${pos}`,(v?'Visible. ':'Hidden. ')+(e?'Moves 20 pixels on each update.':'Position stays fixed on update.')];
+ });
+ let ms=0;
+ connect('walk',[()=>ms+=60,()=>ms+=120,()=>ms+=480,()=>ms=0],()=>{
+   const n=Math.floor(ms/120),i=n%4;
+   for(let k=0;k<4;k++){
+     const p=byId('pose'+k);
+     p.setAttribute('opacity',k===i?'1':'.2');
+     p.setAttribute('stroke-width',k===i?'2':'1');
+   }
+   return [`elapsed_ms = ${ms}\nindex = (${ms} // 120) % 4 = ${i}`,`Completed cycles: ${Math.floor(n/4)}. Next pose in ${120-ms%120} ms.`];
+ });
+ document.querySelectorAll('.quiz-answer').forEach(el=>{
+   el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};
+   el.addEventListener('click',()=>queueMicrotask(()=>{
+     const open=el.classList.contains('revealed');
+     el.setAttribute('aria-expanded',open);
+     if(!open)el.textContent='Click to reveal answer';
+   }));
+ });
+})();
+</script>
 </body>
 
 </html>
+
