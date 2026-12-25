@@ -12,7 +12,7 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="mr. TEA — CS Knowledge Base">
-    <meta property="og:title" content="Text &amp;amp; Scoring — mr. TEA">
+    <meta property="og:title" content="Text &amp; Scoring — mr. TEA">
     <meta property="og:description" content="PyGame fonts: rendering text, displaying scores, timers, game over screens. pygame.font module. NIS Grade 12.">
     <meta property="og:url" content="https://mr-tea.net/pages/12-programming/term3/text-scoring.html">
     <meta property="og:image" content="https://mr-tea.net/assets/images/OG_mr-tea.net.png">
@@ -67,34 +67,19 @@
                 </ul>
             </div>
 
-            <div class="lesson-pdf-block">
-                <div class="lesson-pdf-icon"><i class="fas fa-file-powerpoint"></i></div>
-                <div class="lesson-pdf-info">
-                    <h4>Lesson Presentation</h4>
-                    <p>12.3A-text-scoring.pdf · Slides for classroom use</p>
-                </div>
-                <div class="lesson-pdf-actions">
-                    <a href="#" class="lesson-pdf-btn view-btn"><i class="fas fa-eye"></i> View</a>
-                    <a href="#" class="lesson-pdf-btn download-btn"><i class="fas fa-download"></i> Download</a>
-                </div>
-            </div>
-
-
             <section class="lesson-section">
                 <h2 class="lesson-section-title"><i class="fas fa-lightbulb"></i> Conceptual Anchor</h2>
                 <div class="analogy-box">
-                    <h4><i class="fas fa-stamp"></i> The Rubber Stamp Analogy</h4>
-                    <p>PyGame text works like a rubber stamp: first you <strong>create the stamp</strong>
-                        (<code>font.render()</code>) — this produces an image of the text. Then you <strong>stamp it
-                            onto the canvas</strong> (<code>screen.blit()</code>) at a specific position.</p>
-                </div>
+                    <h4><i class="fas fa-stamp"></i> Why does the screen still say 0?</h4>
+                    <p>You press Space. The console prints 10, yet the window still shows <strong>Score: 0</strong>. A rendered label is a snapshot of a string. Changing the number leaves that snapshot untouched. Which steps must run again?</p>
+</div>
             </section>
 
             <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-book"></i> Rules &amp; Theory</h2>
+                <h2 class="lesson-section-title"><i class="fas fa-book"></i> From a String to the Screen</h2>
 
                 <h3 style="font-size:1rem;margin-bottom:var(--space-sm);color:var(--text-primary);">Font Creation</h3>
-                <table class="theory-table">
+                <div style="overflow-x:auto"><table class="theory-table">
                     <thead>
                         <tr>
                             <th>Method</th>
@@ -119,7 +104,7 @@
                             <td><code>font = pygame.font.Font(None, 48)</code></td>
                         </tr>
                     </tbody>
-                </table>
+                </table></div><p>Create the font after <code>pygame.init()</code>. Use <code>None</code> for a portable example. A custom font file must be accessible at the given path.</p>
 
                 <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">Text
                     Rendering Process</h3>
@@ -131,7 +116,8 @@ text_surface = font.render("Hello!", True, (255, 255, 255))
 #                           text   antialias   color
 
 # Step 3: Blit (draw) onto screen
-screen.blit(text_surface, (x, y))</code></div>
+screen.blit(text_surface, (20, 20))
+pygame.display.flip()</code></div>
 
                 <h3 style="font-size:1rem;margin:var(--space-lg) 0 var(--space-sm);color:var(--text-primary);">Centering
                     Text</h3>
@@ -148,21 +134,43 @@ screen.blit(text_surface, text_rect)
 # text_rect.topright = (x, y)</code></div>
             </section>
 
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-pencil-alt"></i> Worked Examples</h2>
-
-                <div class="worked-example">
-                    <h4><span class="step-num">1</span> Score Counter</h4>
-                    <div class="code-block"><code>import pygame, sys
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-layer-group"></i> Text Rendering Lab</h2>
+<p>Start with a score of 0. Add 10, then try <strong>blit</strong> and <strong>flip</strong> without rendering again. Predict what the player will see. Now repeat all three drawing steps in order.</p><div class="lesson-lab" id="pipeline"><div class="lesson-lab-prompt">This model tracks one label in a double-buffered frame. The blit step clears the drawing area first. The visible label changes only on flip.</div><div class="lesson-lab-options two"><button type="button" class="lesson-lab-btn">Add 10</button><button type="button" class="lesson-lab-btn">1 · render()</button><button type="button" class="lesson-lab-btn">2 · clear + blit()</button><button type="button" class="lesson-lab-btn">3 · flip()</button><button type="button" class="lesson-lab-btn">Complete frame</button><button type="button" class="lesson-lab-btn">Reset</button></div><div class="code-block"><code></code></div><div class="lesson-lab-feedback" aria-live="polite"></div></div><p><code>True</code> in <code>font.render()</code> smooths the edges of letters. Choose <code>False</code> for a deliberate pixel effect. Either setting produces a Surface.</p>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-crosshairs"></i> Positioning a Score Label</h2>
+<p>On an 800 × 600 screen, a 120 × 36 label drawn at (400, 300) starts at the centre. To centre the entire label, put its top-left corner at (340, 282). Let <code>get_rect()</code> calculate this for you.</p>
+<svg viewBox="0 0 800 240" style="width:100%;color:var(--text-primary)" role="img" aria-label="An 800 by 240 preview of a score label aligned to the selected anchor">
+<rect width="800" height="240" fill="var(--bg-code)" stroke="currentColor"/>
+<path d="M400 0V240M0 120H800" stroke="currentColor" opacity=".3" stroke-dasharray="6 6"/>
+<text id="sample" x="780" y="20" text-anchor="end" dominant-baseline="hanging" font-family="monospace" font-size="36" fill="currentColor">Score: 90</text>
+<circle id="pin" cx="780" cy="20" r="5" fill="currentColor"/></svg><div class="lesson-lab" id="anchors"><div class="lesson-lab-prompt">Preview size: 800 × 240. The dot marks the anchor. Change 90 to 100 and watch which edge stays fixed. Browser font metrics may differ from PyGame.</div><div class="lesson-lab-options two"><button type="button" class="lesson-lab-btn">Top left</button><button type="button" class="lesson-lab-btn">Centre</button><button type="button" class="lesson-lab-btn">Top right</button><button type="button" class="lesson-lab-btn">90 ↔ 100</button></div><div class="code-block"><code></code></div><div class="lesson-lab-feedback" aria-live="polite"></div></div>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-stopwatch"></i> Score and Countdown Lab</h2>
+<p>Simulate a 30-second round. Each hit earns 10 points and each miss costs 5. Scores cannot fall below zero. Advance time manually to test the last second without waiting.</p><div class="lesson-lab" id="round"><div class="lesson-lab-prompt">Try a miss at zero, two hits and a miss. Advance to 00:01 and score once more. What happens at 00:00?</div><div class="lesson-lab-options two"><button type="button" class="lesson-lab-btn">Hit +10</button><button type="button" class="lesson-lab-btn">Miss −5</button><button type="button" class="lesson-lab-btn">Advance 1 s</button><button type="button" class="lesson-lab-btn">Advance 10 s</button><button type="button" class="lesson-lab-btn">Last second</button><button type="button" class="lesson-lab-btn">Restart</button></div><div class="code-block"><code></code></div><div class="lesson-lab-feedback" aria-live="polite"></div></div><p>Measure elapsed time from a saved start time. Integer division gives completed seconds. For example, 29,999 ms means 29 full seconds have elapsed, so 1 second remains. At 30,000 ms the round ends.</p><div class="code-block"><code>elapsed = (pygame.time.get_ticks() - start_ms) // 1000
+remaining = max(0, 30 - elapsed)
+minutes, seconds = divmod(remaining, 60)
+label = f&quot;{minutes:02d}:{seconds:02d}&quot;</code></div><p>For 125 seconds, <code>divmod(125, 60)</code> returns (2, 5). The format <code>02d</code> pads each integer to two digits, giving <strong>02:05</strong>.</p>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-code"></i> Worked Examples</h2>
+<div class="worked-example"><h4><span class="step-num">1</span> One press, one reward</h4><p>Run this program independently. Hold Space, release it and press again. With key repeat disabled, the score should be 20. The instruction stays constant, so render it once and blit it every frame.</p><div class="code-block"><code>import pygame, sys
 
 pygame.init()
 WIDTH, HEIGHT = 800, 600
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Score Demo")
+pygame.display.set_caption(&quot;Score Demo&quot;)
 clock = pygame.time.Clock()
 
-font = pygame.font.SysFont("Arial", 32)
+font = pygame.font.SysFont(&quot;Arial&quot;, 32)
 score = 0
+
+# Instructions
+hint = font.render(&quot;Press SPACE for points!&quot;, True,
+                   (150, 150, 150))
+hint_rect = hint.get_rect(center=(WIDTH//2, HEIGHT//2))
 
 running = True
 while running:
@@ -176,146 +184,104 @@ while running:
     screen.fill((30, 30, 30))
 
     # Render and display score
-    score_text = font.render(f"Score: {score}", True,
+    score_text = font.render(f&quot;Score: {score}&quot;, True,
                              (255, 255, 0))
     screen.blit(score_text, (20, 20))
 
-    # Instructions
-    hint = font.render("Press SPACE for points!", True,
-                       (150, 150, 150))
-    hint_rect = hint.get_rect(center=(WIDTH//2, HEIGHT//2))
     screen.blit(hint, hint_rect)
 
     pygame.display.flip()
     clock.tick(60)
 
 pygame.quit()
-sys.exit()</code></div>
-                </div>
-
-                <div class="worked-example">
-                    <h4><span class="step-num">2</span> Timer Display</h4>
-                    <div class="code-block"><code>import pygame, sys
+sys.exit()</code></div></div><div class="worked-example"><h4><span class="step-num">2</span> A complete timed round</h4><p>Run this as a separate program. The timer is checked before scoring. At zero, the program still processes events so the player can restart or close the window.</p><div class="code-block"><code>import pygame
 
 pygame.init()
 screen = pygame.display.set_mode((800, 600))
 clock = pygame.time.Clock()
-font = pygame.font.SysFont("Arial", 48)
-
-start_ticks = pygame.time.get_ticks()  # ms since start
-
+font = pygame.font.Font(None, 38)
+white = (245, 245, 245)
+hint = font.render(&quot;Space: hit    M: miss&quot;, True, white)
+restart = font.render(&quot;Press R to restart&quot;, True, white)
+score = 0
+start_ms = pygame.time.get_ticks()
 running = True
+
 while running:
+    now = pygame.time.get_ticks()
+    remaining = max(0, 30 - (now - start_ms) // 1000)
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        elif event.type == pygame.KEYDOWN:
+            if remaining == 0:
+                if event.key == pygame.K_r:
+                    score = 0
+                    start_ms = now
+                    remaining = 30
+            elif event.key == pygame.K_SPACE:
+                score += 10
+            elif event.key == pygame.K_m:
+                score = max(0, score - 5)
 
-    # Calculate elapsed seconds
-    elapsed = (pygame.time.get_ticks() - start_ticks) / 1000
-    minutes = int(elapsed // 60)
-    seconds = int(elapsed % 60)
-
-    screen.fill((30, 30, 30))
-
-    timer_text = font.render(f"{minutes:02d}:{seconds:02d}",
-                             True, (0, 255, 100))
-    timer_rect = timer_text.get_rect(center=(400, 300))
-    screen.blit(timer_text, timer_rect)
+    screen.fill((25, 30, 42))
+    if remaining:
+        points = font.render(f&quot;Score: {score}&quot;, True, white)
+        mins, secs = divmod(remaining, 60)
+        timer = font.render(f&quot;{mins:02d}:{secs:02d}&quot;, True, white)
+        screen.blit(points, (20, 20))
+        screen.blit(timer, timer.get_rect(topright=(780, 20)))
+        screen.blit(hint, hint.get_rect(center=(400, 300)))
+    else:
+        final = font.render(f&quot;Time&#x27;s up! Score: {score}&quot;, True, white)
+        screen.blit(final, final.get_rect(center=(400, 270)))
+        screen.blit(restart, restart.get_rect(center=(400, 330)))
 
     pygame.display.flip()
     clock.tick(60)
 
-pygame.quit()
-sys.exit()</code></div>
-                </div>
-
-                <div class="worked-example">
-                    <h4><span class="step-num">3</span> Game Over Screen</h4>
-                    <div class="code-block"><code>def draw_game_over(screen, score):
-    """Display centered game-over message."""
-    overlay = pygame.Surface((800, 600))
-    overlay.set_alpha(180)
-    overlay.fill((0, 0, 0))
-    screen.blit(overlay, (0, 0))
-
-    big_font = pygame.font.SysFont("Arial", 72)
-    small_font = pygame.font.SysFont("Arial", 28)
-
-    # "GAME OVER" title
-    title = big_font.render("GAME OVER", True, (255, 50, 50))
-    title_rect = title.get_rect(center=(400, 240))
-    screen.blit(title, title_rect)
-
-    # Final score
-    score_text = small_font.render(f"Final Score: {score}",
-                                   True, (255, 255, 255))
-    score_rect = score_text.get_rect(center=(400, 320))
-    screen.blit(score_text, score_rect)
-
-    # Restart hint
-    hint = small_font.render("Press R to Restart", True,
-                             (150, 150, 150))
-    hint_rect = hint.get_rect(center=(400, 380))
-    screen.blit(hint, hint_rect)</code></div>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-exclamation-triangle"></i> Common Pitfalls</h2>
-                <div class="pitfall-box">
-                    <h4><i class="fas fa-bug"></i> Creating Font INSIDE the Loop</h4>
-                    <p>Creating fonts is slow. Always create font objects <strong>before</strong> the game loop — only
-                        <code>render()</code> inside the loop.</p>
-                </div>
-                <div class="pitfall-box">
-                    <h4><i class="fas fa-bug"></i> Forgetting Anti-aliasing</h4>
-                    <p>The second argument of <code>render()</code> is anti-aliasing. Set it to <code>True</code> for
-                        smooth text edges, <code>False</code> for pixel-art style.</p>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Tasks</h2>
-                <div class="assessment-tasks">
-                    <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Create a score display that increases by 10 when clicking the left mouse button and decreases
-                            by 5 with right click.</p>
-                    </div>
-                    <div class="task-item"><span class="task-level apply">Apply</span>
-                        <p>Add a countdown timer (30 seconds → 0) that displays "Time's Up!" when it reaches zero.</p>
-                    </div>
-                    <div class="task-item"><span class="task-level create">Create</span>
-                        <p>Build a full HUD (heads-up display): score in top-left, timer in top-right, lives as hearts
-                            in top-center.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="lesson-section">
-                <h2 class="lesson-section-title"><i class="fas fa-question-circle"></i> Self-Check Quiz</h2>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q1: What two steps are needed to display text?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">1)
-                        <code>font.render("text", True, color)</code> — creates a surface. 2)
-                        <code>screen.blit(surface, (x, y))</code> — draws it on screen.</div>
-                </div>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q2: How do you center text on screen?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">
-                        <code>text_rect = text_surface.get_rect(center=(WIDTH//2, HEIGHT//2))</code> then
-                        <code>screen.blit(text_surface, text_rect)</code>.</div>
-                </div>
-                <div class="quiz-item">
-                    <p class="quiz-question">Q3: What does the second argument (True/False) in render() do?</p>
-                    <div class="quiz-answer" onclick="this.classList.toggle('revealed')">Controls
-                        <strong>anti-aliasing</strong>: <code>True</code> = smooth text edges, <code>False</code> =
-                        jagged/pixelated edges.</div>
-                </div>
-            </section>
-
-            <nav class="lesson-nav">
+pygame.quit()</code></div></div><details class="lesson-exam-marking"><summary>Extension · Render only when the score changes</summary><div>Set <code>last_score = None</code> before the loop. Replace the score rendering and drawing lines in Example 1 with this block. Keep it inside the loop, after clearing the screen.<div class="code-block"><code>if score != last_score:
+    score_text = font.render(f&quot;Score: {score}&quot;, True, (255, 255, 0))
+    last_score = score
+screen.blit(score_text, (20, 20))</code></div></div></details>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-bug"></i> Text &amp; Scoring Error Lab</h2>
+<div class="worked-example"><h4>Why does the score never exceed 10?</h4><div class="code-block"><code>while running:
+    score = 0
+    if hit:
+        score += 10</code></div><details class="lesson-exam-marking"><summary>Show diagnosis and fix</summary><div>Each iteration resets the total. Initialise once. Here hit means a single new hit.<div class="code-block"><code>score = 0
+while running:
+    if hit:
+        score += 10</code></div></div></details></div><div class="worked-example"><h4>Why does this raise a TypeError?</h4><div class="code-block"><code>label = font.render(score, True, white)</code></div><details class="lesson-exam-marking"><summary>Show diagnosis and fix</summary><div>The score is an integer. Build a string before rendering.<div class="code-block"><code>label = font.render(f&quot;Score: {score}&quot;, True, white)</code></div></div></details></div><div class="worked-example"><h4>Why is the screen blank?</h4><div class="code-block"><code>screen.blit(label, (20, 20))
+screen.fill((0, 0, 0))
+pygame.display.flip()</code></div><details class="lesson-exam-marking"><summary>Show diagnosis and fix</summary><div>The fill covers the label. Clear before drawing.<div class="code-block"><code>screen.fill((0, 0, 0))
+screen.blit(label, (20, 20))
+pygame.display.flip()</code></div></div></details></div>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-exclamation-triangle"></i> Pitfalls &amp; Common Errors</h2>
+<div class="pitfall-box"><h4>One coin, many rewards</h4><p>A collision may last several frames. At 60 FPS, half a second of overlap can award 30 rewards. Remove the coin or mark it as collected after the first hit.</p></div><div class="pitfall-box"><h4>Counting frames as seconds</h4><p>Subtracting one per frame ends a 30-second round in half a second at 60 FPS. Use elapsed milliseconds. Keep <code>clock.tick(60)</code> for frame pacing.</p></div>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-tasks"></i> Graded Tasks</h2>
+<div class="assessment-tasks"><div class="task-item"><span class="task-level remember">Remember</span><p>1. Name the object returned by font.render() and the method that draws it onto the screen.</p></div><div class="task-item"><span class="task-level understand">Understand</span><p>2. Explain why changing score alone leaves an old label visible.</p></div><div class="task-item"><span class="task-level understand">Understand</span><p>3. Find the top-left coordinates of a 160 × 40 label centred in an 800 × 600 window.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>4. Modify Example 1 to award 10 points on a left mouse click and deduct 5 on a right click. Prevent negative scores.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>5. Replace the countdown with an elapsed timer. Check the transition from 00:59 to 01:00.</p></div><div class="task-item"><span class="task-level apply">Apply</span><p>6. Add three lives at the top centre. Each miss costs one life. End the round when lives or time reach zero.</p></div><div class="task-item"><span class="task-level analyze">Analyze</span><p>7. Compare the number of render and blit calls over 120 frames for a score that changes once on frame 60. Compare Example 1 with the caching extension, counting only the score label.</p></div><div class="task-item"><span class="task-level create">Create</span><p>8. Build a heads-up display with score, time and lives. Show a centred final score. Restart with R and retain the best score until the window closes.</p></div></div>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-graduation-cap"></i> Exam Practice</h2>
+<p>10 marks · Award one mark per point.</p><div class="quiz-item"><p class="quiz-question">1. Explain the roles of font.render() and screen.blit() when displaying a score. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>render creates a Surface containing the text.</li><li>blit copies the Surface onto the screen at a specified position.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">2. Start at 0. Apply two hits and three misses using the lab rules. A further hit occurs when time is zero. Give the scores after the two hits, after all misses and after the final attempt. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Two hits give 20.</li><li>Three misses leave 5.</li><li>The final score stays 5 because the round is over.</li></ol></div></details></div><div class="quiz-item"><p class="quiz-question">3. Write code to render score with the prefix Score: in white and display it 20 pixels from the top and right edges of an 800-pixel-wide screen. Assume font and screen exist. [3]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>Build a string containing the prefix and current value.</li><li>Render the string with a white colour.</li><li>Position and blit using the top-right anchor at (780, 20).</li></ol><div class="code-block"><code>keys = pygame.key.get_pressed()
+label = font.render(f&quot;Score: {score}&quot;, True, (255, 255, 255))
+rect = label.get_rect(topright=(780, 20))
+screen.blit(label, rect)</code></div></div></details></div><div class="quiz-item"><p class="quiz-question">4. A countdown begins at 30. Explain why subtracting 1 each frame makes the duration unreliable and describe a fix. [2]</p><details class="lesson-exam-marking"><summary>Reveal marking points</summary><div><ol><li>The number of frames per second varies, so the duration varies.</li><li>Subtract completed seconds since the start from 30 and clamp at zero.</li></ol></div></details></div>
+</section>
+<section class="lesson-section">
+<h2 class="lesson-section-title"><i class="fas fa-check-circle"></i> Self-Check Quiz</h2>
+<div class="quiz-item"><div class="quiz-question">1. When should you create the font?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="After pygame.init(), before the game loop.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">2. What does True do in font.render()?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="It enables anti-aliasing to smooth edges.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">3. Does render() update the window?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="No. It creates a Surface. Blit it and update the display.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">4. Which anchor keeps the right edge fixed?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="Use topright for a top-right label.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">5. How does 65 seconds appear in MM:SS format?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="01:05">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">6. What remains after 29,999 ms in a 30-second round?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="One second. Only 29 whole seconds have elapsed.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">7. What does max(0, score - 5) prevent?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="It prevents the score from becoming negative.">Click to reveal answer</div></div><div class="quiz-item"><div class="quiz-question">8. Why redraw a cached label every frame?</div><div class="quiz-answer" tabindex="0" role="button" aria-expanded="false" data-answer="Clearing the screen removes the previous copy. The cached Surface can be blitted again.">Click to reveal answer</div></div>
+</section>
+<nav class="lesson-nav">
                         <a href="keyboard-control.html"><span class="nav-label">← Previous</span><span class="nav-title">Keyboard Control</span></a>
-                        <a href="sprites-characters.html"><span class="nav-label">Next →</span><span class="nav-title">Sprites &amp;amp; Characters</span></a>
+                        <a href="sprites-characters.html"><span class="nav-label">Next →</span><span class="nav-title">Sprites &amp; Characters</span></a>
                     </nav>
         </div>
         </div>
@@ -327,6 +293,65 @@ sys.exit()</code></div>
 
     <script src="/js/sidebar.js"></script>
     <script src="/js/app.js"></script>
+<script src="/js/lesson.js"></script>
+<script>
+(() => {
+ function connect(id,actions,view){
+   const root=document.getElementById(id);
+   const draw=()=>{
+     const [state,feedback]=view();
+     root.querySelector('code').textContent=state;
+     root.querySelector('.lesson-lab-feedback').textContent=feedback;
+   };
+   root.querySelectorAll('button').forEach((button,i)=>{
+     button.onclick=()=>{actions[i]();draw()};
+   });
+   draw();
+ }
+ let score=0,surface=0,buffer=0,visible=0;
+ connect('pipeline',[
+   ()=>score+=10,()=>surface=score,()=>buffer=surface,()=>visible=buffer,
+   ()=>visible=buffer=surface=score,()=>visible=buffer=surface=score=0
+ ],()=>[
+   `score       = ${score}\nSurface     = Score: ${surface}\nDraw buffer = Score: ${buffer}\nWindow      = Score: ${visible}`,
+   surface!==score?'The Surface still contains the old value. Render the updated string.':
+   buffer!==surface?'The new Surface is ready. Clear and blit it into the drawing area.':
+   visible!==buffer?'The new frame is ready. Flip to present it.':'The displayed label matches the score.'
+ ]);
+ const label=document.getElementById('sample'),pin=document.getElementById('pin');
+ let index=2,value=90;
+ connect('anchors',[()=>index=0,()=>index=1,()=>index=2,()=>value=value===90?100:90],()=>{
+   const [name,x,y,anchor]=[['topleft',20,20,'start'],['center',400,120,'middle'],['topright',780,20,'end']][index];
+   label.textContent='Score: '+value;
+   label.setAttribute('text-anchor',anchor);
+   label.setAttribute('dominant-baseline',index===1?'central':'hanging');
+   label.setAttribute('x',x);label.setAttribute('y',y);
+   pin.setAttribute('cx',x);pin.setAttribute('cy',y);
+   return [`rect = label.get_rect(${name}=(${x}, ${y}))\nscreen.blit(label, rect)`,['The left edge stays fixed. Extra digits extend to the right.','The centre stays fixed. Extra width extends in both directions.','The right edge stays fixed. Extra digits extend to the left.'][index]];
+ });
+ let points=0,time=30,msg='Round started.';
+ function change(delta){
+   if(!time){msg='Time is up. This attempt earns no points.';return}
+   points=Math.max(0,points+delta);
+   msg=delta>0?'Hit! Added 10 points.':'Miss. Deducted up to 5 points.';
+ }
+ function advance(n){
+   time=Math.max(0,time-n);
+   msg=time?'Time advanced. Scoring is still active.':'Time is up. Restart to play again.';
+ }
+ connect('round',[()=>change(10),()=>change(-5),()=>advance(1),()=>advance(10),()=>advance(Math.max(0,time-1)),()=>{time=30;points=0;msg='Round restarted.'}],()=>[
+   `${time?'Score':'Final score'}: ${points}    Time: 00:${String(time).padStart(2,'0')}`,msg
+ ]);
+ document.querySelectorAll('.quiz-answer').forEach(el=>{
+   el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};
+   el.addEventListener('click',()=>queueMicrotask(()=>{
+     const open=el.classList.contains('revealed');
+     el.setAttribute('aria-expanded',open);
+     if(!open)el.textContent='Click to reveal answer';
+   }));
+ });
+})();
+</script>
 </body>
 
 </html>
